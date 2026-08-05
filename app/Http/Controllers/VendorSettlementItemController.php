@@ -11,8 +11,23 @@ class VendorSettlementItemController extends Controller
 {
     public function index()
     {
-        $items = VendorSettlementItem::with(['settlement.vendor', 'booking'])->paginate(15);
-        return view('vendor-settlement-items.index', compact('items'));
+        $search = request('search');
+
+        $items = VendorSettlementItem::with(['settlement.vendor', 'booking'])
+            ->when($search, fn($q) => $q->whereHas('booking', fn($q2) => $q2->where('no_booking', 'like', "%{$search}%"))
+                ->orWhereHas('settlement.vendor', fn($q3) => $q3->where('nama_perusahaan', 'like', "%{$search}%")))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
+
+        $stats = [
+            'total'         => VendorSettlementItem::count(),
+            'total_tarif'   => VendorSettlementItem::sum('tarif_sewa'),
+            'total_cost'    => VendorSettlementItem::sum('vendor_cost'),
+            'total_margin'  => VendorSettlementItem::sum('margin'),
+        ];
+
+        return view('vendor-settlement-items.index', compact('items', 'stats'));
     }
 
     public function create()

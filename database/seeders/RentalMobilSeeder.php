@@ -11,6 +11,7 @@ use App\Models\Payment;
 use App\Models\Contract;
 use App\Models\Inspection;
 use App\Models\Maintenance;
+use App\Models\Quotation;
 use Illuminate\Database\Seeder;
 
 class RentalMobilSeeder extends Seeder
@@ -171,11 +172,160 @@ class RentalMobilSeeder extends Seeder
             'bengkel' => 'Auto2000 Cakung',
         ]);
 
+        // Driver Conflicts
+        DriverConflict::create([
+            'driver_id'    => 2,
+            'conflict_type'=> 'double_booking',
+            'description'  => 'Driver Hendra Gunawan ter-booking dua unit di hari yang sama: Avanza (BK-...0001) dan Xpander (booking walk-in). Perlu reassign unit ke driver lain.',
+            'resolved'     => false,
+            'resolved_at'  => null,
+        ]);
+        DriverConflict::create([
+            'driver_id'    => 1,
+            'conflict_type'=> 'license_expired',
+            'description'  => 'SIM Supriyanto (no. 1234567890126) akan habis masa berlaku bulan depan. Harus diurus perpanjangan sebelum jadwal sewa panjang.',
+            'resolved'     => false,
+            'resolved_at'  => null,
+        ]);
+        DriverConflict::create([
+            'driver_id'    => 3,
+            'conflict_type'=> 'unavailable',
+            'description'  => 'Agus Wijaya mengajukan cuti 2 hari di akhir bulan, bersamaan dengan permintaan sewa dengan supir dari PT Jaya Makmur.',
+            'resolved'     => true,
+            'resolved_at'  => now()->subDay(),
+        ]);
+
+        // Quotation (untuk demo pipeline - akan di-link ke salah satu lead)
+        $quotation = Quotation::create([
+            'customer_id'   => $customers[3]->id,
+            'unit_id'       => $units[2]->id,
+            'no_quotation'  => Quotation::generateNumber(),
+            'nama_customer' => $customers[3]->nama,
+            'perusahaan'    => $customers[3]->perusahaan,
+            'telp_customer' => $customers[3]->telp,
+            'nama_unit'     => $units[2]->merk . ' ' . $units[2]->model,
+            'plat_nomor'    => $units[2]->plat_nomor,
+            'tipe'          => 'long_term',
+            'tgl_mulai'     => now()->addDays(7),
+            'tgl_selesai'   => now()->addDays(37),
+            'durasi_hari'   => 30,
+            'tarif_per_hari'=> 650000,
+            'subtotal'      => 19500000,
+            'ppn_rate'      => 11,
+            'ppn_amount'    => 2145000,
+            'total'         => 21645000,
+            'status'        => 'sent',
+            'valid_until'   => now()->addDays(14),
+        ]);
+
+        // CRM Leads dengan berbagai pipeline stage
+        $adminUser = \App\Models\User::first();
+        $leadData = [
+            // PROSPECT - lead baru masuk
+            ['Rudi Hartono', '081298765432', 'rudi@email.com', null, 'instagram', 'prospect', 'Butuh rental Avanza untuk liburan keluarga', 3500000],
+            ['Dewi Lestari', '081345678901', null, null, 'whatsapp', 'prospect', 'Tanya harga rental bulanan', 7000000],
+            ['Ferry Gunawan', '081456789012', null, null, 'website', 'prospect', 'Cari unit untuk corporate event', 5000000],
+
+            // QUALIFIED - sudah dihubungi dan tertarik
+            ['Maya Sari', '081567890123', 'maya@corp.co.id', 'PT Sentosa Abadi', 'referral', 'qualified', 'Rental mobil untuk direktur, 6 bulan', 42000000],
+            ['Joko Susilo', '081678901234', null, 'CV Berkah', 'telepon', 'qualified', 'Butuh 3 unit untuk project', 15000000],
+
+            // QUOTATION_SENT - quotation sudah dikirim
+            ['Linda Wijaya', '081789012345', 'linda@jaya.com', 'PT Jaya Makmur', 'website', 'quotation_sent', 'Rental Xpander bulanan + supir', 12000000],
+
+            // NEGOTIATION - sedang nego harga
+            ['Andi Pratama', '081890123456', 'andi@pratama.id', 'PT Pratama Group', 'referral', 'negotiation', 'Minta diskon untuk kontrak 1 tahun', 84000000],
+
+            // DEAL - sudah closing
+            ['PT Maju Jaya (Corporate)', '021-1234567', 'proc@majujaya.co.id', 'PT Maju Jaya', 'referral', 'deal', 'Kontrak annual 3 unit corporate', 252000000],
+
+            // LOST - batal / tidak jadi
+            ['Eko Prasetyo', '081901234567', null, null, 'walk_in', 'lost', 'Harga terlalu mahal, pilih kompetitor', 3000000],
+        ];
+
+        $dealLeadId = null;
+        $negotiationLeadId = null;
+        $quotationSentLeadId = null;
+
+        foreach ($leadData as $i => $d) {
+            $stageToStatus = [
+                'prospect'       => 'baru',
+                'qualified'      => 'dihubungi',
+                'quotation_sent' => 'dihubungi',
+                'negotiation'    => 'negosiasi',
+                'deal'           => 'deal',
+                'lost'           => 'batal',
+            ];
+
+            $lead = \App\Models\CrmLead::create([
+                'nama'           => $d[0],
+                'telepon'        => $d[1],
+                'email'          => $d[2],
+                'perusahaan'     => $d[3],
+                'sumber'         => $d[4],
+                'pipeline_stage' => $d[5],
+                'status'         => $stageToStatus[$d[5]] ?? 'baru',
+                'kebutuhan'      => $d[6],
+                'estimasi_nilai' => $d[7],
+                'created_by'     => $adminUser?->id,
+                'won_at'         => $d[5] === 'deal' ? now()->subDays(2) : null,
+                'lost_reason'    => $d[5] === 'lost' ? 'Pilih kompetitor karena harga lebih murah.' : null,
+            ]);
+
+            if ($d[5] === 'deal') {
+                $dealLeadId = $lead->id;
+            }
+            if ($d[5] === 'negotiation') {
+                $negotiationLeadId = $lead->id;
+            }
+            if ($d[5] === 'quotation_sent') {
+                $quotationSentLeadId = $lead->id;
+            }
+        }
+
+        // Link quotation ke lead quotation_sent
+        if ($quotationSentLeadId) {
+            \App\Models\CrmLead::where('id', $quotationSentLeadId)->update(['quotation_id' => $quotation->id]);
+        }
+
+        // Link booking ke lead deal (booking2 sudah created di atas)
+        if ($dealLeadId) {
+            \App\Models\CrmLead::where('id', $dealLeadId)->update([
+                'booking_id'         => $booking2->id,
+                'satisfaction_score' => 5,
+                'satisfaction_notes' => 'Pelayanan cepat, unit bersih. Akan repeat order.',
+            ]);
+        }
+
+        // CRM Followups (beberapa sample untuk lead pertama)
+        if ($negotiationLeadId) {
+            \App\Models\CrmFollowup::create([
+                'lead_id'     => $negotiationLeadId,
+                'tipe'        => 'telepon',
+                'catatan'     => 'Customer minta penawaran diskon, akan diskusi internal.',
+                'hasil'       => 'followup_lagi',
+                'tgl_followup'=> now()->subDays(2),
+                'tgl_followup_berikutnya' => now()->addDays(2),
+                'followed_by' => $adminUser?->id,
+            ]);
+            \App\Models\CrmFollowup::create([
+                'lead_id'     => $negotiationLeadId,
+                'tipe'        => 'visit',
+                'catatan'     => 'Jumpa customer, presentasi package corporate. Tertarik.',
+                'hasil'       => 'positif',
+                'tgl_followup'=> now()->subDays(5),
+                'tgl_followup_berikutnya' => null,
+                'followed_by' => $adminUser?->id,
+            ]);
+        }
+
         $this->command->info('Rental Mobil seed data berhasil dibuat!');
         $this->command->info('Customer: ' . count($customers));
         $this->command->info('Unit: ' . count($units));
         $this->command->info('Driver: ' . count($driverData));
         $this->command->info('Package: ' . count($packageData));
         $this->command->info('Booking: 2');
+        $this->command->info('Quotation: 1');
+        $this->command->info('CRM Leads: ' . count($leadData) . ' (spread across 6 pipeline stages)');
     }
 }

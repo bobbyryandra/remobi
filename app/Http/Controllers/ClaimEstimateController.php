@@ -10,8 +10,25 @@ class ClaimEstimateController extends Controller
 {
     public function index()
     {
-        $estimates = ClaimEstimate::with('insuranceClaim')->paginate(15);
-        return view('claim-estimates.index', compact('estimates'));
+        $search = request('search');
+        $approved = request('approved');
+
+        $estimates = ClaimEstimate::with('insuranceClaim')
+            ->when($search, fn($q) => $q->where('item', 'like', "%{$search}%")
+                ->orWhereHas('insuranceClaim', fn($q2) => $q2->where('claim_number', 'like', "%{$search}%")))
+            ->when($approved !== null && $approved !== '', fn($q) => $q->where('approved', $approved))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
+
+        $stats = [
+            'total'     => ClaimEstimate::count(),
+            'approved'  => ClaimEstimate::where('approved', true)->count(),
+            'pending'   => ClaimEstimate::where('approved', false)->count(),
+            'total_biaya' => ClaimEstimate::sum('biaya'),
+        ];
+
+        return view('claim-estimates.index', compact('estimates', 'stats'));
     }
 
     public function create()

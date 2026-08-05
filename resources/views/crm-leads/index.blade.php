@@ -9,6 +9,10 @@
       <p class="ax-page-head__subtitle">Daftar prospek dan leads</p>
     </div>
     <div class="ax-page-head__actions">
+      <a href="{{ route('crm-leads.kanban') }}" class="ax-btn ax-btn--secondary">
+        <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M9 5v14"/><path d="M15 5v14"/></svg>
+        <span class="ax-btn__label">Pipeline</span>
+      </a>
       <a href="{{ route('crm-leads.create') }}" class="ax-btn ax-btn--primary">
         <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg>
         <span class="ax-btn__label">Tambah Lead</span>
@@ -84,12 +88,13 @@
             <input type="search" class="ax-input ax-input--sm" placeholder="Cari nama, telepon, perusahaan..." name="search" value="{{ request('search') }}" style="padding-inline-start:34px;" aria-label="Cari lead">
           </div>
           <select class="ax-select ax-select--sm" name="status" aria-label="Filter status" style="flex:1 1 160px;min-width:140px;">
-            <option value="">Semua Status</option>
-            <option value="baru" {{ request('status') === 'baru' ? 'selected' : '' }}>Baru</option>
-            <option value="dihubungi" {{ request('status') === 'dihubungi' ? 'selected' : '' }}>Dihubungi</option>
-            <option value="negosiasi" {{ request('status') === 'negosiasi' ? 'selected' : '' }}>Negosiasi</option>
+            <option value="">Semua Stage</option>
+            <option value="prospect" {{ request('status') === 'prospect' ? 'selected' : '' }}>Prospect</option>
+            <option value="qualified" {{ request('status') === 'qualified' ? 'selected' : '' }}>Qualified</option>
+            <option value="quotation_sent" {{ request('status') === 'quotation_sent' ? 'selected' : '' }}>Quotation Sent</option>
+            <option value="negotiation" {{ request('status') === 'negotiation' ? 'selected' : '' }}>Negotiation</option>
             <option value="deal" {{ request('status') === 'deal' ? 'selected' : '' }}>Deal</option>
-            <option value="batal" {{ request('status') === 'batal' ? 'selected' : '' }}>Batal</option>
+            <option value="lost" {{ request('status') === 'lost' ? 'selected' : '' }}>Lost</option>
           </select>
           <select class="ax-select ax-select--sm" name="sumber" aria-label="Filter sumber" style="flex:1 1 160px;min-width:140px;">
             <option value="">Semua Sumber</option>
@@ -129,12 +134,13 @@
         <tbody>
           @foreach($leads as $lead)
             @php
-              $statusBadge = match($lead->status) {
-                'baru' => 'info',
-                'dihubungi' => 'warning',
-                'negosiasi' => 'accent',
+              $statusBadge = match($lead->pipeline_stage) {
+                'prospect' => 'neutral',
+                'qualified' => 'info',
+                'quotation_sent' => 'accent',
+                'negotiation' => 'warning',
                 'deal' => 'success',
-                'batal' => 'danger',
+                'lost' => 'danger',
                 default => 'neutral'
               };
               $sumberBadge = match($lead->sumber) {
@@ -161,7 +167,7 @@
                 <span class="ax-badge ax-badge--soft ax-badge--pill ax-badge--{{ $sumberBadge }}"><span class="ax-badge__dot"></span>{{ str_replace('_', ' ', ucfirst($lead->sumber)) }}</span>
               </td>
               <td class="ax-table__td">
-                <span class="ax-badge ax-badge--soft ax-badge--pill ax-badge--{{ $statusBadge }}"><span class="ax-badge__dot"></span>{{ ucfirst($lead->status) }}</span>
+                <span class="ax-badge ax-badge--soft ax-badge--pill ax-badge--{{ $statusBadge }}"><span class="ax-badge__dot"></span>{{ ucfirst(str_replace('_', ' ', $lead->pipeline_stage ?? 'prospect')) }}</span>
               </td>
               <td class="ax-table__td ax-table__th--num" style="white-space:nowrap;font-weight:var(--ax-weight-semibold);">{{ $lead->estimasi_nilai ? 'Rp'.number_format($lead->estimasi_nilai, 0, ',', '.') : '-' }}</td>
               <td class="ax-table__td ax-table__th--num">{{ $lead->followups_count ?? 0 }}x</td>

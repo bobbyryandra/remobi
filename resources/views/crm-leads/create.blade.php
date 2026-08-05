@@ -51,15 +51,22 @@
           @error('sumber')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
-          <label class="ax-label" for="status">Status <span style="color:var(--ax-danger-500);">*</span></label>
-          <select name="status" id="status" class="ax-input @error('status') ax-input--invalid @enderror" required>
-            <option value="baru" {{ old('status') == 'baru' ? 'selected' : '' }}>Baru</option>
-            <option value="dihubungi" {{ old('status') == 'dihubungi' ? 'selected' : '' }}>Dihubungi</option>
-            <option value="negosiasi" {{ old('status') == 'negosiasi' ? 'selected' : '' }}>Negosiasi</option>
-            <option value="deal" {{ old('status') == 'deal' ? 'selected' : '' }}>Deal</option>
-            <option value="batal" {{ old('status') == 'batal' ? 'selected' : '' }}>Batal</option>
+          <label class="ax-label" for="pipeline_stage">Pipeline Stage <span style="color:var(--ax-danger-500);">*</span></label>
+          <select name="pipeline_stage" id="pipeline_stage" class="ax-input @error('pipeline_stage') ax-input--invalid @enderror" required>
+            @isset($stages)
+              @foreach($stages as $value => $label)
+                <option value="{{ $value }}" {{ old('pipeline_stage', 'prospect') == $value ? 'selected' : '' }}>{{ $label }}</option>
+              @endforeach
+            @else
+              <option value="prospect" {{ old('pipeline_stage') == 'prospect' ? 'selected' : '' }}>Prospect</option>
+              <option value="qualified" {{ old('pipeline_stage') == 'qualified' ? 'selected' : '' }}>Qualified</option>
+              <option value="quotation_sent" {{ old('pipeline_stage') == 'quotation_sent' ? 'selected' : '' }}>Quotation Sent</option>
+              <option value="negotiation" {{ old('pipeline_stage') == 'negotiation' ? 'selected' : '' }}>Negotiation</option>
+              <option value="deal" {{ old('pipeline_stage') == 'deal' ? 'selected' : '' }}>Deal</option>
+              <option value="lost" {{ old('pipeline_stage') == 'lost' ? 'selected' : '' }}>Lost</option>
+            @endisset
           </select>
-          @error('status')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
+          @error('pipeline_stage')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="estimasi_nilai">Estimasi Nilai</label>

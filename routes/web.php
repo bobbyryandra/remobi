@@ -99,6 +99,16 @@ Route::resource('maintenances', MaintenanceController::class);
 Route::resource('employees', EmployeeController::class);
 Route::resource('payroll-periods', PayrollPeriodController::class);
 Route::resource('payroll-items', PayrollItemController::class);
+
+// CRM Pipeline - custom routes MUST come before resource()
+Route::get('/crm-leads/kanban', [CrmLeadController::class, 'kanban'])->name('crm-leads.kanban');
+Route::get('/crm-leads/{lead}/satisfaction', [CrmLeadController::class, 'satisfactionForm'])->name('crm-leads.satisfaction.form');
+Route::post('/crm-leads/{lead}/advance', [CrmLeadController::class, 'advanceStage'])->name('crm-leads.advance');
+Route::post('/crm-leads/{lead}/lost', [CrmLeadController::class, 'lostLead'])->name('crm-leads.lost');
+Route::post('/crm-leads/{lead}/satisfaction', [CrmLeadController::class, 'satisfactionSurvey'])->name('crm-leads.satisfaction');
+Route::post('/crm-leads/{lead}/link-quotation', [CrmLeadController::class, 'linkQuotation'])->name('crm-leads.linkQuotation');
+Route::post('/crm-leads/{lead}/convert-booking', [CrmLeadController::class, 'convertToBooking'])->name('crm-leads.convertToBooking');
+
 Route::resource('crm-leads', CrmLeadController::class);
 Route::resource('crm-campaigns', CrmCampaignController::class);
 Route::resource('crm-followups', CrmFollowupController::class);

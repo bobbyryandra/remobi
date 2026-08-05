@@ -193,6 +193,7 @@
         <svg class="ax-nav__caret ax-icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M9 6l6 6l-6 6" /></svg>
       </button>
       <div class="ax-nav__children" role="group" data-ax-collapse-panel hidden>
+        <a class="ax-nav__item ax-nav__item--child" role="treeitem" aria-level="2" href="{{ route('crm-leads.kanban') }}" tabindex="-1"><span class="ax-nav__bar" aria-hidden="true"></span><span class="ax-nav__label">Pipeline</span></a>
         <a class="ax-nav__item ax-nav__item--child" role="treeitem" aria-level="2" href="{{ route('crm-leads.index') }}" tabindex="-1"><span class="ax-nav__bar" aria-hidden="true"></span><span class="ax-nav__label">Leads</span></a>
         <a class="ax-nav__item ax-nav__item--child" role="treeitem" aria-level="2" href="{{ route('crm-campaigns.index') }}" tabindex="-1"><span class="ax-nav__bar" aria-hidden="true"></span><span class="ax-nav__label">Campaigns</span></a>
         <a class="ax-nav__item ax-nav__item--child" role="treeitem" aria-level="2" href="{{ route('crm-followups.index') }}" tabindex="-1"><span class="ax-nav__bar" aria-hidden="true"></span><span class="ax-nav__label">Followups</span></a>

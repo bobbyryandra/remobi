@@ -17,61 +17,167 @@
   </div>
 </div>
 
-<div class="ax-card">
-  <div class="ax-card__body" style="padding:0;">
-    <div class="ax-table-responsive">
-      <table class="ax-table ax-table--hover">
-        <thead>
+{{-- KPI STATS ROW --}}
+<div class="ax-dash-grid">
+  {{-- 1 - Total --}}
+  <div class="ax-card ax-kpi ax-col--3" role="region" aria-label="Total Estimasi {{ $stats['total'] }}">
+    <div class="ax-card__body">
+      <div class="ax-kpi__top">
+        <span class="ax-kpi__icon ax-kpi__icon--c1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2V6a2 2 0 0 0 -2 -2h-2"/><path d="M9 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1H10a1 1 0 0 1 -1 -1V4z"/><path d="M12 12l4 4m0 -4l-4 4"/></svg>
+        </span>
+      </div>
+      <div class="ax-kpi__label">Total Estimasi</div>
+      <div class="ax-kpi__value ax-num">{{ $stats['total'] }}</div>
+    </div>
+  </div>
+
+  {{-- 2 - Approved --}}
+  <div class="ax-card ax-kpi ax-col--3" role="region" aria-label="Estimasi Approved {{ $stats['approved'] }}">
+    <div class="ax-card__body">
+      <div class="ax-kpi__top">
+        <span class="ax-kpi__icon ax-kpi__icon--c2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>
+        </span>
+      </div>
+      <div class="ax-kpi__label">Approved</div>
+      <div class="ax-kpi__value ax-num">{{ $stats['approved'] }}</div>
+    </div>
+  </div>
+
+  {{-- 3 - Pending --}}
+  <div class="ax-card ax-kpi ax-col--3" role="region" aria-label="Estimasi Pending {{ $stats['pending'] }}">
+    <div class="ax-card__body">
+      <div class="ax-kpi__top">
+        <span class="ax-kpi__icon ax-kpi__icon--c3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </span>
+      </div>
+      <div class="ax-kpi__label">Pending</div>
+      <div class="ax-kpi__value ax-num">{{ $stats['pending'] }}</div>
+    </div>
+  </div>
+
+  {{-- 4 - Total Biaya --}}
+  <div class="ax-card ax-kpi ax-col--3" role="region" aria-label="Total Biaya Rp{{ number_format($stats['total_biaya'], 0, ',', '.') }}">
+    <div class="ax-card__body">
+      <div class="ax-kpi__top">
+        <span class="ax-kpi__icon ax-kpi__icon--c4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.7 8a3 3 0 0 0 -2.7 -2h-4a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-4a3 3 0 0 1 -2.7 -2"/><path d="M12 3v3m0 12v3"/></svg>
+        </span>
+      </div>
+      <div class="ax-kpi__label">Total Biaya</div>
+      <div class="ax-kpi__value ax-num" style="font-size:var(--ax-text-xl);">Rp{{ number_format($stats['total_biaya'], 0, ',', '.') }}</div>
+    </div>
+  </div>
+
+{{-- DATA TABLE CARD --}}
+  <section class="ax-card ax-col--12" role="region" aria-label="Claim estimates table">
+
+    {{-- toolbar --}}
+    <div class="ax-card__header" style="flex-wrap:wrap;gap:var(--ax-space-3);">
+      <div class="ax-card__titles">
+        <span class="ax-card__eyebrow">CLAIM ESTIMATES</span>
+        <h2 class="ax-card__title">Daftar Estimasi Klaim</h2>
+        <p class="ax-card__subtitle ax-num" style="font-family:var(--ax-font-mono);">{{ $estimates->total() }} total estimasi</p>
+      </div>
+      <div class="ax-card__actions" style="flex-wrap:wrap;gap:var(--ax-space-2);">
+        <form method="GET" action="{{ route('claim-estimates.index') }}" style="display:contents;">
+          <div style="position:relative;flex:1 1 180px;min-width:160px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ax-text-subtle);"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
+            <input type="search" class="ax-input ax-input--sm" placeholder="Cari estimasi..." name="search" value="{{ request('search') }}" style="padding-inline-start:34px;" aria-label="Cari estimasi">
+          </div>
+          <select class="ax-select ax-select--sm" name="approved" aria-label="Filter approval" style="flex:1 1 140px;min-width:120px;">
+            <option value="">Semua Status</option>
+            <option value="1" {{ request('approved') === '1' ? 'selected' : '' }}>Approved</option>
+            <option value="0" {{ request('approved') === '0' ? 'selected' : '' }}>Pending</option>
+          </select>
+          <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm">
+            <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21l-6 -6"/></svg>
+            <span class="ax-btn__label">Cari</span>
+          </button>
+          @if(request('search') || request('approved') !== null && request('approved') !== '')
+            <a href="{{ route('claim-estimates.index') }}" class="ax-btn ax-btn--ghost ax-btn--sm">Reset</a>
+          @endif
+        </form>
+      </div>
+    </div>
+
+    @if($estimates->count() > 0)
+    {{-- table --}}
+    <div class="ax-table-wrap">
+      <table class="ax-table ax-table--hover" style="min-width:800px;">
+        <caption class="ax-visually-hidden">Daftar estimasi biaya klaim</caption>
+        <thead class="ax-table__head">
           <tr>
-            <th>Claim ID</th>
-            <th>Item</th>
-            <th>Biaya</th>
-            <th>Approved</th>
-            <th style="width:120px;">Aksi</th>
+            <th class="ax-table__th" scope="col">Claim ID</th>
+            <th class="ax-table__th" scope="col">Item</th>
+            <th class="ax-table__th ax-table__th--num" scope="col">Biaya</th>
+            <th class="ax-table__th" scope="col">Approved</th>
+            <th class="ax-table__th" scope="col" style="width:120px;">Aksi</th>
           </tr>
         </thead>
         <tbody>
-          @forelse($estimates as $estimate)
-            <tr>
-              <td><strong>{{ $estimate->claim->id ?? '-' }}</strong></td>
-              <td>{{ $estimate->item }}</td>
-              <td>Rp {{ number_format($estimate->biaya, 0, ',', '.') }}</td>
-              <td>
-                <span class="ax-badge ax-badge--soft ax-badge--{{ $estimate->approved ? 'success' : 'warning' }}">
-                  {{ $estimate->approved ? 'Approved' : 'Pending' }}
-                </span>
+          @foreach($estimates as $estimate)
+            <tr class="ax-table__row">
+              <td class="ax-table__td" style="font-weight:var(--ax-weight-medium);color:var(--ax-text-strong);">{{ $estimate->insuranceClaim->claim_number ?? '#' . $estimate->claim_id }}</td>
+              <td class="ax-table__td">{{ $estimate->item }}</td>
+              <td class="ax-table__td ax-table__td--num" style="color:var(--ax-text-strong);font-weight:var(--ax-weight-semibold);">Rp{{ number_format($estimate->biaya, 0, ',', '.') }}</td>
+              <td class="ax-table__td">
+                <span class="ax-badge ax-badge--soft ax-badge--pill ax-badge--{{ $estimate->approved ? 'success' : 'warning' }}"><span class="ax-badge__dot"></span>{{ $estimate->approved ? 'Approved' : 'Pending' }}</span>
               </td>
-              <td>
-                <div class="ax-cluster" style="gap:4px;">
-                  <a href="{{ route('claim-estimates.show', $estimate) }}" class="ax-btn ax-btn--ghost ax-btn--icon ax-btn--sm" title="Lihat">
-                    <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4-5.4 6-9 6c-3.6 0-6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></svg>
+              <td class="ax-table__td">
+                <div class="ax-cluster" style="gap:6px;flex-wrap:nowrap;">
+                  <a href="{{ route('claim-estimates.show', $estimate) }}" class="ax-btn ax-btn--secondary ax-btn--sm ax-btn--icon" aria-label="Lihat Detail">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;"><path d="M2 12s3-7.5 10-7.5 10 7.5 10 7.5-3 7.5-10 7.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
                   </a>
-                  <a href="{{ route('claim-estimates.edit', $estimate) }}" class="ax-btn ax-btn--ghost ax-btn--icon ax-btn--sm" title="Edit">
-                    <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1"/><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z"/><path d="M16 5l3 3"/></svg>
+                  <a href="{{ route('claim-estimates.edit', $estimate) }}" class="ax-btn ax-btn--secondary ax-btn--sm ax-btn--icon" aria-label="Edit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;"><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1"/><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z"/><path d="M16 5l3 3"/></svg>
                   </a>
                   <form action="{{ route('claim-estimates.destroy', $estimate) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin hapus estimasi ini?')">
                     @csrf @method('DELETE')
-                    <button type="submit" class="ax-btn ax-btn--ghost ax-btn--icon ax-btn--sm" title="Hapus">
-                      <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></svg>
+                    <button type="submit" class="ax-btn ax-btn--ghost ax-btn--icon ax-btn--sm" aria-label="Hapus" style="color:var(--ax-danger-500);">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;"><path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></svg>
                     </button>
                   </form>
                 </div>
               </td>
             </tr>
-          @empty
-            <tr>
-              <td colspan="5" style="text-align:center;padding:40px;color:var(--ax-text-muted);">
-                Belum ada estimasi klaim. <a href="{{ route('claim-estimates.create') }}">Tambah estimasi baru</a>
-              </td>
-            </tr>
-          @endforelse
+          @endforeach
         </tbody>
       </table>
     </div>
-  </div>
-  @if(method_exists($estimates, 'links'))
-    <div class="ax-card__footer" style="padding:12px 20px;">{{ $estimates->links() }}</div>
-  @endif
+
+    {{-- footer / pagination --}}
+    @if(method_exists($estimates, 'links') && $estimates->hasPages())
+    <div class="ax-card__footer ax-flex" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--ax-space-3);">
+      <span class="ax-pagination__summary ax-num" style="font-family:var(--ax-font-mono);font-size:var(--ax-text-xs);">
+        Showing {{ $estimates->firstItem() }}-{{ $estimates->lastItem() }} of {{ $estimates->total() }}
+      </span>
+      <nav class="ax-pagination" aria-label="Pagination">
+        {{ $estimates->links() }}
+      </nav>
+    </div>
+    @endif
+
+    @else
+    {{-- empty state --}}
+    <div class="ax-card__body" style="text-align:center;padding:var(--ax-space-10) var(--ax-space-5);">
+      <span class="ax-avatar ax-avatar--xl ax-avatar--squircle" style="background:var(--ax-surface-subtle);color:var(--ax-text-subtle);margin:0 auto var(--ax-space-4);display:flex;">
+        <svg class="ax-avatar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:28px;height:28px;">
+          <path d="M9 4H7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2V6a2 2 0 0 0 -2 -2h-2"/><path d="M9 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1H10a1 1 0 0 1 -1 -1V4z"/>
+        </svg>
+      </span>
+      <h3 style="color:var(--ax-text-strong);font-family:var(--ax-font-display);margin-bottom:var(--ax-space-2);">Belum ada estimasi</h3>
+      <p style="color:var(--ax-text-muted);font-size:var(--ax-text-sm);margin-bottom:var(--ax-space-4);">Mulai tambah estimasi biaya klaim asuransi.</p>
+      <a href="{{ route('claim-estimates.create') }}" class="ax-btn ax-btn--secondary">
+        <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg>
+        <span class="ax-btn__label">Tambah Estimasi</span>
+      </a>
+    </div>
+    @endif
+
+  </section>
 </div>
 
 @if(session('success'))
