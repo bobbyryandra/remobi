@@ -47,7 +47,7 @@ class GpsDeviceController extends Controller
             'unit_id' => 'required|exists:units,id',
             'device_id' => 'required|string|max:50|unique:gps_devices,device_id',
             'phone_number' => 'nullable|string|max:20',
-            'status' => 'required|in:active,inactive,maintenance',
+            'status' => 'required|in:active,inactive,offline,maintenance',
         ]);
 
         GpsDevice::create($validated);
@@ -77,7 +77,7 @@ class GpsDeviceController extends Controller
             'unit_id' => 'required|exists:units,id',
             'device_id' => 'required|string|max:50|unique:gps_devices,device_id,' . $gpsDevice->id,
             'phone_number' => 'nullable|string|max:20',
-            'status' => 'required|in:active,inactive,maintenance',
+            'status' => 'required|in:active,inactive,offline,maintenance',
         ]);
 
         $gpsDevice->update($validated);
