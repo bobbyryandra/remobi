@@ -17,13 +17,13 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Vendor</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">Perusahaan</td><td><strong>{{ $vendor->nama_perusahaan }}</strong></td></tr>
-        <tr><td style="font-weight:600;">NPWP</td><td>{{ $vendor->npwp ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Kontak</td><td>{{ $vendor->kontak_person ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Telepon</td><td>{{ $vendor->telepon ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Email</td><td>{{ $vendor->email ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Bank</td><td>{{ $vendor->bank_nama ?? '-' }} {{ $vendor->bank_rekening ? '('.$vendor->bank_rekening.')' : '' }}</td></tr>
-        <tr><td style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $vendor->status=='aktif'?'success':'danger' }}">{{ $vendor->status }}</span></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">Perusahaan</td><td class="ax-table__td"><strong>{{ $vendor->nama_perusahaan }}</strong></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">NPWP</td><td class="ax-table__td">{{ $vendor->npwp ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Kontak</td><td class="ax-table__td">{{ $vendor->kontak_person ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Telepon</td><td class="ax-table__td">{{ $vendor->telepon ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Email</td><td class="ax-table__td">{{ $vendor->email ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Bank</td><td class="ax-table__td">{{ $vendor->bank_nama ?? '-' }} {{ $vendor->bank_rekening ? '('.$vendor->bank_rekening.')' : '' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $vendor->status=='aktif'?'success':'danger' }}">{{ $vendor->status }}</span></td></tr>
       </table></div>
     </div>
   </div>
@@ -32,14 +32,14 @@
     <div class="ax-card__body" style="padding-top:0;">
       @if($vendor->contracts->count() > 0)
         <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-          <thead><tr><th>No. Kontrak</th><th>Unit</th><th>Mulai</th><th>Selesai</th><th>Status</th></tr></thead>
+          <thead><tr class="ax-table__row"><th>No. Kontrak</th><th>Unit</th><th>Mulai</th><th>Selesai</th><th>Status</th></tr></thead>
           <tbody>
             @foreach($vendor->contracts as $c)
-              <tr>
-                <td>{{ $c->nomor_kontrak }}</td>
-                <td>{{ $c->unit->plat_nomor ?? '-' }}</td>
-                <td>{{ $c->tanggal_mulai->format('d M Y') }}</td>
-                <td>{{ $c->tanggal_selesai->format('d M Y') }}</td>
+              <tr class="ax-table__row">
+                <td class="ax-table__td">{{ $c->nomor_kontrak }}</td>
+                <td class="ax-table__td">{{ $c->unit->plat_nomor ?? '-' }}</td>
+                <td class="ax-table__td">{{ $c->tanggal_mulai->format('d M Y') }}</td>
+                <td class="ax-table__td">{{ $c->tanggal_selesai->format('d M Y') }}</td>
                 <td><span class="ax-badge ax-badge--soft ax-badge--{{ $c->status=='aktif'?'success':'default' }}">{{ $c->status }}</span></td>
               </tr>
             @endforeach

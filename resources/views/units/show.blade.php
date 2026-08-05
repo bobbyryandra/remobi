@@ -20,45 +20,44 @@
   </div>
 </div>
 
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header">
     <h3 class="ax-card__title">Detail Unit</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" style="border:0;">
       <tbody>
-        <tr>
-          <td style="width:200px;font-weight:600;color:var(--ax-text-muted);">Plat Nomor</td>
-          <td>{{ $unit->plat_nomor }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">Plat Nomor</td>
+          <td class="ax-table__td">{{ $unit->plat_nomor }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Merk</td>
-          <td>{{ $unit->merk }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Merk</td>
+          <td class="ax-table__td">{{ $unit->merk }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Model</td>
-          <td>{{ $unit->model }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Model</td>
+          <td class="ax-table__td">{{ $unit->model }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Tahun</td>
-          <td>{{ $unit->tahun }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tahun</td>
+          <td class="ax-table__td">{{ $unit->tahun }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Warna</td>
-          <td>{{ $unit->warna }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Warna</td>
+          <td class="ax-table__td">{{ $unit->warna }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Harga Perolehan</td>
-          <td>Rp{{ number_format($unit->harga_perolehan, 0, ',', '.') }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Harga Perolehan</td>
+          <td class="ax-table__td">Rp{{ number_format($unit->harga_perolehan, 0, ',', '.') }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Metode Beli</td>
-          <td>{{ $unit->metode_beli === 'cash' ? 'Cash' : 'Kredit' }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Metode Beli</td>
+          <td class="ax-table__td">{{ $unit->metode_beli === 'cash' ? 'Cash' : 'Kredit' }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Kepemilikan</td>
-          <td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Kepemilikan</td>
+          <td class="ax-table__td">
             @php
               $ownBadge = $unit->ownership_type === 'owned' ? 'primary' : 'warning';
             @endphp
@@ -67,9 +66,9 @@
             </span>
           </td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Status</td>
-          <td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Status</td>
+          <td class="ax-table__td">
             @php
               $statusBadge = match($unit->status) {
                 'available' => 'success',
@@ -91,9 +90,9 @@
             <span class="ax-badge ax-badge--soft ax-badge--{{ $statusBadge }}">{{ $statusLabel }}</span>
           </td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">KM Saat Ini</td>
-          <td>{{ number_format($unit->km_sekarang, 0, ',', '.') }} km</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">KM Saat Ini</td>
+          <td class="ax-table__td">{{ number_format($unit->km_sekarang, 0, ',', '.') }} km</td>
         </tr>
       </tbody>
     </table></div>
@@ -107,9 +106,9 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <table class="ax-table ax-table--hover">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
         <thead>
-          <tr>
+          <tr class="ax-table__row">
             <th>No. Booking</th>
             <th>Customer</th>
             <th>Tgl Mulai</th>
@@ -119,12 +118,12 @@
         </thead>
         <tbody>
           @foreach($unit->bookings as $booking)
-            <tr>
-              <td><a href="{{ route('bookings.show', $booking) }}">{{ $booking->no_booking }}</a></td>
-              <td>{{ $booking->customer->nama ?? '-' }}</td>
-              <td>{{ \Carbon\Carbon::parse($booking->tgl_mulai)->format('d M Y') }}</td>
-              <td>{{ \Carbon\Carbon::parse($booking->tgl_selesai)->format('d M Y') }}</td>
-              <td>
+            <tr class="ax-table__row">
+              <td class="ax-table__td"><a href="{{ route('bookings.show', $booking) }}">{{ $booking->no_booking }}</a></td>
+              <td class="ax-table__td">{{ $booking->customer->nama ?? '-' }}</td>
+              <td class="ax-table__td">{{ \Carbon\Carbon::parse($booking->tgl_mulai)->format('d M Y') }}</td>
+              <td class="ax-table__td">{{ \Carbon\Carbon::parse($booking->tgl_selesai)->format('d M Y') }}</td>
+              <td class="ax-table__td">
                 @php
                   $bStatus = match($booking->status) {
                     'pending' => 'warning',
@@ -140,7 +139,7 @@
             </tr>
           @endforeach
         </tbody>
-      </table>
+      </table></div>
     </div>
   </div>
 </div>
@@ -153,9 +152,9 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <table class="ax-table ax-table--hover">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
         <thead>
-          <tr>
+          <tr class="ax-table__row">
             <th>Tipe</th>
             <th>KM</th>
             <th>Biaya</th>
@@ -165,8 +164,8 @@
         </thead>
         <tbody>
           @foreach($unit->maintenances as $m)
-            <tr>
-              <td>
+            <tr class="ax-table__row">
+              <td class="ax-table__td">
                 @php
                   $mBadge = match($m->tipe) {
                     'service_rutin' => 'success',
@@ -189,18 +188,16 @@
                 @endphp
                 <span class="ax-badge ax-badge--soft ax-badge--{{ $mBadge }}">{{ $mLabel }}</span>
               </td>
-              <td>{{ number_format($m->km_saat_ini, 0, ',', '.') }} km</td>
-              <td>Rp{{ number_format($m->biaya, 0, ',', '.') }}</td>
-              <td>{{ \Carbon\Carbon::parse($m->tgl_service)->format('d M Y') }}</td>
-              <td>{{ $m->bengkel ?? '-' }}</td>
+              <td class="ax-table__td">{{ number_format($m->km_saat_ini, 0, ',', '.') }} km</td>
+              <td class="ax-table__td">Rp{{ number_format($m->biaya, 0, ',', '.') }}</td>
+              <td class="ax-table__td">{{ \Carbon\Carbon::parse($m->tgl_service)->format('d M Y') }}</td>
+              <td class="ax-table__td">{{ $m->bengkel ?? '-' }}</td>
             </tr>
           @endforeach
         </tbody>
-      </table>
+      </table></div>
     </div>
   </div>
 </div>
 @endif
-  </div>
-</div>
 @endsection

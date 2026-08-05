@@ -22,12 +22,12 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Pembayaran</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">Claim ID</td><td>{{ $payment->claim->id ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Amount</td><td><strong>Rp {{ number_format($payment->amount, 0, ',', '.') }}</strong></td></tr>
-        <tr><td style="font-weight:600;">Tanggal Bayar</td><td>{{ $payment->paid_at ? \Carbon\Carbon::parse($payment->paid_at)->format('d M Y') : '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Metode</td><td>{{ $payment->metode }}</td></tr>
-        <tr><td style="font-weight:600;">Dibuat</td><td>{{ $payment->created_at->format('d M Y H:i') }}</td></tr>
-      </table></div></div>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">Claim ID</td><td class="ax-table__td">{{ $payment->claim->id ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Amount</td><td class="ax-table__td"><strong>Rp {{ number_format($payment->amount, 0, ',', '.') }}</strong></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tanggal Bayar</td><td class="ax-table__td">{{ $payment->paid_at ? \Carbon\Carbon::parse($payment->paid_at)->format('d M Y') : '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Metode</td><td class="ax-table__td">{{ $payment->metode }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Dibuat</td><td class="ax-table__td">{{ $payment->created_at->format('d M Y H:i') }}</td></tr>
+      </table></div>
     </div>
   </div>
 </div>

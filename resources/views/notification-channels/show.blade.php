@@ -20,25 +20,24 @@
   </div>
 </div>
 
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header">
     <h3 class="ax-card__title">Detail Channel</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" style="border:0;">
       <tbody>
-        <tr>
-          <td style="width:200px;font-weight:600;color:var(--ax-text-muted);">Nama</td>
-          <td><strong>{{ $notificationChannel->name }}</strong></td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">Nama</td>
+          <td class="ax-table__td"><strong>{{ $notificationChannel->name }}</strong></td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Slug</td>
-          <td><code>{{ $notificationChannel->slug }}</code></td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Slug</td>
+          <td class="ax-table__td"><code>{{ $notificationChannel->slug }}</code></td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Status</td>
-          <td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Status</td>
+          <td class="ax-table__td">
             @if($notificationChannel->is_active)
               <span class="ax-badge ax-badge--soft ax-badge--success">Aktif</span>
             @else
@@ -46,13 +45,13 @@
             @endif
           </td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Dibuat</td>
-          <td>{{ \Carbon\Carbon::parse($notificationChannel->created_at)->format('d M Y H:i') }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Dibuat</td>
+          <td class="ax-table__td">{{ \Carbon\Carbon::parse($notificationChannel->created_at)->format('d M Y H:i') }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Diupdate</td>
-          <td>{{ \Carbon\Carbon::parse($notificationChannel->updated_at)->format('d M Y H:i') }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Diupdate</td>
+          <td class="ax-table__td">{{ \Carbon\Carbon::parse($notificationChannel->updated_at)->format('d M Y H:i') }}</td>
         </tr>
       </tbody>
     </table></div>
@@ -66,9 +65,9 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <table class="ax-table ax-table--hover">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
         <thead>
-          <tr>
+          <tr class="ax-table__row">
             <th>Nama</th>
             <th>Subjek</th>
             <th style="width:100px;">Aksi</th>
@@ -76,10 +75,10 @@
         </thead>
         <tbody>
           @foreach($notificationChannel->templates as $template)
-            <tr>
-              <td><strong>{{ $template->name }}</strong></td>
-              <td>{{ $template->subject ?? '-' }}</td>
-              <td>
+            <tr class="ax-table__row">
+              <td class="ax-table__td"><strong>{{ $template->name }}</strong></td>
+              <td class="ax-table__td">{{ $template->subject ?? '-' }}</td>
+              <td class="ax-table__td">
                 <a href="{{ route('notification-templates.show', $template) }}" class="ax-btn ax-btn--ghost ax-btn--icon ax-btn--sm" title="Lihat">
                   <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4-5.4 6-9 6c-3.6 0-6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></svg>
                 </a>
@@ -87,11 +86,9 @@
             </tr>
           @endforeach
         </tbody>
-      </table>
+      </table></div>
     </div>
   </div>
 </div>
 @endif
-  </div>
-</div>
 @endsection

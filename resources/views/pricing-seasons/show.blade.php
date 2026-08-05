@@ -12,19 +12,16 @@
     </div>
   </div>
 </div>
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
     <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-      <tr><td style="width:200px;font-weight:600;">Nama</td><td><strong>{{ $season->nama }}</strong></td></tr>
-      <tr><td style="font-weight:600;">Periode</td><td>{{ $season->tanggal_mulai->format('d M Y') }} - {{ $season->tanggal_selesai->format('d M Y') }}</td></tr>
-      <tr><td style="font-weight:600;">Multiplier</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $season->multiplier }}x</span></td></tr>
-      <tr><td style="font-weight:600;">Unit Type</td><td>{{ $season->unitType->type_name ?? 'Semua Unit' }}</td></tr>
-      <tr><td style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $season->is_active?'success':'default' }}">{{ $season->is_active ? 'Active' : 'Inactive' }}</span></td></tr>
-    </table></div></div>
-  </div>
-</div>
+      <tr class="ax-table__row"><td class="ax-table__td" style="width:200px;font-weight:600;">Nama</td><td class="ax-table__td"><strong>{{ $season->nama }}</strong></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Periode</td><td class="ax-table__td">{{ $season->tanggal_mulai->format('d M Y') }} - {{ $season->tanggal_selesai->format('d M Y') }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Multiplier</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $season->multiplier }}x</span></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Unit Type</td><td class="ax-table__td">{{ $season->unitType->type_name ?? 'Semua Unit' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $season->is_active?'success':'default' }}">{{ $season->is_active ? 'Active' : 'Inactive' }}</span></td></tr>
+    </table></div>
   </div>
 </div>
 @endsection

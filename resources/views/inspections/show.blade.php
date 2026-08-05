@@ -14,24 +14,21 @@
   </div>
 </div>
 
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Inspeksi</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
     <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-      <tr><td style="width:200px;font-weight:600;">Booking</td><td><a href="{{ route('bookings.show', $inspection->booking) }}">{{ $inspection->booking->no_booking ?? '-' }}</a></td></tr>
-      <tr><td style="font-weight:600;">Customer</td><td>{{ $inspection->booking->customer->nama ?? '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Unit</td><td>{{ $inspection->booking->unit->plat_nomor ?? '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $inspection->tipe === 'awal' ? 'info' : 'warning' }}">{{ $inspection->tipe }}</span></td></tr>
-      <tr><td style="font-weight:600;">KM</td><td>{{ number_format($inspection->km) }} KM</td></tr>
-      <tr><td style="font-weight:600;">BBM</td><td>{{ $inspection->bbm_liter ?? '-' }} Liter</td></tr>
-      <tr><td style="font-weight:600;">Fuel Policy</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ str_replace('_', ' ', $inspection->fuel_policy) }}</span></td></tr>
-      <tr><td style="font-weight:600;">Denda BBM</td><td>{{ $inspection->fuel_denda ? 'Rp'.number_format($inspection->fuel_denda, 0, ',', '.') : '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Catatan Kondisi</td><td>{{ $inspection->kondisi_notes ?? '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Dibuat</td><td>{{ $inspection->created_at->format('d M Y H:i') }}</td></tr>
-    </table></div></div>
-  </div>
-</div>
+      <tr class="ax-table__row"><td class="ax-table__td" style="width:200px;font-weight:600;">Booking</td><td class="ax-table__td"><a href="{{ route('bookings.show', $inspection->booking) }}">{{ $inspection->booking->no_booking ?? '-' }}</a></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Customer</td><td class="ax-table__td">{{ $inspection->booking->customer->nama ?? '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Unit</td><td class="ax-table__td">{{ $inspection->booking->unit->plat_nomor ?? '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $inspection->tipe === 'awal' ? 'info' : 'warning' }}">{{ $inspection->tipe }}</span></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">KM</td><td class="ax-table__td">{{ number_format($inspection->km) }} KM</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">BBM</td><td class="ax-table__td">{{ $inspection->bbm_liter ?? '-' }} Liter</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Fuel Policy</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ str_replace('_', ' ', $inspection->fuel_policy) }}</span></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Denda BBM</td><td class="ax-table__td">{{ $inspection->fuel_denda ? 'Rp'.number_format($inspection->fuel_denda, 0, ',', '.') : '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Catatan Kondisi</td><td class="ax-table__td">{{ $inspection->kondisi_notes ?? '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Dibuat</td><td class="ax-table__td">{{ $inspection->created_at->format('d M Y H:i') }}</td></tr>
+    </table></div>
   </div>
 </div>
 @endsection

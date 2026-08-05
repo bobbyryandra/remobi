@@ -22,16 +22,16 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Pricing</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">No. Booking</td><td>{{ $pricing->booking->no_booking ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Base Rate</td><td>Rp {{ number_format($pricing->base_rate, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:600;">Seasonal Multiplier</td><td>{{ $pricing->seasonal_multiplier }}x</td></tr>
-        <tr><td style="font-weight:600;">Promo Discount</td><td>Rp {{ number_format($pricing->promo_discount, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:600;">Corporate Rate</td><td>Rp {{ number_format($pricing->corporate_rate ?? 0, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:600;">Final Rate</td><td>Rp {{ number_format($pricing->final_rate, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:600;">PPN (11%)</td><td>Rp {{ number_format($pricing->ppn, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:600;"><strong>Total</strong></td><td><strong>Rp {{ number_format($pricing->total, 0, ',', '.') }}</strong></td></tr>
-        <tr><td style="font-weight:600;">Dibuat</td><td>{{ $pricing->created_at->format('d M Y H:i') }}</td></tr>
-      </table></div></div>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">No. Booking</td><td class="ax-table__td">{{ $pricing->booking->no_booking ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Base Rate</td><td class="ax-table__td">Rp {{ number_format($pricing->base_rate, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Seasonal Multiplier</td><td class="ax-table__td">{{ $pricing->seasonal_multiplier }}x</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Promo Discount</td><td class="ax-table__td">Rp {{ number_format($pricing->promo_discount, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Corporate Rate</td><td class="ax-table__td">Rp {{ number_format($pricing->corporate_rate ?? 0, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Final Rate</td><td class="ax-table__td">Rp {{ number_format($pricing->final_rate, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">PPN (11%)</td><td class="ax-table__td">Rp {{ number_format($pricing->ppn, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;"><strong>Total</strong></td><td class="ax-table__td"><strong>Rp {{ number_format($pricing->total, 0, ',', '.') }}</strong></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Dibuat</td><td class="ax-table__td">{{ $pricing->created_at->format('d M Y H:i') }}</td></tr>
+      </table></div>
     </div>
   </div>
 </div>

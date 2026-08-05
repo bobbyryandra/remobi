@@ -22,16 +22,16 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Rate</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">Customer</td><td>{{ $rate->customer->nama ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Unit Type</td><td>{{ $rate->unit_type }}</td></tr>
-        <tr><td style="font-weight:600;">Rate Khusus</td><td>Rp {{ number_format($rate->rate_khusus, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:600;">Min Booking/Bulan</td><td>{{ $rate->min_booking_per_bulan }}</td></tr>
-        <tr><td style="font-weight:600;">Credit Term</td><td>{{ $rate->credit_term }}</td></tr>
-        <tr><td style="font-weight:600;">Status</td>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">Customer</td><td class="ax-table__td">{{ $rate->customer->nama ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Unit Type</td><td class="ax-table__td">{{ $rate->unit_type }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Rate Khusus</td><td class="ax-table__td">Rp {{ number_format($rate->rate_khusus, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Min Booking/Bulan</td><td class="ax-table__td">{{ $rate->min_booking_per_bulan }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Credit Term</td><td class="ax-table__td">{{ $rate->credit_term }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Status</td>
           <td><span class="ax-badge ax-badge--soft ax-badge--{{ $rate->is_active ? 'success' : 'default' }}">{{ $rate->is_active ? 'Active' : 'Inactive' }}</span></td>
         </tr>
-        <tr><td style="font-weight:600;">Dibuat</td><td>{{ $rate->created_at->format('d M Y') }}</td></tr>
-      </table></div></div>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Dibuat</td><td class="ax-table__td">{{ $rate->created_at->format('d M Y') }}</td></tr>
+      </table></div>
     </div>
   </div>
 </div>

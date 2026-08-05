@@ -22,11 +22,11 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Pengguna</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">Nama</td><td>{{ $user->name }}</td></tr>
-        <tr><td style="font-weight:600;">Email</td><td>{{ $user->email }}</td></tr>
-        <tr><td style="font-weight:600;">Role</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $user->role === 'superadmin' ? 'danger' : ($user->role === 'admin' ? 'info' : ($user->role === 'operator' ? 'warning' : 'accent')) }}">{{ $user->role }}</span></td></tr>
-        <tr><td style="font-weight:600;">Telepon</td><td>{{ $user->phone ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $user->status === 'aktif' ? 'success' : 'danger' }}">{{ $user->status }}</span></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">Nama</td><td class="ax-table__td">{{ $user->name }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Email</td><td class="ax-table__td">{{ $user->email }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Role</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $user->role === 'superadmin' ? 'danger' : ($user->role === 'admin' ? 'info' : ($user->role === 'operator' ? 'warning' : 'accent')) }}">{{ $user->role }}</span></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Telepon</td><td class="ax-table__td">{{ $user->phone ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $user->status === 'aktif' ? 'success' : 'danger' }}">{{ $user->status }}</span></td></tr>
       </table></div>
     </div>
   </div>
@@ -35,8 +35,8 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Metadata</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">Dibuat Pada</td><td>{{ $user->created_at?->format('d M Y H:i') }}</td></tr>
-        <tr><td style="font-weight:600;">Terakhir Diperbarui</td><td>{{ $user->updated_at?->format('d M Y H:i') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">Dibuat Pada</td><td class="ax-table__td">{{ $user->created_at?->format('d M Y H:i') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Terakhir Diperbarui</td><td class="ax-table__td">{{ $user->updated_at?->format('d M Y H:i') }}</td></tr>
       </table></div>
     </div>
   </div>

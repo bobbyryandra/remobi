@@ -12,20 +12,17 @@
     </div>
   </div>
 </div>
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail Laporan</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
     <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-      <tr><td style="width:180px;font-weight:600;">Nama</td><td><strong>{{ $report->name }}</strong></td></tr>
-      <tr><td style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ str_replace('_', ' ', $report->type) }}</span></td></tr>
-      <tr><td style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $report->status=='generated'?'success':($report->status=='failed'?'danger':'default') }}">{{ $report->status }}</span></td></tr>
-      <tr><td style="font-weight:600;">File</td><td>{{ $report->file_url ? '<a href="'.$report->file_url.'" target="_blank">Download</a>' : '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Generated</td><td>{{ $report->generated_at ? $report->generated_at->format('d M Y H:i') : '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Dibuat</td><td>{{ $report->created_at->format('d M Y H:i') }}</td></tr>
-    </table></div></div>
-  </div>
-</div>
+      <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">Nama</td><td class="ax-table__td"><strong>{{ $report->name }}</strong></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ str_replace('_', ' ', $report->type) }}</span></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $report->status=='generated'?'success':($report->status=='failed'?'danger':'default') }}">{{ $report->status }}</span></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">File</td><td class="ax-table__td">{{ $report->file_url ? '<a href="'.$report->file_url.'" target="_blank">Download</a>' : '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Generated</td><td class="ax-table__td">{{ $report->generated_at ? $report->generated_at->format('d M Y H:i') : '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Dibuat</td><td class="ax-table__td">{{ $report->created_at->format('d M Y H:i') }}</td></tr>
+    </table></div>
   </div>
 </div>
 @endsection

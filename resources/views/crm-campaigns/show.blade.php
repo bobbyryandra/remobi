@@ -22,21 +22,21 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Campaign</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">Nama</td><td><strong>{{ $campaign->nama }}</strong></td></tr>
-        <tr><td style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $campaign->tipe }}</span></td></tr>
-        <tr><td style="font-weight:600;">Tanggal Mulai</td><td>{{ $campaign->tgl_mulai ? $campaign->tgl_mulai->format('d M Y') : '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Tanggal Selesai</td><td>{{ $campaign->tgl_selesai ? $campaign->tgl_selesai->format('d M Y') : '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Status</td>
-          <td>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">Nama</td><td class="ax-table__td"><strong>{{ $campaign->nama }}</strong></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $campaign->tipe }}</span></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tanggal Mulai</td><td class="ax-table__td">{{ $campaign->tgl_mulai ? $campaign->tgl_mulai->format('d M Y') : '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tanggal Selesai</td><td class="ax-table__td">{{ $campaign->tgl_selesai ? $campaign->tgl_selesai->format('d M Y') : '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Status</td>
+          <td class="ax-table__td">
             @php $sc = match($campaign->status){'draft'=>'default','aktif'=>'success','selesai'=>'accent','dibatalkan'=>'danger',default=>'default'}; @endphp
             <span class="ax-badge ax-badge--soft ax-badge--{{ $sc }}">{{ $campaign->status }}</span>
           </td>
         </tr>
-        <tr><td style="font-weight:600;">Anggaran</td><td>Rp {{ number_format($campaign->anggaran ?? 0, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:600;">Target Leads</td><td>{{ $campaign->target_leads ?? 0 }}</td></tr>
-        <tr><td style="font-weight:600;">Leads Deal</td><td>{{ $campaign->leads_deal ?? 0 }}</td></tr>
-        <tr><td style="font-weight:600;">Deskripsi</td><td>{{ $campaign->deskripsi ?? '-' }}</td></tr>
-      </table></div></div>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Anggaran</td><td class="ax-table__td">Rp {{ number_format($campaign->anggaran ?? 0, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Target Leads</td><td class="ax-table__td">{{ $campaign->target_leads ?? 0 }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Leads Deal</td><td class="ax-table__td">{{ $campaign->leads_deal ?? 0 }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Deskripsi</td><td class="ax-table__td">{{ $campaign->deskripsi ?? '-' }}</td></tr>
+      </table></div>
     </div>
   </div>
 </div>

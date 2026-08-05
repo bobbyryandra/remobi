@@ -14,24 +14,21 @@
   </div>
 </div>
 
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Kontrak</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
     <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-      <tr><td style="width:200px;font-weight:600;">No. Kontrak</td><td><strong>{{ $contract->no_kontrak }}</strong></td></tr>
-      <tr><td style="font-weight:600;">Booking</td><td><a href="{{ route('bookings.show', $contract->booking) }}">{{ $contract->booking->no_booking ?? '-' }}</a></td></tr>
-      <tr><td style="font-weight:600;">Customer</td><td>{{ $contract->booking->customer->nama ?? '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Unit</td><td>{{ $contract->booking->unit->plat_nomor ?? '-' }} ({{ $contract->booking->unit->merk ?? '' }} {{ $contract->booking->unit->model ?? '' }})</td></tr>
-      <tr><td style="font-weight:600;">Tanggal Mulai</td><td>{{ \Carbon\Carbon::parse($contract->tgl_mulai)->format('d M Y') }}</td></tr>
-      <tr><td style="font-weight:600;">Tanggal Akhir</td><td>{{ \Carbon\Carbon::parse($contract->tgl_akhir)->format('d M Y') }}</td></tr>
-      <tr><td style="font-weight:600;">Jenis Jaminan</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $contract->jenis_jaminan }}</span></td></tr>
-      <tr><td style="font-weight:600;">Nomor Jaminan</td><td>{{ $contract->nomor_jaminan ?? '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Syarat</td><td>{{ $contract->syarat ?? '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Dibuat</td><td>{{ $contract->created_at->format('d M Y H:i') }}</td></tr>
-    </table></div></div>
-  </div>
-</div>
+      <tr class="ax-table__row"><td class="ax-table__td" style="width:200px;font-weight:600;">No. Kontrak</td><td class="ax-table__td"><strong>{{ $contract->no_kontrak }}</strong></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Booking</td><td class="ax-table__td"><a href="{{ route('bookings.show', $contract->booking) }}">{{ $contract->booking->no_booking ?? '-' }}</a></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Customer</td><td class="ax-table__td">{{ $contract->booking->customer->nama ?? '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Unit</td><td class="ax-table__td">{{ $contract->booking->unit->plat_nomor ?? '-' }} ({{ $contract->booking->unit->merk ?? '' }} {{ $contract->booking->unit->model ?? '' }})</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tanggal Mulai</td><td class="ax-table__td">{{ \Carbon\Carbon::parse($contract->tgl_mulai)->format('d M Y') }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tanggal Akhir</td><td class="ax-table__td">{{ \Carbon\Carbon::parse($contract->tgl_akhir)->format('d M Y') }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Jenis Jaminan</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $contract->jenis_jaminan }}</span></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Nomor Jaminan</td><td class="ax-table__td">{{ $contract->nomor_jaminan ?? '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Syarat</td><td class="ax-table__td">{{ $contract->syarat ?? '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Dibuat</td><td class="ax-table__td">{{ $contract->created_at->format('d M Y H:i') }}</td></tr>
+    </table></div>
   </div>
 </div>
 @endsection

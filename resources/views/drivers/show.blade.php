@@ -20,33 +20,32 @@
   </div>
 </div>
 
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header">
     <h3 class="ax-card__title">Detail Driver</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" style="border:0;">
       <tbody>
-        <tr>
-          <td style="width:200px;font-weight:600;color:var(--ax-text-muted);">Nama</td>
-          <td>{{ $driver->nama }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">Nama</td>
+          <td class="ax-table__td">{{ $driver->nama }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">No. SIM</td>
-          <td>{{ $driver->no_sim }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">No. SIM</td>
+          <td class="ax-table__td">{{ $driver->no_sim }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Telp</td>
-          <td>{{ $driver->telp ?? '-' }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Telp</td>
+          <td class="ax-table__td">{{ $driver->telp ?? '-' }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Alamat</td>
-          <td>{{ $driver->alamat ?? '-' }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Alamat</td>
+          <td class="ax-table__td">{{ $driver->alamat ?? '-' }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Shift</td>
-          <td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Shift</td>
+          <td class="ax-table__td">
             @php
               $shiftBadge = match($driver->shift) {
                 'pagi' => 'warning',
@@ -58,17 +57,17 @@
             <span class="ax-badge ax-badge--soft ax-badge--{{ $shiftBadge }}">{{ ucfirst($driver->shift) }}</span>
           </td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Tarif Harian</td>
-          <td>Rp{{ number_format($driver->tarif_harian, 0, ',', '.') }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tarif Harian</td>
+          <td class="ax-table__td">Rp{{ number_format($driver->tarif_harian, 0, ',', '.') }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Tarif Overtime</td>
-          <td>Rp{{ number_format($driver->tarif_overtime, 0, ',', '.') }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tarif Overtime</td>
+          <td class="ax-table__td">Rp{{ number_format($driver->tarif_overtime, 0, ',', '.') }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Status</td>
-          <td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Status</td>
+          <td class="ax-table__td">
             @php
               $statusBadge = match($driver->status) {
                 'aktif' => 'success',
@@ -92,9 +91,9 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <table class="ax-table ax-table--hover">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
         <thead>
-          <tr>
+          <tr class="ax-table__row">
             <th>No. Booking</th>
             <th>Unit</th>
             <th>Tgl Mulai</th>
@@ -104,12 +103,12 @@
         </thead>
         <tbody>
           @foreach($driver->bookings as $booking)
-            <tr>
-              <td><a href="{{ route('bookings.show', $booking) }}">{{ $booking->no_booking }}</a></td>
-              <td>{{ $booking->unit->plat_nomor ?? '-' }}</td>
-              <td>{{ \Carbon\Carbon::parse($booking->tgl_mulai)->format('d M Y') }}</td>
-              <td>{{ \Carbon\Carbon::parse($booking->tgl_selesai)->format('d M Y') }}</td>
-              <td>
+            <tr class="ax-table__row">
+              <td class="ax-table__td"><a href="{{ route('bookings.show', $booking) }}">{{ $booking->no_booking }}</a></td>
+              <td class="ax-table__td">{{ $booking->unit->plat_nomor ?? '-' }}</td>
+              <td class="ax-table__td">{{ \Carbon\Carbon::parse($booking->tgl_mulai)->format('d M Y') }}</td>
+              <td class="ax-table__td">{{ \Carbon\Carbon::parse($booking->tgl_selesai)->format('d M Y') }}</td>
+              <td class="ax-table__td">
                 @php
                   $bStatus = match($booking->status) {
                     'pending' => 'warning',
@@ -125,11 +124,9 @@
             </tr>
           @endforeach
         </tbody>
-      </table>
+      </table></div>
     </div>
   </div>
 </div>
 @endif
-  </div>
-</div>
 @endsection

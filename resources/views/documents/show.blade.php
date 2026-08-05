@@ -14,20 +14,17 @@
   </div>
 </div>
 
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Dokumen</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
     <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-      <tr><td style="width:200px;font-weight:600;">Booking</td><td><a href="{{ route('bookings.show', $document->booking) }}">{{ $document->booking->no_booking ?? '-' }}</a></td></tr>
-      <tr><td style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $document->tipe }}</span></td></tr>
-      <tr><td style="font-weight:600;">Nama File</td><td>{{ $document->original_name }}</td></tr>
-      <tr><td style="font-weight:600;">URL</td><td><a href="{{ $document->file_url }}" target="_blank">{{ $document->file_url }}</a></td></tr>
-      <tr><td style="font-weight:600;">Catatan</td><td>{{ $document->catatan ?? '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Diupload</td><td>{{ $document->created_at->format('d M Y H:i') }}</td></tr>
-    </table></div></div>
-  </div>
-</div>
+      <tr class="ax-table__row"><td class="ax-table__td" style="width:200px;font-weight:600;">Booking</td><td class="ax-table__td"><a href="{{ route('bookings.show', $document->booking) }}">{{ $document->booking->no_booking ?? '-' }}</a></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $document->tipe }}</span></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Nama File</td><td class="ax-table__td">{{ $document->original_name }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">URL</td><td class="ax-table__td"><a href="{{ $document->file_url }}" target="_blank">{{ $document->file_url }}</a></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Catatan</td><td class="ax-table__td">{{ $document->catatan ?? '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Diupload</td><td class="ax-table__td">{{ $document->created_at->format('d M Y H:i') }}</td></tr>
+    </table></div>
   </div>
 </div>
 @endsection

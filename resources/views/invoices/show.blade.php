@@ -12,22 +12,19 @@
     </div>
   </div>
 </div>
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail Invoice</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
     <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-      <tr><td style="width:200px;font-weight:600;">No. Invoice</td><td><strong>{{ $invoice->no_invoice }}</strong></td></tr>
-      <tr><td style="font-weight:600;">Booking</td><td><a href="{{ route('bookings.show', $invoice->booking) }}">{{ $invoice->booking->no_booking ?? '-' }}</a></td></tr>
-      <tr><td style="font-weight:600;">DPP</td><td>Rp{{ number_format($invoice->dpp, 0, ',', '.') }}</td></tr>
-      <tr><td style="font-weight:600;">PPN Rate</td><td>{{ $invoice->ppn_rate }}%</td></tr>
-      <tr><td style="font-weight:600;">PPN Amount</td><td>Rp{{ number_format($invoice->ppn_amount, 0, ',', '.') }}</td></tr>
-      <tr><td style="font-weight:600;border-top:2px solid var(--ax-border);">Total</td><td style="border-top:2px solid var(--ax-border);"><strong>Rp{{ number_format($invoice->total, 0, ',', '.') }}</strong></td></tr>
-      <tr><td style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $invoice->status=='paid'?'success':($invoice->status=='sent'?'warning':($invoice->status=='cancelled'?'danger':'default')) }}">{{ $invoice->status }}</span></td></tr>
-      <tr><td style="font-weight:600;">Jatuh Tempo</td><td>{{ $invoice->due_date ? \Carbon\Carbon::parse($invoice->due_date)->format('d M Y') : '-' }}</td></tr>
-    </table></div></div>
-  </div>
-</div>
+      <tr class="ax-table__row"><td class="ax-table__td" style="width:200px;font-weight:600;">No. Invoice</td><td class="ax-table__td"><strong>{{ $invoice->no_invoice }}</strong></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Booking</td><td class="ax-table__td"><a href="{{ route('bookings.show', $invoice->booking) }}">{{ $invoice->booking->no_booking ?? '-' }}</a></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">DPP</td><td class="ax-table__td">Rp{{ number_format($invoice->dpp, 0, ',', '.') }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">PPN Rate</td><td class="ax-table__td">{{ $invoice->ppn_rate }}%</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">PPN Amount</td><td class="ax-table__td">Rp{{ number_format($invoice->ppn_amount, 0, ',', '.') }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;border-top:2px solid var(--ax-border);">Total</td><td class="ax-table__td" style="border-top:2px solid var(--ax-border);"><strong>Rp{{ number_format($invoice->total, 0, ',', '.') }}</strong></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $invoice->status=='paid'?'success':($invoice->status=='sent'?'warning':($invoice->status=='cancelled'?'danger':'default')) }}">{{ $invoice->status }}</span></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Jatuh Tempo</td><td class="ax-table__td">{{ $invoice->due_date ? \Carbon\Carbon::parse($invoice->due_date)->format('d M Y') : '-' }}</td></tr>
+    </table></div>
   </div>
 </div>
 @endsection

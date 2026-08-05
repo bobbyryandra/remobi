@@ -39,10 +39,10 @@
     </div>
     <div class="ax-card__body" style="padding-top:0;">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">No. Penawaran</td><td><strong>{{ $quotation->no_quotation }}</strong></td></tr>
-        <tr>
-          <td style="font-weight:600;">Status</td>
-          <td>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">No. Penawaran</td><td class="ax-table__td"><strong>{{ $quotation->no_quotation }}</strong></td></tr>
+        <tr class="ax-table__row">
+          <td class="ax-table__td" style="font-weight:600;">Status</td>
+          <td class="ax-table__td">
             @php
               $statusBadge = match($quotation->status) {
                 'accepted' => 'success',
@@ -64,44 +64,44 @@
             <span class="ax-badge ax-badge--soft ax-badge--pill ax-badge--{{ $statusBadge }}"><span class="ax-badge__dot"></span>{{ $statusLabel }}</span>
           </td>
         </tr>
-        <tr><td style="font-weight:600;">Berlaku Sampai</td><td>{{ $quotation->valid_until ? $quotation->valid_until->format('d F Y') : '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Berlaku Sampai</td><td class="ax-table__td">{{ $quotation->valid_until ? $quotation->valid_until->format('d F Y') : '-' }}</td></tr>
         @if($quotation->booking_id)
-        <tr><td style="font-weight:600;">Booking Terkait</td><td><a href="{{ route('bookings.show', $quotation->booking) }}" style="color:var(--ax-accent);font-weight:600;">{{ $quotation->booking->no_booking }}</a></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Booking Terkait</td><td class="ax-table__td"><a href="{{ route('bookings.show', $quotation->booking) }}" style="color:var(--ax-accent);font-weight:600;">{{ $quotation->booking->no_booking }}</a></td></tr>
         @endif
       </table></div>
 
       <h3 style="font-size:var(--ax-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ax-text-muted);margin:var(--ax-space-5) 0 var(--ax-space-3);">Customer</h3>
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">Nama</td><td>{{ $quotation->nama_customer ?: ($quotation->customer?->nama ?: '-') }}</td></tr>
-        <tr><td style="font-weight:600;">Perusahaan</td><td>{{ $quotation->perusahaan ?: ($quotation->customer?->perusahaan ?: '-') }}</td></tr>
-        <tr><td style="font-weight:600;">Telepon</td><td>{{ $quotation->telp_customer ?: ($quotation->customer?->telp ?: '-') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">Nama</td><td class="ax-table__td">{{ $quotation->nama_customer ?: ($quotation->customer?->nama ?: '-') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Perusahaan</td><td class="ax-table__td">{{ $quotation->perusahaan ?: ($quotation->customer?->perusahaan ?: '-') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Telepon</td><td class="ax-table__td">{{ $quotation->telp_customer ?: ($quotation->customer?->telp ?: '-') }}</td></tr>
         @if($quotation->email_customer)
-        <tr><td style="font-weight:600;">Email</td><td>{{ $quotation->email_customer }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Email</td><td class="ax-table__td">{{ $quotation->email_customer }}</td></tr>
         @endif
       </table></div>
 
       <h3 style="font-size:var(--ax-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ax-text-muted);margin:var(--ax-space-5) 0 var(--ax-space-3);">Kendaraan & Periode</h3>
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">Kendaraan</td><td>{{ $quotation->nama_unit ?: trim(($quotation->unit?->merk ?? '') . ' ' . ($quotation->unit?->model ?? '')) ?: '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Plat Nomor</td><td>{{ $quotation->plat_nomor ?: ($quotation->unit?->plat_nomor ?: '-') }}</td></tr>
-        <tr><td style="font-weight:600;">Tipe Sewa</td><td>{{ $quotation->tipe === 'long_term' ? 'Long Term' : 'Short Term' }}</td></tr>
-        <tr><td style="font-weight:600;">Tanggal Mulai</td><td>{{ $quotation->tgl_mulai?->format('d F Y') }}</td></tr>
-        <tr><td style="font-weight:600;">Tanggal Selesai</td><td>{{ $quotation->tgl_selesai?->format('d F Y') }}</td></tr>
-        <tr><td style="font-weight:600;">Durasi</td><td>{{ $quotation->durasi_hari }} hari</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">Kendaraan</td><td class="ax-table__td">{{ $quotation->nama_unit ?: trim(($quotation->unit?->merk ?? '') . ' ' . ($quotation->unit?->model ?? '')) ?: '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Plat Nomor</td><td class="ax-table__td">{{ $quotation->plat_nomor ?: ($quotation->unit?->plat_nomor ?: '-') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tipe Sewa</td><td class="ax-table__td">{{ $quotation->tipe === 'long_term' ? 'Long Term' : 'Short Term' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tanggal Mulai</td><td class="ax-table__td">{{ $quotation->tgl_mulai?->format('d F Y') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tanggal Selesai</td><td class="ax-table__td">{{ $quotation->tgl_selesai?->format('d F Y') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Durasi</td><td class="ax-table__td">{{ $quotation->durasi_hari }} hari</td></tr>
       </table></div>
 
       <h3 style="font-size:var(--ax-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ax-text-muted);margin:var(--ax-space-5) 0 var(--ax-space-3);">Rincian Harga</h3>
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">Tarif per Hari</td><td>Rp{{ number_format($quotation->tarif_per_hari, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:600;">Subtotal ({{ $quotation->durasi_hari }} hari)</td><td>Rp{{ number_format($quotation->subtotal, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">Tarif per Hari</td><td class="ax-table__td">Rp{{ number_format($quotation->tarif_per_hari, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Subtotal ({{ $quotation->durasi_hari }} hari)</td><td class="ax-table__td">Rp{{ number_format($quotation->subtotal, 0, ',', '.') }}</td></tr>
         @if($quotation->extra_charge > 0)
-        <tr><td style="font-weight:600;">Biaya Tambahan</td><td>Rp{{ number_format($quotation->extra_charge, 0, ',', '.') }}@if($quotation->extra_charge_desc) ({{ $quotation->extra_charge_desc }})@endif</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Biaya Tambahan</td><td class="ax-table__td">Rp{{ number_format($quotation->extra_charge, 0, ',', '.') }}@if($quotation->extra_charge_desc) ({{ $quotation->extra_charge_desc }})@endif</td></tr>
         @endif
         @if($quotation->discount > 0)
-        <tr><td style="font-weight:600;">Diskon</td><td style="color:var(--ax-danger-500);">- Rp{{ number_format($quotation->discount, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Diskon</td><td class="ax-table__td" style="color:var(--ax-danger-500);">- Rp{{ number_format($quotation->discount, 0, ',', '.') }}</td></tr>
         @endif
-        <tr><td style="font-weight:600;">PPN ({{ $quotation->ppn_rate }}%)</td><td>Rp{{ number_format($quotation->ppn_amount, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:800;border-top:2px solid var(--ax-border);">Total</td><td style="font-weight:800;border-top:2px solid var(--ax-border);font-size:var(--ax-text-lg);">Rp{{ number_format($quotation->total, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">PPN ({{ $quotation->ppn_rate }}%)</td><td class="ax-table__td">Rp{{ number_format($quotation->ppn_amount, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:800;border-top:2px solid var(--ax-border);">Total</td><td class="ax-table__td" style="font-weight:800;border-top:2px solid var(--ax-border);font-size:var(--ax-text-lg);">Rp{{ number_format($quotation->total, 0, ',', '.') }}</td></tr>
       </table></div>
 
       @if($quotation->catatan || $quotation->syarat_ketentuan)
@@ -123,13 +123,13 @@
     </div>
     <div class="ax-card__body">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="font-weight:600;">Dibuat</td><td>{{ $quotation->created_at->format('d M Y H:i') }}</td></tr>
-        <tr><td style="font-weight:600;">Diperbarui</td><td>{{ $quotation->updated_at->format('d M Y H:i') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Dibuat</td><td class="ax-table__td">{{ $quotation->created_at->format('d M Y H:i') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Diperbarui</td><td class="ax-table__td">{{ $quotation->updated_at->format('d M Y H:i') }}</td></tr>
         @if($quotation->customer_id)
-        <tr><td style="font-weight:600;">Customer DB</td><td><a href="{{ route('customers.show', $quotation->customer) }}" style="color:var(--ax-accent);">{{ $quotation->customer->nama }}</a></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Customer DB</td><td class="ax-table__td"><a href="{{ route('customers.show', $quotation->customer) }}" style="color:var(--ax-accent);">{{ $quotation->customer->nama }}</a></td></tr>
         @endif
         @if($quotation->unit_id)
-        <tr><td style="font-weight:600;">Unit DB</td><td><a href="{{ route('units.show', $quotation->unit) }}" style="color:var(--ax-accent);">{{ $quotation->unit->plat_nomor }}</a></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Unit DB</td><td class="ax-table__td"><a href="{{ route('units.show', $quotation->unit) }}" style="color:var(--ax-accent);">{{ $quotation->unit->plat_nomor }}</a></td></tr>
         @endif
       </table></div>
 

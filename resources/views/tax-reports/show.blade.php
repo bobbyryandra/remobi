@@ -12,19 +12,16 @@
     </div>
   </div>
 </div>
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail Laporan</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
     <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-      <tr><td style="width:200px;font-weight:600;">Periode</td><td><strong>{{ $report->periode }}</strong></td></tr>
-      <tr><td style="font-weight:600;">PPN Keluaran</td><td>Rp{{ number_format($report->ppn_keluaran, 0, ',', '.') }}</td></tr>
-      <tr><td style="font-weight:600;">PPN Masukan</td><td>Rp{{ number_format($report->ppn_masukan, 0, ',', '.') }}</td></tr>
-      <tr><td style="font-weight:600;border-top:2px solid var(--ax-border);">Selisih</td><td style="border-top:2px solid var(--ax-border);"><strong>Rp{{ number_format($report->ppn_keluaran - $report->ppn_masukan, 0, ',', '.') }}</strong></td></tr>
-      <tr><td style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $report->status=='submitted'?'success':'default' }}">{{ $report->status }}</span></td></tr>
-    </table></div></div>
-  </div>
-</div>
+      <tr class="ax-table__row"><td class="ax-table__td" style="width:200px;font-weight:600;">Periode</td><td class="ax-table__td"><strong>{{ $report->periode }}</strong></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">PPN Keluaran</td><td class="ax-table__td">Rp{{ number_format($report->ppn_keluaran, 0, ',', '.') }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">PPN Masukan</td><td class="ax-table__td">Rp{{ number_format($report->ppn_masukan, 0, ',', '.') }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;border-top:2px solid var(--ax-border);">Selisih</td><td class="ax-table__td" style="border-top:2px solid var(--ax-border);"><strong>Rp{{ number_format($report->ppn_keluaran - $report->ppn_masukan, 0, ',', '.') }}</strong></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $report->status=='submitted'?'success':'default' }}">{{ $report->status }}</span></td></tr>
+    </table></div>
   </div>
 </div>
 @endsection

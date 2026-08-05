@@ -20,29 +20,28 @@
   </div>
 </div>
 
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header">
     <h3 class="ax-card__title">Informasi Device</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" style="border:0;">
       <tbody>
-        <tr>
-          <td style="width:200px;font-weight:600;color:var(--ax-text-muted);">Unit</td>
-          <td>{{ $device->unit->plat_nomor ?? '-' }} ({{ $device->unit->merk }} {{ $device->unit->model }})</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">Unit</td>
+          <td class="ax-table__td">{{ $device->unit->plat_nomor ?? '-' }} ({{ $device->unit->merk }} {{ $device->unit->model }})</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Device ID</td>
-          <td><code>{{ $device->device_id }}</code></td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Device ID</td>
+          <td class="ax-table__td"><code>{{ $device->device_id }}</code></td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Phone Number</td>
-          <td>{{ $device->phone_number }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Phone Number</td>
+          <td class="ax-table__td">{{ $device->phone_number }}</td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Status</td>
-          <td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Status</td>
+          <td class="ax-table__td">
             @php
               $statusBadge = match($device->status) {
                 'active' => 'success',
@@ -55,9 +54,9 @@
             <span class="ax-badge ax-badge--soft ax-badge--{{ $statusBadge }}">{{ ucfirst($device->status) }}</span>
           </td>
         </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Last Ping</td>
-          <td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Last Ping</td>
+          <td class="ax-table__td">
             @if($device->last_ping_at)
               {{ \Carbon\Carbon::parse($device->last_ping_at)->format('d M Y H:i:s') }}
               <span style="color:var(--ax-text-muted);">({{ \Carbon\Carbon::parse($device->last_ping_at)->diffForHumans() }})</span>
@@ -67,9 +66,9 @@
           </td>
         </tr>
         @if($device->notes)
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Catatan</td>
-          <td>{{ $device->notes }}</td>
+        <tr class="ax-table__row">
+          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Catatan</td>
+          <td class="ax-table__td">{{ $device->notes }}</td>
         </tr>
         @endif
       </tbody>
@@ -84,9 +83,9 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <table class="ax-table ax-table--hover">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
         <thead>
-          <tr>
+          <tr class="ax-table__row">
             <th>Timestamp</th>
             <th>Latitude</th>
             <th>Longitude</th>
@@ -95,15 +94,15 @@
         </thead>
         <tbody>
           @foreach($device->tracks->take(10) as $track)
-            <tr>
-              <td>{{ \Carbon\Carbon::parse($track->timestamp)->format('d M Y H:i') }}</td>
-              <td>{{ number_format($track->latitude, 6) }}</td>
-              <td>{{ number_format($track->longitude, 6) }}</td>
-              <td>{{ number_format($track->speed, 1) }} km/h</td>
+            <tr class="ax-table__row">
+              <td class="ax-table__td">{{ \Carbon\Carbon::parse($track->timestamp)->format('d M Y H:i') }}</td>
+              <td class="ax-table__td">{{ number_format($track->latitude, 6) }}</td>
+              <td class="ax-table__td">{{ number_format($track->longitude, 6) }}</td>
+              <td class="ax-table__td">{{ number_format($track->speed, 1) }} km/h</td>
             </tr>
           @endforeach
         </tbody>
-      </table>
+      </table></div>
     </div>
   </div>
   <div class="ax-card__footer" style="padding:12px 20px;">
@@ -111,6 +110,4 @@
   </div>
 </div>
 @endif
-  </div>
-</div>
 @endsection

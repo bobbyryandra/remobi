@@ -22,14 +22,14 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Klaim</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:180px;font-weight:600;">No. Booking</td><td>{{ $claim->booking->no_booking ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Unit</td><td>{{ $claim->unit->plat_nomor ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Policy</td><td>{{ $claim->policy->no_policy ?? '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Tanggal Kejadian</td><td>{{ $claim->tgl_kejadian ? \Carbon\Carbon::parse($claim->tgl_kejadian)->format('d M Y') : '-' }}</td></tr>
-        <tr><td style="font-weight:600;">Lokasi</td><td>{{ $claim->lokasi }}</td></tr>
-        <tr><td style="font-weight:600;">Deskripsi</td><td>{{ $claim->deskripsi }}</td></tr>
-        <tr><td style="font-weight:600;">Status</td>
-          <td>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:180px;font-weight:600;">No. Booking</td><td class="ax-table__td">{{ $claim->booking->no_booking ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Unit</td><td class="ax-table__td">{{ $claim->unit->plat_nomor ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Policy</td><td class="ax-table__td">{{ $claim->policy->no_policy ?? '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tanggal Kejadian</td><td class="ax-table__td">{{ $claim->tgl_kejadian ? \Carbon\Carbon::parse($claim->tgl_kejadian)->format('d M Y') : '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Lokasi</td><td class="ax-table__td">{{ $claim->lokasi }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Deskripsi</td><td class="ax-table__td">{{ $claim->deskripsi }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Status</td>
+          <td class="ax-table__td">
             @php
               $statusClass = match($claim->status) {
                 'draft' => 'default',
@@ -44,8 +44,8 @@
             <span class="ax-badge ax-badge--soft ax-badge--{{ $statusClass }}">{{ $claim->status }}</span>
           </td>
         </tr>
-        <tr><td style="font-weight:600;">Dibuat</td><td>{{ $claim->created_at->format('d M Y H:i') }}</td></tr>
-      </table></div></div>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Dibuat</td><td class="ax-table__td">{{ $claim->created_at->format('d M Y H:i') }}</td></tr>
+      </table></div>
     </div>
   </div>
 </div>

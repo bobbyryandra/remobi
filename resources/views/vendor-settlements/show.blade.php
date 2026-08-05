@@ -17,15 +17,15 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail Settlement</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-        <tr><td style="width:200px;font-weight:600;">Vendor</td><td><strong>{{ $settlement->vendor->nama_perusahaan ?? '-' }}</strong></td></tr>
-        <tr><td style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $settlement->periode_type }}</span></td></tr>
-        <tr><td style="font-weight:600;">Periode</td><td>{{ $settlement->periode_mulai->format('d M Y') }} - {{ $settlement->periode_selesai->format('d M Y') }}</td></tr>
-        <tr><td style="font-weight:600;">Total Hari</td><td>{{ $settlement->total_hari }}</td></tr>
-        <tr><td style="font-weight:600;">Total Revenue</td><td>Rp{{ number_format($settlement->total_revenue, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:600;">Vendor Cost</td><td>Rp{{ number_format($settlement->total_vendor_cost, 0, ',', '.') }}</td></tr>
-        <tr><td style="font-weight:600;border-top:2px solid var(--ax-border);">Margin</td><td style="border-top:2px solid var(--ax-border);"><strong>Rp{{ number_format($settlement->total_margin, 0, ',', '.') }}</strong></td></tr>
-        <tr><td style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $settlement->status=='paid'?'success':($settlement->status=='partial'?'warning':'default') }}">{{ $settlement->status }}</span></td></tr>
-        <tr><td style="font-weight:600;">Dibayar</td><td>{{ $settlement->paid_at ? $settlement->paid_at->format('d M Y H:i') : '-' }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="width:200px;font-weight:600;">Vendor</td><td class="ax-table__td"><strong>{{ $settlement->vendor->nama_perusahaan ?? '-' }}</strong></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $settlement->periode_type }}</span></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Periode</td><td class="ax-table__td">{{ $settlement->periode_mulai->format('d M Y') }} - {{ $settlement->periode_selesai->format('d M Y') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Total Hari</td><td class="ax-table__td">{{ $settlement->total_hari }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Total Revenue</td><td class="ax-table__td">Rp{{ number_format($settlement->total_revenue, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Vendor Cost</td><td class="ax-table__td">Rp{{ number_format($settlement->total_vendor_cost, 0, ',', '.') }}</td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;border-top:2px solid var(--ax-border);">Margin</td><td class="ax-table__td" style="border-top:2px solid var(--ax-border);"><strong>Rp{{ number_format($settlement->total_margin, 0, ',', '.') }}</strong></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $settlement->status=='paid'?'success':($settlement->status=='partial'?'warning':'default') }}">{{ $settlement->status }}</span></td></tr>
+        <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Dibayar</td><td class="ax-table__td">{{ $settlement->paid_at ? $settlement->paid_at->format('d M Y H:i') : '-' }}</td></tr>
       </table></div>
     </div>
   </div>
@@ -34,16 +34,16 @@
     <div class="ax-card__body" style="padding-top:0;">
       @if($settlement->items->count() > 0)
         <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-          <thead><tr><th>Booking</th><th>Tanggal</th><th>Hari</th><th>Tarif</th><th>Cost</th><th>Margin</th></tr></thead>
+          <thead><tr class="ax-table__row"><th>Booking</th><th>Tanggal</th><th>Hari</th><th>Tarif</th><th>Cost</th><th>Margin</th></tr></thead>
           <tbody>
             @foreach($settlement->items as $item)
-              <tr>
-                <td>{{ $item->booking->no_booking ?? '-' }}</td>
-                <td>{{ $item->tanggal->format('d M Y') }}</td>
-                <td>{{ $item->hari }}</td>
-                <td>Rp{{ number_format($item->tarif_sewa, 0, ',', '.') }}</td>
-                <td>Rp{{ number_format($item->vendor_cost, 0, ',', '.') }}</td>
-                <td>Rp{{ number_format($item->margin, 0, ',', '.') }}</td>
+              <tr class="ax-table__row">
+                <td class="ax-table__td">{{ $item->booking->no_booking ?? '-' }}</td>
+                <td class="ax-table__td">{{ $item->tanggal->format('d M Y') }}</td>
+                <td class="ax-table__td">{{ $item->hari }}</td>
+                <td class="ax-table__td">Rp{{ number_format($item->tarif_sewa, 0, ',', '.') }}</td>
+                <td class="ax-table__td">Rp{{ number_format($item->vendor_cost, 0, ',', '.') }}</td>
+                <td class="ax-table__td">Rp{{ number_format($item->margin, 0, ',', '.') }}</td>
               </tr>
             @endforeach
           </tbody>

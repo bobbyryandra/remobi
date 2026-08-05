@@ -14,23 +14,20 @@
   </div>
 </div>
 
-<div class="ax-dash-grid">
-  <div class="ax-card ax-col--6">
+<div class="ax-card">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Maintenance</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
     <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
-      <tr><td style="width:200px;font-weight:600;">Unit</td><td><a href="{{ route('units.show', $maintenance->unit) }}">{{ $maintenance->unit->plat_nomor ?? '-' }} ({{ $maintenance->unit->merk ?? '' }} {{ $maintenance->unit->model ?? '' }})</a></td></tr>
-      <tr><td style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ str_replace('_', ' ', $maintenance->tipe) }}</span></td></tr>
-      <tr><td style="font-weight:600;">KM Saat Ini</td><td>{{ $maintenance->km_saat_ini ? number_format($maintenance->km_saat_ini).' KM' : '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Biaya</td><td><strong>Rp{{ number_format($maintenance->biaya, 0, ',', '.') }}</strong></td></tr>
-      <tr><td style="font-weight:600;">Tanggal Service</td><td>{{ \Carbon\Carbon::parse($maintenance->tgl_service)->format('d M Y') }}</td></tr>
-      <tr><td style="font-weight:600;">Bengkel</td><td>{{ $maintenance->bengkel ?? '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Nota</td><td>{{ $maintenance->nota_url ? '<a href="'.$maintenance->nota_url.'" target="_blank">Lihat Nota</a>' : '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Keterangan</td><td>{{ $maintenance->keterangan ?? '-' }}</td></tr>
-      <tr><td style="font-weight:600;">Dicatat</td><td>{{ $maintenance->created_at->format('d M Y H:i') }}</td></tr>
-    </table></div></div>
-  </div>
-</div>
+      <tr class="ax-table__row"><td class="ax-table__td" style="width:200px;font-weight:600;">Unit</td><td class="ax-table__td"><a href="{{ route('units.show', $maintenance->unit) }}">{{ $maintenance->unit->plat_nomor ?? '-' }} ({{ $maintenance->unit->merk ?? '' }} {{ $maintenance->unit->model ?? '' }})</a></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ str_replace('_', ' ', $maintenance->tipe) }}</span></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">KM Saat Ini</td><td class="ax-table__td">{{ $maintenance->km_saat_ini ? number_format($maintenance->km_saat_ini).' KM' : '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Biaya</td><td class="ax-table__td"><strong>Rp{{ number_format($maintenance->biaya, 0, ',', '.') }}</strong></td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tanggal Service</td><td class="ax-table__td">{{ \Carbon\Carbon::parse($maintenance->tgl_service)->format('d M Y') }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Bengkel</td><td class="ax-table__td">{{ $maintenance->bengkel ?? '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Nota</td><td class="ax-table__td">{{ $maintenance->nota_url ? '<a href="'.$maintenance->nota_url.'" target="_blank">Lihat Nota</a>' : '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Keterangan</td><td class="ax-table__td">{{ $maintenance->keterangan ?? '-' }}</td></tr>
+      <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Dicatat</td><td class="ax-table__td">{{ $maintenance->created_at->format('d M Y H:i') }}</td></tr>
+    </table></div>
   </div>
 </div>
 @endsection
