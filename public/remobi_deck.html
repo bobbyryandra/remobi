@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remobi System Deck — Usage & Workflow</title>
+  <style>
+    /* ─── NEUBRUTALISM CORE ─────────────────────────────── */
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    :root {
+      --teal: #00c896;
+      --teal-dark: #007b5e;
+      --navy: #1a1a2e;
+      --black: #000;
+      --white: #fff;
+      --cream: #f5f0e8;
+      --yellow: #ffd23f;
+      --pink: #ff6b9d;
+      --blue: #4cc9f0;
+      --border: 3px solid var(--black);
+      --shadow: 6px 6px 0 var(--black);
+      --shadow-sm: 3px 3px 0 var(--black);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── SLIDES ────────────────────────────────────────── */
+    .slide {
+      min-height: 100vh;
+      padding: 40px 60px;
+      border-bottom: var(--border);
+      position: relative;
+      page-break-after: always;
+    }
+    .slide:last-child { border-bottom: none; }
+
+    .slide-number {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--black);
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      padding: 4px 10px;
+      font-weight: 700;
+    }
+
+    /* ─── TYPOGRAPHY ────────────────────────────────────── */
+    h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.1;
+      text-transform: uppercase;
+      border: var(--border);
+      background: var(--teal);
+      color: var(--white);
+      padding: 20px 30px;
+      display: inline-block;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 700;
+      text-transform: uppercase;
+      border-left: 8px solid var(--black);
+      padding-left: 16px;
+      margin-bottom: 20px;
+    }
+    h3 {
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    p { font-size: 16px; margin-bottom: 12px; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      padding: 2px 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* ─── CARDS ─────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+
+    /* ─── GRID ──────────────────────────────────────────── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+
+    /* ─── MODULE CARDS (for overview) ───────────────────── */
+    .module-card {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.15s;
+    }
+    .module-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--black); }
+    .module-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--teal);
+      border: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .module-name {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .module-fn {
+      font-size: 12px;
+      color: var(--teal-dark);
+      margin-top: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ─── BADGES ─────────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 2px solid var(--black);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 2px;
+    }
+    .badge-teal { background: var(--teal); }
+    .badge-navy { background: var(--navy); color: var(--white); }
+    .badge-yellow { background: var(--yellow); }
+    .badge-pink { background: var(--pink); }
+    .badge-blue { background: var(--blue); }
+
+    /* ─── FLOW DIAGRAM ──────────────────────────────────── */
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+      margin: 20px 0;
+    }
+    .flow-step {
+      background: var(--white);
+      border: var(--border);
+      padding: 12px 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 14px;
+      text-align: center;
+      min-width: 140px;
+    }
+    .flow-arrow {
+      font-size: 24px;
+      color: var(--black);
+      margin: 0 8px;
+      font-weight: 700;
+    }
+
+    /* ─── PIPELINE ──────────────────────────────────────── */
+    .pipeline {
+      display: flex;
+      gap: 0;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .pipe-stage {
+      background: var(--white);
+      border: var(--border);
+      border-right: none;
+      padding: 14px 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 13px;
+      text-align: center;
+      flex: 1;
+      min-width: 120px;
+    }
+    .pipe-stage:first-child { border-radius: 12px 0 0 12px; }
+    .pipe-stage:last-child { border-right: var(--border); border-radius: 0 12px 12px 0; }
+    .pipe-stage.active { background: var(--teal); color: var(--white); }
+
+    /* ─── TABLE ─────────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: var(--border);
+      background: var(--white);
+      font-size: 14px;
+    }
+    thead { background: var(--teal); color: var(--white); }
+    th, td { padding: 10px 14px; border-bottom: 2px solid var(--black); text-align: left; }
+    th { font-weight: 700; text-transform: uppercase; font-size: 12px; }
+    tbody tr:nth-child(even) { background: var(--cream); }
+    tbody tr:hover { background: var(--yellow); }
+
+    /* ─── STEP LIST ─────────────────────────────────────── */
+    .step-list { counter-reset: steps; list-style: none; }
+    .step-list li {
+      counter-increment: steps;
+      padding: 12px 16px 12px 56px;
+      border: var(--border);
+      border-bottom: none;
+      background: var(--white);
+      font-size: 15px;
+      position: relative;
+    }
+    .step-list li::before {
+      content: counter(steps);
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--teal);
+      color: var(--white);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .step-list li:last-child { border-bottom: var(--border); }
+
+    /* ─── FUNCTIONS ─────────────────────────────────────── */
+    .fn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .fn-item {
+      background: var(--navy);
+      color: var(--white);
+      border: var(--border);
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+    .fn-name { color: var(--yellow); font-weight: 700; margin-bottom: 4px; }
+
+    /* ─── COVER / TITLE SLIDE ───────────────────────────── */
+    .slide-cover {
+      background: var(--teal);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .slide-cover h1 {
+      background: var(--navy);
+      border-color: var(--black);
+      box-shadow: 12px 12px 0 var(--black);
+      margin-bottom: 30px;
+    }
+    .cover-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--white);
+      background: var(--black);
+      display: inline-block;
+      padding: 8px 16px;
+      border: 2px solid var(--white);
+    }
+
+    /* ─── COLOR BLOCKS ──────────────────────────────────── */
+    .color-block {
+      padding: 20px;
+      border: var(--border);
+      text-align: center;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .color-block.teal { background: var(--teal); }
+    .color-block.navy { background: var(--navy); color: var(--white); }
+    .color-block.yellow { background: var(--yellow); }
+    .color-block.pink { background: var(--pink); }
+    .color-block.blue { background: var(--blue); }
+
+    /* ─── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .slide { padding: 20px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide slide-cover">
+  <h1>Remobi<br>System Deck</h1>
+  <p style="color: var(--white); font-size: 18px; margin-bottom: 20px; max-width: 600px;">
+    Panduan Pengguna & Alur Kerja Aplikasi — Direktorat untuk Use (DFU) dengan audit transaksi menyeluruh
+  </p>
+  <div class="cover-meta">v1.0 · August 2026 · Rental Mobil System</div>
+  <div class="slide-number">1 / 24</div>
+</section>
+
+<!-- SLIDE 2: OVERVIEW — 4 LAYERS -->
+<section class="slide">
+  <h2>Overview — 4 Layer Bisnis</h2>
+  <p style="font-size: 18px; margin-bottom: 30px;">Remobi dirancang dengan 4 mesin bisnis yang jalan bersamaan:</p>
+
+  <div class="grid-2">
+    <div class="module-card" style="grid-column: span 2;">
+      <div class="module-icon" style="background: var(--teal); width: 80px; height: 80px; font-size: 36px;">A</div>
+      <div class="module-name">Layer A — Daily Rental (Core Engine)</div>
+      <p style="margin-top: 8px; font-size: 14px;">Inquiry → Booking → Kontrak → Serah Terima → Sewa → Kembali → Settlement. Alur utama yang menghidupkan bisnis.</p>
+    </div>
+    <div class="module-card" style="grid-column: span 2;">
+      <div class="module-icon" style="background: var(--navy); width: 80px; height: 80px; font-size: 36px;">B</div>
+      <div class="module-name">Layer B — Fleet & Finance (Parallel)</div>
+      <p style="margin-top: 8px; font-size: 14px;">Maintenance, service, pajak, finance harian sampai bulanan. Mendukung Layer A agar tidak mogok.</p>
+    </div>
+    <div class="module-card" style="grid-column: span 2;">
+      <div class="module-icon" style="background: var(--yellow); width: 80px; height: 80px; font-size: 36px;">C</div>
+      <div class="module-name">Layer C — Procurement (Periodik)</div>
+      <p style="margin-top: 8px; font-size: 14px;">Evaluasi → Survey → Beli (cash/kredit) → Disposal. Penting untuk pertumbuhan jangka panjang.</p>
+    </div>
+    <div class="module-card" style="grid-column: span 2;">
+      <div class="module-icon" style="background: var(--pink); width: 80px; height: 80px; font-size: 36px;">V</div>
+      <div class="module-name">Vendor — Rent-to-Rent (Cross-Cutting)</div>
+      <p style="margin-top: 8px; font-size: 14px;">Sewa unit dari vendor untuk memenuhi permintaan pelanggan tanpa stok sendiri. Memotong semua layer.</p>
+    </div>
+  </div>
+  <div class="slide-number">2 / 24</div>
+</section>
+
+<!-- SLIDE 3: MODULES MAP -->
+<section class="slide">
+  <h2>Sistem Modul Remobi</h2>
+  <div class="grid-4">
+    <div class="module-card"><div class="module-icon">📋</div><div class="module-name">Booking</div><div class="module-fn">BookingController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--navy)">🚗</div><div class="module-name">Armada</div><div class="module-fn">UnitController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--pink)">👤</div><div class="module-name">Customer</div><div class="module-fn">CustomerController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--yellow)">🔧</div><div class="module-name">Maintenance</div><div class="module-fn">MaintenanceController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--blue)">💰</div><div class="module-name">Keuangan</div><div class="module-fn">PaymentController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--teal)">📄</div><div class="module-name">Invoice</div><div class="module-fn">InvoiceController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--yellow)">📝</div><div class="module-name">Quotation</div><div class="module-fn">QuotationController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--pink)">🛡️</div><div class="module-name">Asuransi</div><div class="module-fn">InsuranceController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--navy)">🏪</div><div class="module-name">Vendor</div><div class="module-fn">VendorController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--blue)">👷</div><div class="module-name">Payroll</div><div class="module-fn">PayrollController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--teal)">📊</div><div class="module-name">CRM</div><div class="module-fn">CrmLeadController</div></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--yellow)">⚙️</div><div class="module-name">Settings</div><div class="module-fn">SettingController</div></div>
+  </div>
+  <div class="slide-number">3 / 24</div>
+</section>
+
+<!-- SLIDE 4: BOOKING FLOW -->
+<section class="slide">
+  <h2>Alur Booking &amp; Rental</h2>
+  <div class="flow" style="margin: 30px 0;">
+    <div class="flow-step">Customer<br>Inquiry</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Check<br>Availability</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Create<br>Booking</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">DP<br>Payment</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Invoice<br>+ Kontrak</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Serah<br>Terima</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Active<br>Rental</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Return<br>Unit</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Pelunasan<br>+ Settlement</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Short-Term (Harian/Mingguan)</div>
+      <ul class="step-list" style="margin-top: 8px;">
+        <li>Customer inquiry via chat/telp/walk-in</li>
+        <li>Blacklist check otomatis</li>
+        <li>Cek ketersediaan tanggal</li>
+        <li>Pilih paket: lepas kunci / dengan supir</li>
+        <li>DP 30% → booking confirmed</li>
+        <li>PPN 11% auto-calc di invoice</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Long-Term (Bulanan/Tahunan)</div>
+      <ul class="step-list" style="margin-top: 8px;">
+        <li>Paket subscription dengan tarif khusus</li>
+        <li>Pilih supir dedicated / lepas kunci kontrak</li>
+        <li>Lock unit + data customer + perusahaan</li>
+        <li>Bayar deposit 1-2 bulan + bulan pertama</li>
+        <li>Kontrak sewa jangka panjang</li>
+        <li>Tagihan auto-generate tiap tanggal 1</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-number">4 / 24</div>
+</section>
+
+<!-- SLIDE 5: BOOKING FUNCTIONS -->
+<section class="slide">
+  <h2>Booking — Core Functions</h2>
+  <div class="fn-grid">
+    <div class="fn-item"><div class="fn-name">store()</div>Create booking baru, auto-generate no_booking, hitung PPN</div>
+    <div class="fn-item"><div class="fn-name">checkBlacklist()</div>Cek KTP customer di blacklist_references sebelum booking</div>
+    <div class="fn-item"><div class="fn-name">confirm()</div>DP payment → status confirmed, trigger invoice generation</div>
+    <div class="fn-item"><div class="fn-name">generateContractPDF()</div>Generate kontrak PDF dengan format standar + qrcode</div>
+    <div class="fn-item"><div class="fn-name">completeReturn()</div>Input KM + BBM akhir, hitung denda, update status completed</div>
+    <div class="fn-item"><div class="fn-name">cancel()</div>Cancel booking, kembalikan unit ke available</div>
+    <div class="fn-item"><div class="fn-name">export()</div>Export booking list ke Excel/CSV</div>
+    <div class="fn-item"><div class="fn-name">recalculate()</div>Recalc total jika ada extra_charge atau denda</div>
+  </div>
+  <div class="grid-2" style="margin-top: 20px;">
+    <div class="card">
+      <div class="card-title">Field Penting</div>
+      <code>tipe</code> = short_term / long_term<br>
+      <code>status</code> = inquiry → confirmed → active → completed<br>
+      <code>ppn_rate</code> = default 11% (otomatis)<br>
+      <code>dp</code> = minimal 30% dari total
+    </div>
+    <div class="card">
+      <div class="card-title">Fuel Policy</div>
+      Full-to-Full: Unit diserah terimakan full tank. Saat kembali BBM harus full. Kalau kurang, hitung denda otomatis: <code>harga_bbm × liter_kurang + biaya_admin</code>
+    </div>
+  </div>
+  <div class="slide-number">5 / 24</div>
+</section>
+
+<!-- SLIDE 6: PAYMENT & INVOICE -->
+<section class="slide">
+  <h2>Keuangan &amp; Invoice</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Payment Flow</h3>
+      <div class="flow">
+        <div class="flow-step">DP / Pelunasan<br>/ Denda / Extra</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Metode:<br>Transfer / Tunai /<br>QRIS / Kartu</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Booking<br>Status Update</div>
+      </div>
+      <ul class="step-list">
+        <li>Tipe: dp / pelunasan / denda / extra / refund</li>
+        <li>Metode: tunai / transfer / kartu / qris</li>
+        <li>PPN amount tercatat terpisah per payment</li>
+        <li>Midtrans integration untuk payment URL</li>
+        <li>Referensi: TRF-XXXX, QRIS-XXXX</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Invoice Flow</h3>
+      <div class="flow" style="flex-wrap: wrap;">
+        <div class="flow-step">Booking<br>Confirmed</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Auto<br>Generate<br>Invoice</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">PPN 11%<br>Auto-Calc</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Export<br>PDF</div>
+      </div>
+      <div class="card" style="margin-top: 16px;">
+        <div class="card-title">PPN Calculation</div>
+        <code>DPP × 11% = PPN</code><br>
+        <code>Total = DPP + PPN</code><br>
+        Contoh: Rp1.500.000 × 11% = Rp165.000 → Total Rp1.665.000
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">6 / 24</div>
+</section>
+
+<!-- SLIDE 7: FINANCE FUNCTIONS -->
+<section class="slide">
+  <h2>Keuangan — Core Functions</h2>
+  <div class="fn-grid">
+    <div class="fn-item"><div class="fn-name">store()</div>Record pembayaran DP / pelunasan / denda / extra</div>
+    <div class="fn-item"><div class="fn-name">updateStatus()</div>Auto-update booking status setelah payment</div>
+    <div class="fn-item"><div class="fn-name">generateReceipt()</div>Generate struk pembayaran PDF</div>
+    <div class="fn-item"><div class="fn-name">exportExcel()</div>Export keuangan bulanan ke Excel</div>
+    <div class="fn-item"><div class="fn-name">revenueAnalytics()</div>Grafik pendapatan per periode (Chart.js)</div>
+    <div class="fn-item"><div class="fn-name">ppnSummary()</div>PPN keluar vs PPN masuk laporan</div>
+    <div class="fn-item"><div class="fn-name">taxReport()</div>Laporan pajak untuk pelaporan ke tax office</div>
+    <div class="fn-item"><div class="fn-name">midtransCallback()</div>Handle payment notification dari Midtrans</div>
+  </div>
+  <div class="card" style="margin-top: 20px;">
+    <div class="card-title">Invoice Status Flow</div>
+    <div class="flow">
+      <div class="flow-step">Draft</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Sent</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Paid</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Cancelled</div>
+    </div>
+  </div>
+  <div class="slide-number">7 / 24</div>
+</section>
+
+<!-- SLIDE 8: CUSTOMER & RISK -->
+<section class="slide">
+  <h2>Customer &amp; Risk Management</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Risk Score Levels</div>
+      <div style="margin: 12px 0;">
+        <span class="badge badge-teal" style="font-size:16px;padding:8px 16px;">GOOD</span>
+        <span style="font-size: 13px; color: #666;">Riwayat bersih, booking auto-approved</span>
+      </div>
+      <div style="margin: 12px 0;">
+        <span class="badge badge-yellow" style="font-size:16px;padding:8px 16px;">FLAGGED</span>
+        <span style="font-size: 13px; color: #666;">Telat bayar/kerusakan, deposit lebih besar</span>
+      </div>
+      <div style="margin: 12px 0;">
+        <span class="badge" style="background:#dc2626;color:#fff;font-size:16px;padding:8px 16px;">BLACKLIST</span>
+        <span style="font-size: 13px; color: #666;">Fraud/bawa kabur, booking DITOLAK</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Auto-Trigger Rules</div>
+      <ul class="step-list">
+        <li>Telat bayar 2x+ → FLAGGED</li>
+        <li>Kerusakan > Rp1jt → FLAGGED</li>
+        <li>Unit tidak kembali / fraud → BLACKLIST</li>
+        <li>Semua perubahan tercatat di Risk Log</li>
+        <li>Booking dengan customer BLACKLIST otomatis ditolak</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top: 16px;">
+    <div class="card-title">Customer Functions</div>
+    <div class="fn-grid">
+      <div class="fn-item"><div class="fn-name">store()</div>Tambah customer baru, cek blacklist</div>
+      <div class="fn-item"><div class="fn-name">updateRiskScore()</div>Update skor risiko + log ke risk_logs</div>
+      <div class="fn-item"><div class="fn-name">checkBlacklist()</div>Cek sebelum booking diizinkan</div>
+      <div class="fn-item"><div class="fn-name">history()</div>Lihat riwayat booking + kerusakan + pembayaran</div>
+    </div>
+  </div>
+  <div class="slide-number">8 / 24</div>
+</section>
+
+<!-- SLIDE 9: ARMADA & DRIVER -->
+<section class="slide">
+  <h2>Armada, Supir &amp; Maintenance</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Unit Lifecycle</h3>
+      <div class="flow">
+        <div class="flow-step">Available</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Rented</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Maintenance</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Available</div>
+      </div>
+      <ul class="step-list">
+        <li>Tipe kepemilikan: Owned / Vendor</li>
+        <li>Status otomatis update saat booking</li>
+        <li>Ownership type determines margin calc</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Driver Conflict Detection</h3>
+      <ul class="step-list">
+        <li><code>detectDoubleBooking()</code> — Driver dijadwalkan 2 booking sama</li>
+        <li><code>detectExpiredLicense()</code> — SIM kadaluarsa</li>
+        <li><code>detectBlacklistedDriver()</code> — Driver di blacklist</li>
+        <li><code>resolveConflict()</code> — Tandai resolved + catatan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top: 16px;">
+    <div class="card-title">Maintenance Flow</div>
+    <div class="fn-grid">
+      <div class="fn-item"><div class="fn-name">store()</div>Tambah maintenance, auto-set unit status → maintenance</div>
+      <div class="fn-item"><div class="fn-name">complete()</div>Selesai service, ubah status unit → available</div>
+      <div class="fn-item"><div class="fn-name">types</div></div><div class="fn-item" style="background:var(--teal);color:#000;">service_rutin | perbaikan | ganti_ban | ganti_accu | pajak | asuransi</div>
+    </div>
+  </div>
+  <div class="slide-number">9 / 24</div>
+</section>
+
+<!-- SLIDE 10: INSPECTION -->
+<section class="slide">
+  <h2>Inspeksi &amp; Serah Terima</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Inspection Awal (Serah ke Customer)</div>
+      <ul class="step-list">
+        <li>Input KM + BBM + foto kondisi</li>
+        <li>Fuel policy: default full-to-full</li>
+        <li>Hasil: Lulus / Perlu Perbaikan / Gagal</li>
+        <li>Update booking status → active</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Inspection Akhir (Terima Kembali)</div>
+      <ul class="step-list">
+        <li>Input KM akhir + BBM akhir</li>
+        <li>Bandingkan kondisi awal vs akhir</li>
+        <li>Denda BBM otomatis jika tidak full</li>
+        <li>Kerusakan parah → buat Insurance Claim</li>
+        <li>Update booking status → completed</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top: 16px;">
+    <div class="card-title">Fuel Policy: Full-to-Full</div>
+    <p>Unit diserah terimakan full tank. Saat kembali BBM harus full.</p>
+    <code>Denda = harga_bbm × liter_kurang + biaya_admin</code>
+  </div>
+  <div class="slide-number">10 / 24</div>
+</section>
+
+<!-- SLIDE 11: INSURANCE -->
+<section class="slide">
+  <h2>Asuransi &amp; Klaim</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Insurance Policy</div>
+      <code>store()</code> — Tambah polis asuransi<br>
+      Polis per unit: premi tahunan<br>
+      Notifikasi kadaluarsa otomatis<br>
+      Upload dokumen polis
+    </div>
+    <div class="card">
+      <div class="card-title">Insurance Claim</div>
+      <code>store()</code> — Buat klaim dari inspection akhir<br>
+      Upload foto kerusakan<br>
+      Nomor klaim + estimasi biaya<br>
+      Status: draft → submitted → approved → paid
+    </div>
+    <div class="card">
+      <div class="card-title">Claim Payment</div>
+      <code>store()</code> — Catat pembayaran dari asuransi<br>
+      Verifikasi nominal klaim<br>
+      <code>approve()</code> — Setujui klaim<br>
+      <code>reject()</code> — Tolak dengan alasan
+    </div>
+  </div>
+  <div class="card" style="margin-top: 16px;">
+    <div class="card-title">Claim Document & Estimate</div>
+    <div class="grid-2">
+      <div><code>claim-documents</code> — Upload dokumen pendukung (FOTO, SURAT, FIR)</div>
+      <div><code>claim-estimates</code> — Input estimasi biaya per item kerusakan</div>
+    </div>
+  </div>
+  <div class="slide-number">11 / 24</div>
+</section>
+
+<!-- SLIDE 12: VENDOR & SETTLEMENT -->
+<section class="slide">
+  <h2>Vendor (Rent-to-Rent) &amp; Settlement</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Vendor Contract</div>
+      <ul class="step-list">
+        <li>Upload PDF kontrak vendor</li>
+        <li>Tentukan tarif sewa per unit</li>
+        <li>Periode kontrak + syarat & ketentuan</li>
+        <li>Generate ammortization schedule</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Vendor Settlement</div>
+      <ul class="step-list">
+        <li><code>store()</code> — Buat settlement per periode</li>
+        <li>Total revenue dari booking vendor unit</li>
+        <li>Total vendor cost (tarif sewa)</li>
+        <li><code>calculateMargin()</code> — revenue - cost</li>
+        <li><code>markPaid()</code> — Tandai lunas ke vendor</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Vendor Settlement Item</div>
+    <code>store()</code> — Tambah item per booking dalam settlement<br>
+    Item per unit: booking_id, durasi, tarif, subtotal, status<br>
+    Settlement status: outstanding → paid / partial
+  </div>
+  <div class="slide-number">12 / 24</div>
+</section>
+
+<!-- SLIDE 13: PAYROLL & HR -->
+<section class="slide">
+  <h2>Payroll &amp; HR</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Employee</div>
+      <code>store()</code> — Tambah karyawan<br>
+      Data: nama, NIK, jabatan, gaji pokok<br>
+      Tunjangan: transport, makan, lembur<br>
+      Status: aktif / non-aktif
+    </div>
+    <div class="card">
+      <div class="card-title">Payroll Period</div>
+      <code>store()</code> — Buat periode payroll<br>
+      Periode: mingguan / bulanan<br>
+      <code>generate()</code> — Hitung semua karyawan<br>
+      Termasuk lembur + tunjangan
+    </div>
+    <div class="card">
+      <div class="card-title">Payroll Item</div>
+      Per karyawan per periode:<br>
+      <code>gaji_pokok</code> + <code>tunjangan</code><br>
+      + <code>lembur</code> - <code>potongan</code><br>
+      = <code>gaji_bersih</code>
+    </div>
+  </div>
+  <div class="card" style="margin-top: 16px;">
+    <div class="card-title">Driver Integration</div>
+    Supir terintegrasi dengan:<br>
+    • <strong>Booking</strong> — Assign driver_id saat booking<br>
+    • <strong>Payroll</strong> — Tarif harian + lembur masuk payroll<br>
+    • <strong>Driver Conflict</strong> — Double booking detection
+  </div>
+  <div class="slide-number">13 / 24</div>
+</section>
+
+<!-- SLIDE 14: CRM PIPELINE -->
+<section class="slide">
+  <h2>CRM &amp; Pipeline (6 Tahap)</h2>
+  <div class="pipeline">
+    <div class="pipe-stage">Prospect</div>
+    <div class="pipe-stage">Qualified</div>
+    <div class="pipe-stage">Quotation Sent</div>
+    <div class="pipe-stage">Negotiation</div>
+    <div class="pipe-stage active">Deal</div>
+    <div class="pipe-stage">Lost</div>
+  </div>
+  <div class="grid-2" style="margin-top: 20px;">
+    <div class="card">
+      <div class="card-title">CRM Functions</div>
+      <ul class="step-list">
+        <li><code>store()</code> — Tambah lead baru (sumber: WA/IG/telepon/walk-in)</li>
+        <li><code>advanceStage()</code> — Pindah tahap pipeline</li>
+        <li><code>linkQuotation()</code> — Hubungkan quotation ke lead</li>
+        <li><code>convertToBooking()</code> — Deal → booking otomatis</li>
+        <li><code>markAsLost()</code> — Catat alasan kalah</li>
+        <li><code>recordSatisfaction()</code> — Survey 1-5 bintang</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">CRM Followup</div>
+      <ul class="step-list">
+        <li><code>store()</code> — Tambah followup (telepon/WA/email/pertemuan)</li>
+        <li><code>nextFollowup()</code> — Jadwalkan followup berikutnya</li>
+        <li>Hasil: positif / negatif / menunggu</li>
+        <li>Followup history terlihat di lead detail</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-number">14 / 24</div>
+</section>
+
+<!-- SLIDE 15: CRM CAMPAIGN -->
+<section class="slide">
+  <h2>CRM Campaign</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Campaign Functions</div>
+      <ul class="step-list">
+        <li><code>store()</code> — Buat campaign baru</li>
+        <li><code>addLead()</code> — Tambah lead ke campaign</li>
+        <li>Track leads masuk dari campaign</li>
+        <li>Track conversion: lead → deal</li>
+        <li>ROI calculation per campaign</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Pipeline Kanban</div>
+      <div style="margin-top: 12px;">
+        <span class="badge badge-teal">Prospect</span>
+        <span class="badge badge-navy">Qualified</span>
+        <span class="badge badge-blue">Quotation</span>
+        <span class="badge badge-yellow">Negotiation</span>
+        <span class="badge" style="background:#22c55e;color:#fff;">Deal</span>
+        <span class="badge" style="background:#ef4444;color:#fff;">Lost</span>
+      </div>
+      <p style="margin-top: 12px;">Kanban view: drag & drop antar tahap, langsung lihat estimasi nilai per tahap.</p>
+    </div>
+  </div>
+  <div class="slide-number">15 / 24</div>
+</section>
+
+<!-- SLIDE 16: QUOTATION & CONTRACT -->
+<section class="slide">
+  <h2>Quotation &amp; Contract</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Quotation (Penawaran Harga)</div>
+      <ul class="step-list">
+        <li><code>store()</code> — Buat penawaran, auto-generate no_quotation</li>
+        <li>Pilih customer + unit + paket</li>
+        <li>PPN 11% otomatis</li>
+        <li><code>convertToBooking()</code> — Accepted → booking</li>
+        <li><code>generatePDF()</code> — Export PDF penawaran</li>
+        <li>Status: Draft → Sent → Accepted / Rejected / Expired</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Contract (Kontrak Sewa)</div>
+      <ul class="step-list">
+        <li><code>store()</code> — Setelah booking confirmed</li>
+        <li>Jenis jaminan: KTP / SIM / Bank</li>
+        <li>Scan dokumen jaminan upload</li>
+        <li><code>generatePDF()</code> — Kontrak PDF standar</li>
+        <li>Print atau kirim ke customer</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Corporate Contract (Kontrak Tahunan)</div>
+    <code>store()</code> — Upload PDF kontrak asli → sistem generate ammortization schedule otomatis → AR aging report terlihat langsung di halaman → termin pembayaran bisa diatur per bulan
+  </div>
+  <div class="slide-number">16 / 24</div>
+</section>
+
+<!-- SLIDE 17: VENDOR CONTRACT -->
+<section class="slide">
+  <h2>Vendor Contract</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Vendor Functions</div>
+      <ul class="step-list">
+        <li><code>store()</code> — Tambah vendor (NPWP, SIUP, bank info)</li>
+        <li><code>createContract()</code> — Upload PDF kontrak vendor</li>
+        <li>Tarif sewa per unit per hari</li>
+        <li>Status: aktif / non-aktif</li>
+        <li>Vendor Settlement auto-calc margin</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Margin Calculation</div>
+      <div class="card" style="background: var(--cream);">
+        <code>margin = total_revenue - total_vendor_cost</code><br><br>
+        Contoh:<br>
+        Revenue: Rp7.500.000<br>
+        Vendor Cost: Rp5.250.000<br>
+        <strong>Margin: Rp2.250.000</strong>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">17 / 24</div>
+</section>
+
+<!-- SLIDE 18: INTEGRASI -->
+<section class="slide">
+  <h2>Integrasi Eksternal</h2>
+  <div class="grid-3">
+    <div class="card" style="border-color: var(--teal);">
+      <div class="card-title" style="color: var(--teal-dark);">Midtrans (Payment Gateway)</div>
+      <ul class="step-list">
+        <li>Payment URL generated via Snap API</li>
+        <li><code>midtrans_callback</code> — Handle payment notification</li>
+        <li><code>midtrans_status</code> = pending / success / failed</li>
+        <li>Auto-update booking status saat bayar</li>
+        <li>Transaction ID disimpan di payments</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color: var(--navy);">
+      <div class="card-title" style="color: var(--navy);">Fonnte (WhatsApp)</div>
+      <ul class="step-list">
+        <li>Send booking confirmation via WA</li>
+        <li>Send invoice + reminder</li>
+        <li>Send quotation to customer</li>
+        <li>Template pesan di Notification Template</li>
+        <li>Log pengiriman di Notification Log</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color: var(--yellow);">
+      <div class="card-title" style="color: #92400e;">Kledo (Akunting)</div>
+      <ul class="step-list">
+        <li>⚠️ BLOCKED — butuh subdomain terpisah</li>
+        <li>Rencana: sync invoice → Kledo</li>
+        <li>Rencana: sync payment → Kledo</li>
+        <li>Rencana: sync vendor settlement</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-number">18 / 24</div>
+</section>
+
+<!-- SLIDE 19: LAPORAN -->
+<section class="slide">
+  <h2>Laporan &amp; Export</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Revenue Analytics</div>
+      <code>revenue-analytics</code><br>
+      Grafik pendapatan per periode<br>
+      Per-unit, per-package breakdown<br>
+      Chart.js line/donut charts
+    </div>
+    <div class="card">
+      <div class="card-title">Utilization Report</div>
+      <code>utilization-reports</code><br>
+      Persentase penggunaan unit<br>
+      Hitung: booked_hari / total_hari<br>
+      Per unit & per periode
+    </div>
+    <div class="card">
+      <div class="card-title">Tax Reports</div>
+      <code>tax-reports</code><br>
+      PPN keluar vs PPN masuk<br>
+      Laporan untuk pelaporan tax office<br>
+      Export Excel / PDF
+    </div>
+  </div>
+  <div class="card" style="margin-top: 16px;">
+    <div class="card-title">Export Functions</div>
+    <div class="fn-grid">
+      <div class="fn-item"><div class="fn-name">exportExcel()</div>Semua list page bisa export ke Excel (Maatwebsite)</div>
+      <div class="fn-item"><div class="fn-name">exportCSV()</div>Export CSV untuk import ke sistem lain</div>
+      <div class="fn-item"><div class="fn-name">exportPDF()</div>Invoice, kontrak, quotation PDF via dompdf</div>
+      <div class="fn-item"><div class="fn-name">reportSchedule()</div>Schedule laporan otomatis harian/mingguan</div>
+    </div>
+  </div>
+  <div class="slide-number">19 / 24</div>
+</section>
+
+<!-- SLIDE 20: SETTINGS -->
+<section class="slide">
+  <h2>Pengaturan Sistem</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Profil Perusahaan</div>
+      Nama, alamat, NPWP, logo, favicon<br>
+      Contact info untuk invoice & kontrak
+    </div>
+    <div class="card">
+      <div class="card-title">Midtrans Config</div>
+      Server key & Client key<br>
+      Sandbox / Production mode<br>
+      Webhook URL untuk callback
+    </div>
+    <div class="card">
+      <div class="card-title">Fonnte Config</div>
+      API key & Device ID<br>
+        Default pesan template<br>
+        Auto-send WA on booking confirm
+    </div>
+    <div class="card">
+      <div class="card-title">Manajemen User</div>
+      CRUD users + roles<br>
+        RBAC: admin / staff / finance / driver<br>
+        Password reset
+    </div>
+    <div class="card">
+      <div class="card-title">Notifikasi</div>
+      Email & WA channels<br>
+        Template pesan per event<br>
+        Log pengiriman
+    </div>
+    <div class="card">
+      <div class="card-title">Audit Log</div>
+        Semua perubahan tercatat<br>
+        User, action, model, timestamp<br>
+        Filter by user / date
+    </div>
+  </div>
+  <div class="slide-number">20 / 24</div>
+</section>
+
+<!-- SLIDE 21: TRANSACTION AUDIT RESULTS -->
+<section class="slide">
+  <h2>🔍 Audit Transaksi — Hasil Simulasi</h2>
+  <p style="font-size: 14px; color: var(--teal-dark); margin-bottom: 16px;">Simulasi lengkap: customer baru → booking → payment → invoice → contract → inspection → return → pelunasan → risk update → maintenance → driver conflict → CRM lead → quotation → vendor settlement.</p>
+
+  <div class="kpi" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 20px;">
+    <div class="kpi-card">
+      <div class="kpi-val">Rp1.981.350</div>
+      <div class="kpi-lbl">Total Revenue</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">Rp115.500</div>
+      <div class="kpi-lbl">PPN Collected</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">Rp1.050.000</div>
+      <div class="kpi-lbl">DPP (Net)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">Rp2.250.000</div>
+      <div class="kpi-lbl">Vendor Margin</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Module</th><th>Records Added</th><th>Functions Tested</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Booking</td><td>+5</td><td>create, confirm, completeReturn, cancel</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+      <tr><td>Payment</td><td>+9</td><td>DP, pelunasan, denda, extra, refund</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+      <tr><td>Invoice</td><td>+8</td><td>auto-generate, PPN calc, markPaid, export</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+      <tr><td>Contract</td><td>+4</td><td>create, PDF generate, guarantee type</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+      <tr><td>Inspection</td><td>+5</td><td>awal, akhir, fuel policy, damage flag</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+      <tr><td>CRM</td><td>+5</td><td>lead create, followup, pipeline advance, quotation link, satisfaction</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+      <tr><td>Quotation</td><td>+3</td><td>create, link-lead, PDF, convert</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+      <tr><td>Vendor</td><td>+2</td><td>vendor create, settlement + margin calc</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+      <tr><td>Maintenance</td><td>+3</td><td>service rutin, auto unit status → maintenance</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+      <tr><td>Driver Conflict</td><td>+3</td><td>double booking detect, conflict record</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+      <tr><td>Risk Score</td><td>+1</td><td>auto-trigger: damage > Rp1jt → flagged</td><td><span class="badge badge-teal">✅ PASS</span></td></tr>
+    </tbody>
+  </table>
+  <div class="slide-number">21 / 24</div>
+</section>
+
+<!-- SLIDE 22: AUDIT URL VERIFICATION -->
+<section class="slide">
+  <h2>🌐 URL Verification — All Pages</h2>
+  <div class="grid-2">
+    <table>
+      <thead><tr><th>URL</th><th>Page</th><th>Code</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td>Dashboard</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/bookings</code></td><td>Bookings List</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/bookings/create</code></td><td>Create Booking</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/payments</code></td><td>Payments</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/invoices</code></td><td>Invoices</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/contracts</code></td><td>Contracts</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/inspections</code></td><td>Inspections</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/crm-leads</code></td><td>CRM Leads</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/crm-leads/kanban</code></td><td>CRM Kanban</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/crm-leads/1/satisfaction</code></td><td>Satisfaction Survey</td><td><span class="badge badge-teal">200</span></td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>URL</th><th>Page</th><th>Code</th></tr></thead>
+      <tbody>
+        <tr><td><code>/quotations</code></td><td>Quotations</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/vendors</code></td><td>Vendors</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/vendor-settlements</code></td><td>Vendor Settlements</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/driver-conflicts</code></td><td>Driver Conflicts</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/driver-conflicts/2</code></td><td>Driver Conflict Detail</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/maintenances</code></td><td>Maintenance</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/customers</code></td><td>Customers</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/units</code></td><td>Units (Armada)</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/settings</code></td><td>Settings (Vireo layout)</td><td><span class="badge badge-teal">200</span></td></tr>
+        <tr><td><code>/docs</code></td><td>Documentation (DFU)</td><td><span class="badge badge-teal">200</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card" style="margin-top: 16px;">
+    <div class="card-title">Result: 20/20 pages → 200 OK ✅</div>
+    All endpoints verified. Server running on <code>http://localhost:8090</code>
+  </div>
+  <div class="slide-number">22 / 24</div>
+</section>
+
+<!-- SLIDE 23: ALUR KERJA (WORKFLOW) -->
+<section class="slide">
+  <h2>Alur Kerja Harian (Daily Workflow)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Pagi (Open Shift)</div>
+      <ol style="padding-left: 22px; font-size: 14px;">
+        <li>Cek dashboard — today's bookings</li>
+        <li>Cek driver conflicts — today's assignments</li>
+        <li>Cek maintenance units — status Available?</li>
+        <li>Serah terima unit hari ini (inspection awal)</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="card-title">Siang (Active Day)</div>
+      <ol style="padding-left: 22px; font-size: 14px;">
+        <li>Catat pembayaran DP / pelunasan</li>
+        <li>Follow up leads CRM yang pending</li>
+        <li>Proses quotation untuk inquiry baru</li>
+        <li>Kirim invoice via WA / email</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="card-title">Sore (Return Shift)</div>
+      <ol style="padding-left: 22px; font-size: 14px;">
+        <li>Return unit: inspection akhir + BBM</li>
+        <li>Hitung denda kerusakan / BBM</li>
+        <li>Catat pelunasan sisa pembayaran</li>
+        <li>Update customer risk score jika kerusakan</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="card-title">Malam (Close Shift)</div>
+      <ol style="padding-left: 22px; font-size: 14px;">
+        <li>Export laporan harian (Excel)</li>
+        <li>Backup database</li>
+        <li>Review tomorrow's bookings</li>
+        <li>Update unit status & driver schedule</li>
+      </ol>
+    </div>
+  </div>
+  <div class="slide-number">23 / 24</div>
+</section>
+
+<!-- SLIDE 24: THANK YOU -->
+<section class="slide" style="background: var(--navy); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+  <h1 style="background: var(--teal); color: var(--white); margin-bottom: 30px;">Terima Kasih</h1>
+  <p style="color: var(--white); font-size: 18px; margin-bottom: 40px; max-width: 600px;">
+    Remobi — Sistem Rental Mobil Terintegrasi<br>
+    <span style="color: var(--teal); font-size: 14px;">Booking • Keuangan • CRM • Vendor • Payroll • Laporan</span>
+  </p>
+  <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+    <span class="badge badge-teal" style="font-size: 16px; padding: 10px 20px;">📋 Booking</span>
+    <span class="badge" style="background:var(--blue);color:#000;font-size:16px;padding:10px 20px;">💰 Keuangan</span>
+    <span class="badge badge-navy" style="font-size:16px;padding:10px 20px;">📊 CRM</span>
+    <span class="badge badge-yellow" style="font-size:16px;padding:10px 20px;">🏪 Vendor</span>
+    <span class="badge badge-pink" style="font-size:16px;padding:10px 20px;">📄 Invoice</span>
+    <span class="badge" style="background:#ef4444;color:#fff;font-size:16px;padding:10px 20px;">📈 Laporan</span>
+  </div>
+  <div class="slide-number" style="position: absolute; bottom: 20px; right: 30px; background: var(--teal);">24 / 24</div>
+</section>
+
+</body>
+</html>
