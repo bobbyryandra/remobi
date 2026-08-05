@@ -146,7 +146,6 @@
         <a class="ax-nav__item ax-nav__item--child" role="treeitem" aria-level="2" href="{{ route('payments.index') }}" tabindex="-1"><span class="ax-nav__bar" aria-hidden="true"></span><span class="ax-nav__label">Pembayaran</span></a>
         <a class="ax-nav__item ax-nav__item--child" role="treeitem" aria-level="2" href="{{ route('invoices.index') }}" tabindex="-1"><span class="ax-nav__bar" aria-hidden="true"></span><span class="ax-nav__label">Invoice</span></a>
         <a class="ax-nav__item ax-nav__item--child" role="treeitem" aria-level="2" href="{{ route('tax-reports.index') }}" tabindex="-1"><span class="ax-nav__bar" aria-hidden="true"></span><span class="ax-nav__label">PPN</span></a>
-        <a class="ax-nav__item ax-nav__item--child" role="treeitem" aria-level="2" href="{{ route('revenue-analytics.index') }}" tabindex="-1"><span class="ax-nav__bar" aria-hidden="true"></span><span class="ax-nav__label">Revenue Analitik</span></a>
       </div>
     </div>
 

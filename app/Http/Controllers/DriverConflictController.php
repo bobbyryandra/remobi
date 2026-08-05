@@ -46,7 +46,8 @@ class DriverConflictController extends Controller
     public function show(string $id)
     {
         $driverConflict = DriverConflict::with('driver')->findOrFail($id);
-        return view('driver-conflicts.show', compact('driverConflict'));
+        $conflict = $driverConflict; // alias for view compatibility
+        return view('driver-conflicts.show', compact('conflict'));
     }
 
     public function edit(string $id)
