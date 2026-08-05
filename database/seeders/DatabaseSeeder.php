@@ -16,8 +16,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::factory()->create([
-            'name' => 'Admin Rental',
-            'email' => 'admin@rentalmobil.com',
+            'name' => 'Admin Remobi',
+            'email' => 'admin@remobi.id',
+            'password' => 'password',
+            'role' => 'admin',
+            'status' => 'aktif',
         ]);
 
         $this->call(RentalMobilSeeder::class);

@@ -1,96 +1,128 @@
-# Deployment Guide - Rental Mobil (Vireo/Laravel)
+# Remobi Deploy Guide - Exabytes VPS
 
-## Pre-Deploy Checklist (DONE)
-- [x] 52 Controllers, 0 PHP syntax errors
-- [x] 49 Models, 0 PHP syntax errors
-- [x] 53 Migrations, all ran successfully
-- [x] 385 Blade views
-- [x] 328 Routes cached
-- [x] View cache, config cache, route cache: OK
-- [x] npm build: OK (assets di public/build/)
-- [x] Dashboard: real data dari DB (DashboardController)
-- [x] All endpoints 200 OK
+Target: 103.25.223.64:8288 (Exabytes VPS)
+Access: SSH key-based only (password auth disabled)
 
-## Deployment Steps
+## VPS Context (DO NOT DISTURB)
+Already running on this VPS:
+- nginx (WordPress cxindonesia.id + n8n proxy)
+- n8n (port 5678, proxied via nginx)
+- MariaDB (localhost, wordpress_db)
+- Hermes Agent (Telegram bot)
+- FileBrowser (port 8080)
+- Composio MCP
 
-### 1. Persiapan Hosting
-- PHP 8.3+ (Laravel 13 requirement)
-- MySQL 8.0+ atau SQLite
-- Composer
-- Node.js 18+ (untuk build assets)
+Remobi runs in its own Docker containers with dedicated MySQL.
+Port 8095 is unused. No conflict with existing services.
 
-### 2. Upload Files
-Upload SEMUA file project ke hosting, kecuali:
-- node_modules/
-- .env (akan dibuat baru di server)
-- storage/logs/*
-- storage/framework/cache/*
-- storage/framework/sessions/*
-- storage/framework/views/*
+## Files (all in project root)
 
-### 3. Setup .env
-```
-APP_NAME="Rental Mobil"
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://domain-anda.com
+| File | Purpose |
+|------|---------|
+| Dockerfile | PHP 8.3-FPM Alpine + nginx + supervisor + composer + node build |
+| docker-compose.yml | App container + MySQL 8 container, isolated network |
+| .env.production | Production env (APP_DEBUG=false, MySQL, port 8095) |
+| .dockerignore | Excludes node_modules, vendor, .git, logs from image |
+| docker/entrypoint.sh | Startup: migrate, seed, cache, permissions, start supervisor |
+| docker/nginx.conf | nginx config listening on port 8095 |
+| docker/supervisord.conf | Manages php-fpm + nginx + queue worker |
 
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=rental_mobil
-DB_USERNAME=db_user
-DB_PASSWORD=db_password
-```
+## Deploy Steps
 
-### 4. Composer Install (Production)
+### Step 1: Copy project to VPS
+
 ```bash
-composer install --no-dev --optimize-autoloader
+# From local machine (has SSH key access to VPS)
+rsync -avz --exclude='.git' --exclude='node_modules' \
+  -e "ssh -p 8288" \
+  /Users/bobbyryandra/Documents/Hermes/vireo-template/vireo/Templates/Laravel/ \
+  root@103.25.223.64:/opt/remobi/
 ```
 
-### 5. Build Assets
+### Step 2: Build and start on VPS
+
 ```bash
-npm install
-npm run build
+ssh -p 8288 root@103.25.223.64 << 'EOF'
+cd /opt/remobi
+
+# Build + start
+docker-compose up -d --build
+
+# Wait for startup, check logs
+sleep 10
+docker-compose logs --tail=30 app
+
+# Verify
+curl -s -o /dev/null -w "%{http_code}" http://localhost:8095/login
+EOF
 ```
 
-### 6. Migrate + Seed
+### Step 3: Verify
+
 ```bash
-php artisan migrate --force
-php artisan db:seed --force
-php artisan key:generate
+# Health check
+curl http://103.25.223.64:8095/login
+
+# Login test (default credentials)
+# Email: admin@remobi.id
+# Password: password
 ```
 
-### 7. Optimize
+## Credentials
+
+- App URL: http://103.25.223.64:8095
+- DB (inside Docker): MySQL 8, host=remobi-db, db=remobi, user=remobi, pass=Rem0bi!Demo2026
+- Login: admin@remobi.id / password (CHANGE AFTER FIRST LOGIN)
+
+## Useful Commands
+
 ```bash
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-php artisan event:cache
+# View logs
+docker-compose logs -f app
+
+# Restart
+docker-compose restart app
+
+# Rebuild after code change
+docker-compose up -d --build app
+
+# Run artisan inside container
+docker-compose exec app php artisan migrate --force
+docker-compose exec app php artisan db:seed --force
+
+# Database shell
+docker-compose exec remobi-db mysql -u remobi -p'Rem0bi!Demo2026' remobi
 ```
 
-### 8. Set Permissions
+## Port Allocation
+
+| Port | Service | Status |
+|------|---------|--------|
+| 80 | nginx (cxindonesia.id) | EXISTING - do not touch |
+| 5678 | n8n | EXISTING - do not touch |
+| 8080 | FileBrowser | EXISTING - do not touch |
+| 8095 | Remobi | NEW |
+| 3306 | MariaDB (WordPress) | EXISTING - Remobi has own MySQL in container |
+
+## Troubleshooting
+
+### Blank page / 500 error
 ```bash
-chmod -R 775 storage
-chmod -R 775 bootstrap/cache
+docker-compose exec app php artisan config:clear
+docker-compose exec app php artisan cache:clear
+docker-compose exec app chown -R www-data:www-data storage bootstrap/cache
 ```
 
-### 9. Document Root
-Set document root ke: `/public`
-(JANGAN pointing ke root project, HARUS /public)
+### Database connection refused
+```bash
+docker-compose exec app php artisan db:monitor
+docker-compose restart remobi-db
+sleep 10
+docker-compose restart app
+```
 
-### 10. Post-Deploy Test
-- Akses homepage (dashboard)
-- Login (cek auth)
-- Test CRUD (create customer, booking)
-- Cek charts render
-
-## Stats Final
-- 52 Controllers
-- 49 Models
-- 53 Migrations (52 tables + 1 alter)
-- 385 Blade Views
-- 328 Routes
-- 50 CRUD Modules (P1-P7)
-- 1 Dashboard (real-time)
-- 1 Profile (show + settings)
+### Assets missing (CSS/JS 404)
+```bash
+docker-compose exec app npm run build
+docker-compose restart app
+```

@@ -1,51 +1,57 @@
 # Remobi - Laravel Production Docker
+# Self-contained: PHP-FPM + nginx + supervisord (queue worker)
+# Uses external MariaDB on host (cxindonesia VPS already has MariaDB)
 FROM php:8.3-fpm-alpine
 
-# Install system dependencies
+LABEL app="remobi" version="1.0"
+
+# Install system deps
 RUN apk add --no-cache \
     nginx \
     supervisor \
     mysql-client \
-    nodejs \
-    npm \
     git \
     curl \
     libzip-dev \
     libpng-dev \
     libjpeg-turbo-dev \
     freetype-dev \
-    oniguruma-dev
+    oniguruma-dev \
+    libxml2-dev
 
-# Install PHP extensions
+# PHP extensions
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install pdo_mysql pdo_sqlite zip gd mbstring exif pcntl bcmath
+    && docker-php-ext-install pdo_mysql pdo_sqlite zip gd mbstring exif pcntl bcmath soap
 
-# Install Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+# Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
-# Copy app files
+# Copy app (respects .dockerignore)
 COPY . .
 
-# Install PHP dependencies (no dev)
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+# Entrypoint
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
-# Install Node dependencies and build assets
-RUN npm ci && npm run build
+# Install deps + optimize
+RUN composer install --no-dev --optimize-autoloader --no-interaction --quiet
 
-# Set permissions
+# Build assets
+RUN apk add --no-cache nodejs npm \
+    && npm ci --silent \
+    && npm run build \
+    && apk del nodejs npm
+
+# Permissions
 RUN chown -R www-data:www-data /var/www/html \
     && chmod -R 775 storage bootstrap/cache
 
-# Copy nginx config
+# Configs
 COPY docker/nginx.conf /etc/nginx/http.d/default.conf
-
-# Copy supervisor config
 COPY docker/supervisord.conf /etc/supervisord.conf
 
-# Expose port
 EXPOSE 8095
 
-# Start services
-CMD ["supervisord", "-c", "/etc/supervisord.conf"]
+CMD ["/entrypoint.sh"]
