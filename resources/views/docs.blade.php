@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dokumentasi Remobi - Panduan Lengkap Sistem Rental Mobil</title>
+  <title>Panduan Pengguna Remobi — Direction for Use</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,6 +46,7 @@
     .main p { margin-bottom: 16px; color: var(--gray-600); font-size: 15px; line-height: 1.8; }
     .main ul, .main ol { margin-bottom: 16px; padding-left: 24px; }
     .main li { margin-bottom: 6px; font-size: 14px; color: var(--gray-600); line-height: 1.7; }
+    .main code { font-family: var(--font-mono); font-size: 12px; background: var(--gray-100); padding: 2px 6px; border-radius: 4px; }
 
     /* BADGES */
     .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; }
@@ -56,499 +57,540 @@
     .badge-blue { background: rgba(59,130,246,0.1); color: #2563eb; }
     .badge-navy { background: rgba(15,23,42,0.06); color: var(--navy); }
 
-    /* CARDS */
-    .card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px; }
-    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .card-icon { width: 40px; height: 40px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; }
-    .card-icon svg { width: 20px; height: 20px; }
-    .card-icon-teal { background: var(--teal-wash); color: var(--teal-dark); }
-    .card-icon-navy { background: rgba(15,23,42,0.06); color: var(--navy); }
-    .card-icon-amber { background: rgba(245,158,11,0.1); color: #b45309; }
-    .card-icon-violet { background: rgba(139,92,246,0.1); color: #7c3aed; }
-    .card-icon-rose { background: rgba(239,68,68,0.1); color: #dc2626; }
-    .card-icon-blue { background: rgba(59,130,246,0.1); color: #2563eb; }
-    .card-title { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); }
-    .card-subtitle { font-size: 13px; color: var(--gray-400); }
-
-    /* DB TABLE */
-    .db-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
-    .db-table th { background: var(--gray-50); text-align: left; padding: 10px 14px; font-weight: 600; color: var(--gray-700); border-bottom: 2px solid var(--gray-200); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
-    .db-table td { padding: 8px 14px; border-bottom: 1px solid var(--gray-100); color: var(--gray-600); }
-    .db-table td:first-child { font-weight: 600; color: var(--navy); font-family: var(--font-mono); font-size: 12px; }
-    .db-table tr:hover td { background: var(--gray-50); }
-    .db-type { font-family: var(--font-mono); font-size: 11px; color: var(--teal-dark); background: var(--teal-wash); padding: 1px 6px; border-radius: 4px; }
-    .db-enum { font-family: var(--font-mono); font-size: 11px; color: #7c3aed; background: rgba(139,92,246,0.08); padding: 1px 6px; border-radius: 4px; }
-    .db-fk { font-family: var(--font-mono); font-size: 11px; color: #2563eb; background: rgba(59,130,246,0.08); padding: 1px 6px; border-radius: 4px; }
-
-    /* FLOW */
-    .flow { display: flex; align-items: center; gap: 0; margin-bottom: 24px; overflow-x: auto; }
-    .flow-step { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); white-space: nowrap; }
-    .flow-step-num { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 800; color: var(--teal); }
-    .flow-step-label { font-size: 13px; font-weight: 600; color: var(--navy); }
-    .flow-arrow { font-size: 18px; color: var(--gray-300); margin: 0 4px; flex-shrink: 0; }
+    /* STEP BOX */
+    .step-box { border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 20px 24px; margin-bottom: 16px; }
+    .step-title { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .step-num { width: 24px; height: 24px; background: var(--teal); color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
 
     /* ALERT */
-    .alert { padding: 16px 20px; border-radius: var(--radius); border-left: 3px solid; margin-bottom: 20px; }
-    .alert-info { background: rgba(59,130,246,0.06); border-color: var(--blue); }
-    .alert-warning { background: rgba(245,158,11,0.06); border-color: var(--amber); }
-    .alert-tip { background: var(--teal-wash); border-color: var(--teal); }
-    .alert-title { font-weight: 700; font-size: 14px; color: var(--navy); margin-bottom: 4px; }
-    .alert-text { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+    .alert { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--radius); margin-bottom: 16px; border: 1px solid; }
+    .alert-info { background: rgba(59,130,246,0.06); border-color: rgba(59,130,246,0.2); color: var(--blue); }
+    .alert-warn { background: rgba(245,158,11,0.06); border-color: rgba(245,158,11,0.2); color: #b45309; }
+    .alert-icon { flex-shrink: 0; width: 20px; height: 20px; }
 
-    /* GRID */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
-
-    .stat-card { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 16px; text-align: center; }
-    .stat-num { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 800; color: var(--navy); }
-    .stat-label { font-size: 12px; color: var(--gray-400); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
-
-    @media (max-width: 1024px) { .docs-layout { grid-template-columns: 1fr; } .sidebar { display: none; } .main { padding: 24px; } .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main { padding: 24px; }
+    }
   </style>
 </head>
 <body>
 <div class="docs-layout">
   <!-- SIDEBAR -->
-  <aside class="sidebar">
+  <nav class="sidebar" role="navigation" aria-label="Dokumentasi">
     <div class="sidebar-logo">
       <div class="sidebar-logo-icon">R</div>
-      <div class="sidebar-logo-text">Remobi</div>
-      <span class="sidebar-badge">Docs</span>
+      <span class="sidebar-logo-text">Remobi</span>
+      <span class="sidebar-badge">DFU</span>
     </div>
+
     <div class="sidebar-section">
       <div class="sidebar-label">Mulai</div>
-      <a href="#overview" class="sidebar-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Overview</a>
-      <a href="#architecture" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Arsitektur</a>
+      <a href="#overview" class="sidebar-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        Overview
+      </a>
+      <a href="#booking" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Booking &amp; Rental
+      </a>
+      <a href="#fleet" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17H3v-6l2-5h9l4 5h1a2 2 0 0 1 2 2v4h-2"/></svg>
+        Armada &amp; Supir
+      </a>
+      <a href="#customer" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>
+        Customer
+      </a>
     </div>
-    <div class="sidebar-section">
-      <div class="sidebar-label">Modul Utama</div>
-      <a href="#booking" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Booking</a>
-      <a href="#unit" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h2v4H5z"/><path d="M17 17h2v4h-2z"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Armada / Unit</a>
-      <a href="#customer" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Customer</a>
-      <a href="#driver" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Supir / Driver</a>
-      <a href="#inspection" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Inspeksi</a>
-    </div>
-    <div class="sidebar-section">
-      <div class="sidebar-label">Keuangan</div>
-      <a href="#payment" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Pembayaran</a>
-      <a href="#invoice" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Invoice & PPN</a>
-      <a href="#vendor-settlement" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Vendor Settlement</a>
-      <a href="#revenue" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Revenue Analitik</a>
-    </div>
+
     <div class="sidebar-section">
       <div class="sidebar-label">Operasional</div>
-      <a href="#vendor" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Vendor</a>
-      <a href="#insurance" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Asuransi</a>
-      <a href="#pricing" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Pricing & Promo</a>
-      <a href="#contract" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Kontrak</a>
-      <a href="#blacklist" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Blacklist</a>
+      <a href="#inspection" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3l8 -8"/><path d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9"/></svg>
+        Inspeksi / Serah Terima
+      </a>
+      <a href="#finance" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 7h6v6"/><path d="M3 9h14l-3 7h10a2 2 0 0 1 2 2v6H5a2 2 0 0 1 -2 -2V9z"/></svg>
+        Keuangan &amp; Pembayaran
+      </a>
+      <a href="#invoice" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/></svg>
+        Invoice &amp; PPN
+      </a>
+      <a href="#quotation" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 12h6"/><path d="M9 16h6"/><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1H5a1 1 0 0 1 -1 -1V5a1 1 0 0 1 1 -1z"/></svg>
+        Penawaran &amp; Kontrak
+      </a>
+      <a href="#insurance" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8 -4.5 8 -10V5l-8 -3l-8 3v7c0 5.5 8 10 8 10z"/></svg>
+        Asuransi &amp; Klaim
+      </a>
     </div>
+
     <div class="sidebar-section">
-      <div class="sidebar-label">Teknis</div>
-      <a href="#database" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Database</a>
-      <a href="#tech-stack" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Tech Stack</a>
-      <a href="#roadmap" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Roadmap</a>
+      <div class="sidebar-label">Vendor &amp; HR</div>
+      <a href="#vendor" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v0"/><path d="M9 15v0"/></svg>
+        Vendor (Rent-to-Rent)
+      </a>
+      <a href="#payroll" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0 -2 -2h-4a2 2 0 0 0 -2 2v2"/><path d="M12 14v4"/><path d="M10 16h4"/></svg>
+        Payroll &amp; HR
+      </a>
     </div>
-  </aside>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Sales &amp; Marketing</div>
+      <a href="#crm" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2 -2V9a2 2 0 0 0 -2 -2H5a2 2 0 0 0 -2 2Z"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+        CRM &amp; Pipeline
+      </a>
+      <a href="#campaign" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12h4l3 8l4-16l3 8h4"/></svg>
+        Campaign
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Sistem</div>
+      <a href="#integration" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg>
+        Integrasi (Midtrans, WA, Kledo)
+      </a>
+      <a href="#reports" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M7 12h10"/><path d="M7 8h10"/><path d="M7 16h10"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+        Laporan &amp; Export
+      </a>
+      <a href="#settings" class="sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 15a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 -2.83 2.83l-.06 -.06a1.65 1.65 0 0 0 -1.82 -.33l-1.48 .78a.65 .65 0 0 1 -1.04 -.52l-.09 -1.2a2 2 0 0 1 1.72 -1.98l1.2 -.09a.65 .65 0 0 1 .52 1.04l-.78 1.48a1.65 1.65 0 0 0 .33 1.82l.06 .06a2 2 0 0 1 2.83 -2.83l.06 -.06a1.65 1.65 0 0 0 1.82 -.33l1.48 -.78a.65 .65 0 0 1 1.04 .52l.09 1.2a2 2 0 0 1 -1.72 1.98l-1.2 .09a.65 .65 0 0 1 -.52 -1.04l.78 -1.48a1.65 1.65 0 0 0 -.33 -1.82l-.06 -.06a2 2 0 0 1 -2.83 -2.83l.06 -.06a1.65 1.65 0 0 0 .33 -1.82l-.78 -1.48a.65 .65 0 0 1 -.52 -1.04l.09 -1.2a2 2 0 0 1 1.72 -1.98l1.2 -.09a.65 .65 0 0 1 .52 1.04l-.78 -1.48z"/></svg>
+        Pengaturan Sistem
+      </a>
+    </div>
+  </nav>
 
   <!-- MAIN CONTENT -->
   <main class="main">
 
-    <h1>Dokumentasi Remobi</h1>
-    <p style="font-size:18px;color:var(--gray-500);margin-bottom:32px;">Panduan lengkap sistem manajemen rental mobil. Dari arsitektur bisnis sampai detail setiap modul dan tabel database.</p>
+    <!-- HERO -->
+    <h1>Panduan Pengguna Remobi</h1>
+    <p style="font-size:17px;color:var(--gray-500);max-width:640px;margin-bottom:8px;">
+      Direction for Use — cara menggunakan sistem rental mobil Remobi, langkah demi langkah untuk setiap modul. Pilih topik dari menu kiri atau cari di bawah.
+    </p>
 
-    <div class="grid-4" style="margin-bottom:48px;">
-      <div class="stat-card"><div class="stat-num">56</div><div class="stat-label">Tabel Database</div></div>
-      <div class="stat-card"><div class="stat-num">22+</div><div class="stat-label">Modul Bisnis</div></div>
-      <div class="stat-card"><div class="stat-num">151+</div><div class="stat-label">Routes</div></div>
-      <div class="stat-card"><div class="stat-num" style="color:var(--teal);">PPN 11%</div><div class="stat-label">Tax Compliant</div></div>
+    <div class="alert alert-info" style="margin-top:20px;">
+      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div><b>Catatan penting:</b> semua harga dalam Rupiah (Rp). PPN 11% otomatis dihitung di setiap transaksi. Kode booking dan nomor invoice digenerate otomatis, tidak perlu diisi manual.</div>
     </div>
 
     <!-- OVERVIEW -->
-    <h2 id="overview">Overview</h2>
-    <p>Remobi adalah sistem manajemen rental mobil single-tenant. Dirancang untuk satu perusahaan rental yang mengelola armada sendiri dan/atau unit vendor. Semua proses bisnis, dari booking pertama sampai settlement akhir, berjalan dalam satu dashboard.</p>
+    <h2 id="overview">Overview — 4 Layer Bisnis</h2>
+    <p>Remobi dirancang dengan 4 mesin bisnis yang jalan bersamaan:</p>
 
-    <div class="alert alert-tip">
-      <div class="alert-title">4 Core Layer Bisnis</div>
-      <div class="alert-text">Bisnis rental mobil punya 4 mesin yang jalan bersamaan. Tiap layer punya frekuensi, tujuan, dan output berbeda.</div>
+    <div class="step-box">
+      <div class="step-title"><span class="step-num">A</span>Layer A — Daily Rental (Core Engine)</div>
+      <p>Uang masuk tiap hari. Inquiry → Booking → Kontrak → Serah Terima → Sewa → Kembali → Settlement. Ini adalah alur utama yang menghidupkan bisnis.</p>
     </div>
-
-    <div class="grid-4">
-      <div class="card" style="border-color:var(--teal);">
-        <div class="card-header"><div class="card-icon card-icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="card-title">Layer A: Daily</div><div class="card-subtitle">Core engine</div></div></div>
-        <p style="font-size:13px;color:var(--gray-500);">Uang masuk tiap hari. Inquiry -> Booking -> Kontrak -> Serah Terima -> Sewa -> Kembali -> Settlement.</p>
-      </div>
-      <div class="card" style="border-color:var(--violet);">
-        <div class="card-header"><div class="card-icon card-icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div><div><div class="card-title">Layer B: Parallel</div><div class="card-subtitle">Jaga armada</div></div></div>
-        <p style="font-size:13px;color:var(--gray-500);">Maintenance, service, pajak, finance harian -> bulanan. Jalan di belakang layar.</p>
-      </div>
-      <div class="card" style="border-color:var(--amber);">
-        <div class="card-header"><div class="card-icon card-icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="card-title">Layer C: Periodik</div><div class="card-subtitle">Investasi armada</div></div></div>
-        <p style="font-size:13px;color:var(--gray-500);">Beli baru atau ganti lama. Evaluasi -> Survey -> Beli (cash/kredit) -> Disposal.</p>
-      </div>
-      <div class="card" style="border-color:#2563eb;">
-        <div class="card-header"><div class="card-icon card-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="card-title">Vendor: Cross-cut</div><div class="card-subtitle">Rent-to-rent</div></div></div>
-        <p style="font-size:13px;color:var(--gray-500);">Booking vendor unit -> Vendor cost = COGS -> Settlement dual mode. Mempengaruhi semua layer.</p>
-      </div>
+    <div class="step-box">
+      <div class="step-title"><span class="step-num">B</span>Layer B — Fleet &amp; Finance (Parallel)</div>
+      <p>Jaga armada dan keuangan. Maintenance, service, pajak, finance harian sampai bulanan. Berjalan di belakang layar, mendukung Layer A agar tidak mogok.</p>
     </div>
-
-    <!-- ARCHITECTURE -->
-    <h2 id="architecture">Arsitektur Sistem</h2>
-    <p>Alur data utama dari inquiry customer sampai settlement keuangan:</p>
-
-    <div class="flow">
-      <div class="flow-step"><span class="flow-step-num">01</span><span class="flow-step-label">Inquiry</span></div>
-      <span class="flow-arrow">-></span>
-      <div class="flow-step"><span class="flow-step-num">02</span><span class="flow-step-label">Blacklist Check</span></div>
-      <span class="flow-arrow">-></span>
-      <div class="flow-step"><span class="flow-step-num">03</span><span class="flow-step-label">Cek Tanggal</span></div>
-      <span class="flow-arrow">-></span>
-      <div class="flow-step"><span class="flow-step-num">04</span><span class="flow-step-label">Pilih Paket</span></div>
-      <span class="flow-arrow">-></span>
-      <div class="flow-step"><span class="flow-step-num">05</span><span class="flow-step-label">Lock Unit</span></div>
-      <span class="flow-arrow">-></span>
-      <div class="flow-step"><span class="flow-step-num">06</span><span class="flow-step-label">Bayar DP</span></div>
-      <span class="flow-arrow">-></span>
-      <div class="flow-step"><span class="flow-step-num">07</span><span class="flow-step-label">Kontrak + PPN</span></div>
-      <span class="flow-arrow">-></span>
-      <div class="flow-step"><span class="flow-step-num">08</span><span class="flow-step-label">Serah Terima</span></div>
+    <div class="step-box">
+      <div class="step-title"><span class="step-num">C</span>Layer C — Procurement (Periodik)</div>
+      <p>Investasi armada. Evaluasi → Survey → Beli (cash/kredit) → Disposal. Jalur ini tidak tiap hari, tapi penting untuk pertumbuhan jangka panjang.</p>
+    </div>
+    <div class="step-box">
+      <div class="step-title"><span class="step-num">V</span>Vendor — Rent-to-Rent (Cross-Cutting)</div>
+      <p>Bukan layer terpisah, tapi dimensi yang memotong semua layer. Sewa unit dari vendor untuk memenuhi permintaan pelanggan tanpa stok sendiri.</p>
     </div>
 
     <!-- BOOKING -->
-    <h2 id="booking">Booking</h2>
+    <h2 id="booking">Booking &amp; Rental</h2>
     <p>Inti bisnis. Catat penyewaan mobil dari inquiry sampai selesai.</p>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="card-title">Modul Booking</div><div class="card-subtitle">22 kolom data, 8 status transaksi</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>no_booking</td><td><span class="db-type">varchar</span></td><td>Kode unik booking (auto-generate)</td></tr>
-          <tr><td>customer_id</td><td><span class="db-fk">FK</span></td><td>Customer yang sewa</td></tr>
-          <tr><td>unit_id</td><td><span class="db-fk">FK</span></td><td>Mobil yang disewa</td></tr>
-          <tr><td>driver_id</td><td><span class="db-fk">FK</span></td><td>Supir (opsional, kalau paket "dengan supir")</td></tr>
-          <tr><td>package_id</td><td><span class="db-fk">FK</span></td><td>Paket harga yang dipilih</td></tr>
-          <tr><td>tipe</td><td><span class="db-enum">short_term | long_term</span></td><td>Jenis sewa</td></tr>
-          <tr><td>tgl_mulai / tgl_selesai</td><td><span class="db-type">date</span></td><td>Periode sewa</td></tr>
-          <tr><td>tarif_per_hari</td><td><span class="db-type">numeric</span></td><td>Harga per hari</td></tr>
-          <tr><td>subtotal / ppn_rate / ppn_amount / total</td><td><span class="db-type">numeric</span></td><td>Perhitungan harga</td></tr>
-          <tr><td>dp / denda / extra_charge</td><td><span class="db-type">numeric</span></td><td>Uang muka, denda, biaya tambahan</td></tr>
-          <tr><td>vendor_cost / vendor_margin</td><td><span class="db-type">numeric</span></td><td>Biaya dan margin vendor (kalau unit vendor)</td></tr>
-          <tr><td>is_vendor_unit</td><td><span class="db-type">boolean</span></td><td>Apakah mobil milik vendor</td></tr>
-          <tr><td>status</td><td><span class="db-enum">inquiry | confirmed | active | completed | cancelled</span></td><td>Status booking</td></tr>
-        </tbody>
-      </table>
-      <div class="alert alert-info">
-        <div class="alert-title">Alur Status Booking</div>
-        <div class="alert-text">Inquiry (baru) -> Confirmed (DP dibayar) -> Active (unit diserah terima) -> Completed (unit dikembalikan) -> Cancelled (batal)</div>
+
+    <h3>Alur Booking</h3>
+    <ol>
+      <li>Customer tanya harga via chat/telp/walk-in</li>
+      <li>Cek ketersediaan tanggal di menu <b>Booking → Calendar</b></li>
+      <li>Pilih paket: harian/mingguan/bulanan, lepas kunci atau dengan supir</li>
+      <li>Klik <b>Create Booking</b>, isi data customer + unit + durasi</li>
+      <li>Bayar DP 30-50% atau lunas via Midtrans</li>
+      <li>Invoice dan kontrak otomatis ter-generate</li>
+      <li>Serah terima unit: input KM + BBM + foto kondisi di <b>Serah Terima</b></li>
+    </ol>
+
+    <h3>Short-Term vs Long-Term</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+      <div class="step-box">
+        <div class="step-title">Short-Term (Harian/Mingguan)</div>
+        <ul>
+          <li>Customer inquiry via chat/telp/walk-in</li>
+          <li>Blacklist check otomatis</li>
+          <li>Cek ketersediaan tanggal</li>
+          <li>Pilih paket: lepas kunci / dengan supir</li>
+          <li>Unit bisa OWNED atau VENDOR — auto-detect</li>
+          <li>Bayar DP 30-50% atau lunas</li>
+          <li>PPN 11% auto-calc di invoice</li>
+        </ul>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Long-Term (Bulanan/Tahunan)</div>
+        <ul>
+          <li>Paket subscription dengan tarif khusus</li>
+          <li>Pilih supir dedicated / lepas kunci kontrak</li>
+          <li>Lock unit + data customer + data perusahaan</li>
+          <li>Bayar deposit 1-2 bulan + bulan pertama</li>
+          <li>Kontrak sewa jangka panjang</li>
+          <li>PPN 11% per invoice bulanan</li>
+          <li>Tagihan auto-generate tiap tanggal 1</li>
+        </ul>
       </div>
     </div>
 
-    <!-- UNIT -->
-    <h2 id="unit">Armada / Unit</h2>
-    <p>Database seluruh kendaraan. Mendukung unit milik sendiri dan unit vendor.</p>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h2v4H5z"/><path d="M17 17h2v4h-2z"/><rect x="3" y="11" width="18" height="6" rx="2"/></svg></div><div><div class="card-title">Modul Armada</div><div class="card-subtitle">Milik sendiri + vendor</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>plat_nomor</td><td><span class="db-type">varchar</span></td><td>Nomor polisi (unique)</td></tr>
-          <tr><td>merk / model / tahun / warna</td><td><span class="db-type">varchar</span></td><td>Spesifikasi kendaraan</td></tr>
-          <tr><td>harga_perolehan</td><td><span class="db-type">numeric</span></td><td>Harga beli mobil</td></tr>
-          <tr><td>ownership_type</td><td><span class="db-enum">owned | vendor</span></td><td>Milik sendiri atau vendor</td></tr>
-          <tr><td>vendor_contract_id</td><td><span class="db-fk">FK</span></td><td>Kontrak vendor (kalau unit vendor)</td></tr>
-          <tr><td>status</td><td><span class="db-enum">available | rented | maintenance</span></td><td>Status ketersediaan</td></tr>
-          <tr><td>km_sekarang</td><td><span class="db-type">integer</span></td><td>Kilometer terakhir</td></tr>
-        </tbody>
-      </table>
+    <h3>Pengembalian Unit</h3>
+    <ol>
+      <li>Buka booking → klik <b>Return</b> atau buat Inspection (akhir)</li>
+      <li>Input KM akhir + BBM akhir</li>
+      <li>Perbandingan kondisi awal vs akhir otomatis terlihat</li>
+      <li>Denda BBM dihitung otomatis jika tidak full</li>
+      <li>Kerusakan parah → klik <b>Create Insurance Claim</b></li>
+      <li>Settlement: kembalikan jaminan + invoicelunasan</li>
+    </ol>
+
+    <div class="alert alert-info">
+      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div><b>Fuel Policy: Full-to-Full</b> — Unit diserahterimakan full tank. Saat kembali, BBM harus full. Kalau kurang, hitung denda otomatis berdasarkan harga BBM x liter kurang + biaya admin.</div>
     </div>
+
+    <!-- FLEET -->
+    <h2 id="fleet">Armada &amp; Supir</h2>
+    <p>Kelola unit kendaraan dan data pengemudi.</p>
+
+    <h3>Tambah Unit Baru</h3>
+    <ol>
+      <li>Menu <b>Armada</b> → klik <b>Tambah Unit</b></li>
+      <li>Isi: merk, model, tahun, plat nomor, warna, harga perolehan</li>
+      <li>Pilih metode beli: <b>cash</b> atau <b>kredit</b></li>
+      <li>Tipe kepemilikan: <b>Owned</b> (perusahaan) atau <b>Vendor</b> (rent-to-rent)</li>
+      <li>Status awal: <b>Available</b></li>
+    </ol>
+
+    <h3>Maintenance</h3>
+    <ol>
+      <li>Menu <b>Armada</b> → pilih unit → tab <b>Maintenance</b></li>
+      <li>Klik <b>Tambah Maintenance</b>, isi tipe + KM + biaya + bengkel</li>
+      <li>Status unit otomatis jadi <b>Maintenance</b></li>
+      <li>Setelah selesai, ubah status kembali ke <b>Available</b></li>
+    </ol>
+
+    <h3>Tambah Supir</h3>
+    <ol>
+      <li>Menu <b>Supir</b> → <b>Tambah Supir</b></li>
+      <li>Isi: nama, no. SIM, telp, alamat, shift (pagi/malam/flexible)</li>
+      <li>Tarif harian dan tarif lembur</li>
+      <li>SIM akan terdeteksi kadaluarsa otomatis di <b>Driver Conflict</b></li>
+    </ol>
 
     <!-- CUSTOMER -->
     <h2 id="customer">Customer</h2>
-    <p>Database penyewa dengan risk scoring otomatis. Mendukung individual dan perusahaan.</p>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><div class="card-title">Modul Customer</div><div class="card-subtitle">Risk scoring & blacklist cross-check</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>nama / no_ktp / no_sim</td><td><span class="db-type">varchar</span></td><td>Identitas customer</td></tr>
-          <tr><td>tipe</td><td><span class="db-enum">individual | perusahaan</span></td><td>Orang atau PT</td></tr>
-          <tr><td>risk_score</td><td><span class="db-enum">good | flagged | blacklist</span></td><td>Penilaian risiko</td></tr>
-          <tr><td>risk_notes</td><td><span class="db-type">text</span></td><td>Catatan kenapa flagged/blacklist</td></tr>
-        </tbody>
-      </table>
-      <div class="grid-3">
-        <div style="border:2px solid var(--teal);border-radius:var(--radius);padding:14px;text-align:center;">
-          <div style="font-family:'Montserrat';font-size:18px;font-weight:700;color:var(--teal);">GOOD</div>
-          <div style="font-size:12px;color:var(--gray-500);margin-top:4px;">Riwayat bersih. Booking otomatis approved.</div>
-        </div>
-        <div style="border:2px solid var(--amber);border-radius:var(--radius);padding:14px;text-align:center;">
-          <div style="font-family:'Montserrat';font-size:18px;font-weight:700;color:#b45309;">FLAGGED</div>
-          <div style="font-size:12px;color:var(--gray-500);margin-top:4px;">Pernah telat/rusak. Butuh deposit lebih besar.</div>
-        </div>
-        <div style="border:2px solid var(--rose);border-radius:var(--radius);padding:14px;text-align:center;">
-          <div style="font-family:'Montserrat';font-size:18px;font-weight:700;color:#dc2626;">BLACKLIST</div>
-          <div style="font-size:12px;color:var(--gray-500);margin-top:4px;">Fraud/bawa kabur. Booking DITOLAK otomatis.</div>
-        </div>
+    <p>Data pelanggan dan skor risiko otomatis. Mendukung customer individu dan perusahaan.</p>
+
+    <h3>Tambah Customer</h3>
+    <ol>
+      <li>Menu <b>Customer</b> → <b>Tambah Customer</b></li>
+      <li>Isi: nama, KTP, SIM (jika perlu), telp, alamat</li>
+      <li>Tipe: <b>Individu</b> atau <b>Perusahaan</b></li>
+      <li>Blacklist check otomatis saat booking</li>
+    </ol>
+
+    <h3>Skor Risiko Customer</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+      <div style="border:2px solid var(--teal);border-radius:var(--radius);padding:16px;text-align:center;">
+        <b style="color:var(--teal-dark);font-size:15px;">GOOD</b>
+        <p style="font-size:12px;color:var(--gray-600);margin:6px 0 0;">Riwayat bersih. Booking otomatis approved.</p>
+      </div>
+      <div style="border:2px solid var(--amber);border-radius:var(--radius);padding:16px;text-align:center;">
+        <b style="color:#b45309;font-size:15px;">FLAGGED</b>
+        <p style="font-size:12px;color:var(--gray-600);margin:6px 0 0;">Pernah telat bayar/rusak. Butuh deposit lebih besar.</p>
+      </div>
+      <div style="border:2px solid var(--rose);border-radius:var(--radius);padding:16px;text-align:center;">
+        <b style="color:var(--rose);font-size:15px;">BLACKLIST</b>
+        <p style="font-size:12px;color:var(--gray-600);margin:6px 0 0;">Fraud/bawa kabur. Booking DITOLAK otomatis.</p>
       </div>
     </div>
-
-    <!-- DRIVER -->
-    <h2 id="driver">Supir / Driver</h2>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><div class="card-title">Modul Driver</div><div class="card-subtitle">Shift, tarif, dan conflict tracking</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>nama / no_sim / telp / alamat</td><td><span class="db-type">varchar/text</span></td><td>Identitas supir</td></tr>
-          <tr><td>shift</td><td><span class="db-enum">pagi | malam | flexible</span></td><td>Shift kerja</td></tr>
-          <tr><td>tarif_harian / tarif_overtime</td><td><span class="db-type">numeric</span></td><td>Biaya supir per hari dan lembur</td></tr>
-          <tr><td>status</td><td><span class="db-enum">aktif | cuti | nonaktif</span></td><td>Status ketersediaan</td></tr>
-        </tbody>
-      </table>
-      <p><span class="badge badge-rose">Driver Conflict</span> Catat masalah supir: double booking, SIM expired, blacklisted, unavailable. Status: pending/resolved.</p>
-    </div>
+    <p><b>Trigger otomatis:</b></p>
+    <ul>
+      <li>Telat bayar 2x+ → <b>FLAGGED</b></li>
+      <li>Kerusakan &gt; Rp1jt → <b>FLAGGED</b></li>
+      <li>Unit tidak kembali / fraud → <b>BLACKLIST</b></li>
+      <li>Semua perubahan tercatat di <b>Risk Log</b></li>
+    </ul>
 
     <!-- INSPECTION -->
     <h2 id="inspection">Inspeksi / Serah Terima</h2>
     <p>Catat kondisi unit saat diserahkan (awal) dan dikembalikan (akhir).</p>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><div class="card-title">Modul Inspeksi</div><div class="card-subtitle">Awal (serah) dan akhir (terima)</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>booking_id</td><td><span class="db-fk">FK</span></td><td>Booking terkait</td></tr>
-          <tr><td>tipe</td><td><span class="db-enum">awal | akhir</span></td><td>Serah atau terima</td></tr>
-          <tr><td>status</td><td><span class="db-enum">lulus | perlu_perbaikan | gagal</span></td><td>Hasil inspeksi</td></tr>
-          <tr><td>km / bbm_liter</td><td><span class="db-type">integer/numeric</span></td><td>Kilometer dan bahan bakar</td></tr>
-          <tr><td>fuel_policy</td><td><span class="db-enum">full_to_full | bayar_pemakaian</span></td><td>Kebijakan BBM</td></tr>
-          <tr><td>kondisi_notes</td><td><span class="db-type">text</span></td><td>Catatan kondisi (penyok, lecet)</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <ol>
+      <li>Buka booking → klik <b>Create Inspection</b></li>
+      <li>Pilih tipe: <b>Awal</b> (serah ke customer) atau <b>Akhir</b> (terima kembali)</li>
+      <li>Input KM + BBM + catatan kondisi</li>
+      <li>Upload foto kondisi unit (bisa lebih dari 1 foto)</li>
+      <li>Hasil inspeksi: <b>Lulus</b> / <b>Perlu Perbaikan</b> / <b>Gagal</b></li>
+      <li>Fuel policy: default <b>full-to-full</b>, isi BBM saat serah</li>
+    </ol>
 
-    <!-- PAYMENT -->
-    <h2 id="payment">Pembayaran</h2>
-    <p>Catat semua pembayaran dari customer ke Remobi.</p>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="card-title">Modul Pembayaran</div><div class="card-subtitle">DP, pelunasan, denda, extra, refund</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>booking_id</td><td><span class="db-fk">FK</span></td><td>Booking yang dibayar</td></tr>
-          <tr><td>tipe</td><td><span class="db-enum">dp | pelunasan | denda | extra | refund</span></td><td>Jenis pembayaran</td></tr>
-          <tr><td>jumlah</td><td><span class="db-type">numeric</span></td><td>Nominal bayar (Rp)</td></tr>
-          <tr><td>ppn_amount / dasar_pengenaan_pajak</td><td><span class="db-type">numeric</span></td><td>PPN dan dasar pengenaan pajak</td></tr>
-          <tr><td>metode</td><td><span class="db-enum">tunai | transfer | kartu | qris</span></td><td>Cara bayar</td></tr>
-          <tr><td>tgl_bayar / referensi</td><td><span class="db-type">date/varchar</span></td><td>Tanggal dan no. referensi</td></tr>
-        </tbody>
-      </table>
-      <div class="alert alert-warning">
-        <div class="alert-title">Contoh Alur Pembayaran</div>
-        <div class="alert-text">Customer bayar DP Rp1.000.000 via transfer (tipe=dp, metode=transfer). Nanti bayar pelunasan Rp4.000.000 via QRIS (tipe=pelunasan, metode=qris). Kalau ada denda keterlambatan, catat lagi (tipe=denda).</div>
-      </div>
-    </div>
+    <!-- FINANCE -->
+    <h2 id="finance">Keuangan &amp; Pembayaran</h2>
+    <p>Catat semua pembayaran dari customer dan pengeluaran operasional.</p>
+
+    <h3>Catat Pembayaran</h3>
+    <ol>
+      <li>Menu <b>Keuangan → Pembayaran</b> → <b>Tambah Pembayaran</b></li>
+      <li>Pilih booking yang dibayar</li>
+      <li>Tipe: <b>DP</b>, <b>Pelunasan</b>, <b>Denda</b>, <b>Extra</b>, atau <b>Refund</b></li>
+      <li>Masukkan jumlah dan metode: Transfer, Tunai, E-wallet</li>
+      <li>Konfirmasi → status booking otomatis update ke <b>Confirmed</b></li>
+    </ol>
+
+    <h3>Laporan Keuangan</h3>
+    <ul>
+      <li><b>Revenue Analytics</b> (menu Laporan): grafik pendapatan per periode</li>
+      <li><b>PPN Summary</b>: PPN keluar vs PPN masuk</li>
+      <li><b>Tax Reports</b>: laporan pajak untuk pelaporan ke tax office</li>
+      <li><b>Export</b>: semua laporan bisa di-export ke Excel/CSV/PDF</li>
+    </ul>
 
     <!-- INVOICE -->
-    <h2 id="invoice">Invoice & PPN</h2>
-    <p>Generate invoice/faktur untuk customer perusahaan dengan PPN 11% otomatis.</p>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div><div class="card-title">Modul Invoice</div><div class="card-subtitle">Faktur resmi dengan PPN 11%</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>no_invoice</td><td><span class="db-type">varchar</span></td><td>Nomor invoice unik (auto-generate)</td></tr>
-          <tr><td>dpp</td><td><span class="db-type">numeric</span></td><td>Dasar Pengenaan Pajak (harga sebelum PPN)</td></tr>
-          <tr><td>ppn_rate</td><td><span class="db-type">numeric</span></td><td>Tarif PPN (default 11%)</td></tr>
-          <tr><td>ppn_amount</td><td><span class="db-type">numeric</span></td><td>Jumlah PPN = DPP x rate</td></tr>
-          <tr><td>total</td><td><span class="db-type">numeric</span></td><td>Total = DPP + PPN</td></tr>
-          <tr><td>status</td><td><span class="db-enum">draft | sent | paid | cancelled</span></td><td>Status invoice</td></tr>
-          <tr><td>due_date</td><td><span class="db-type">date</span></td><td>Tanggal jatuh tempo</td></tr>
-        </tbody>
-      </table>
-      <div class="alert alert-tip">
-        <div class="alert-title">Contoh Perhitungan</div>
-        <div class="alert-text">Tarif sewa Rp500.000/hari x 3 hari = Rp1.500.000 (DPP). PPN 11% = Rp165.000. Total tagihan = Rp1.665.000.</div>
-      </div>
-    </div>
+    <h2 id="invoice">Invoice &amp; PPN</h2>
+    <p>Generate invoice/faktur untuk customer dengan PPN 11% otomatis.</p>
 
-    <!-- VENDOR SETTLEMENT -->
-    <h2 id="vendor-settlement">Vendor Settlement</h2>
-    <p>Pembayaran ke vendor (pemilik mobil yang dititipkan ke Remobi). Dual mode: per booking atau bulanan.</p>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div><div class="card-title">Vendor Settlement</div><div class="card-subtitle">Bagi hasil dengan pemilik mobil</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>vendor_id</td><td><span class="db-fk">FK</span></td><td>Vendor yang dibayar</td></tr>
-          <tr><td>periode_type</td><td><span class="db-enum">booking | bulanan</span></td><td>Mode settlement</td></tr>
-          <tr><td>total_hari / total_revenue</td><td><span class="db-type">integer/numeric</span></td><td>Total hari sewa dan pendapatan</td></tr>
-          <tr><td>total_vendor_cost / total_margin</td><td><span class="db-type">numeric</span></td><td>Biaya vendor dan margin Remobi</td></tr>
-          <tr><td>status</td><td><span class="db-enum">outstanding | partial | paid</span></td><td>Status pembayaran</td></tr>
-        </tbody>
-      </table>
-      <div class="alert alert-info">
-        <div class="alert-title">Contoh Alur Vendor</div>
-        <div class="alert-text">Mobil Toyota Innova milik PT Sejahtera disewa 5 hari. Revenue Rp5.000.000. Kontrak bagi hasil 70:30. Vendor cost = Rp3.500.000, margin Remobi = Rp1.500.000. Buat settlement status "outstanding". Pas dibayar, ganti ke "paid".</div>
-      </div>
-    </div>
+    <h3>Buat Invoice</h3>
+    <ol>
+      <li>Invoice otomatis dibuat saat booking dikonfirmasi DP</li>
+      <li>PPN 11% dihitung otomatis: <code>DPP x 11%</code></li>
+      <li>Menu <b>Keuangan → Invoice</b> untuk melihat semua tagihan</li>
+      <li>Klik <b>Export</b> untuk download PDF invoice</li>
+      <li>Status invoice: Draft → Sent → Paid → Cancelled</li>
+    </ol>
+    <p><b>Contoh:</b> Tarif Rp500.000/hari × 3 hari = Rp1.500.000 (DPP). PPN 11% = Rp165.000. Total tagihan = <b>Rp1.665.000</b>.</p>
 
-    <!-- REVENUE -->
-    <h2 id="revenue">Revenue Analitik</h2>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="card-title">Revenue Analitik</div><div class="card-subtitle">Rekap pendapatan bulanan</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>period</td><td><span class="db-type">varchar</span></td><td>Periode (contoh: "2026-08")</td></tr>
-          <tr><td>gross_revenue / ppn_total</td><td><span class="db-type">numeric</span></td><td>Pendapatan kotor dan total PPN</td></tr>
-          <tr><td>vendor_costs / payroll_costs / maintenance_costs</td><td><span class="db-type">numeric</span></td><td>Biaya vendor, gaji, dan maintenance</td></tr>
-          <tr><td>net_revenue / margin_percent</td><td><span class="db-type">numeric</span></td><td>Pendapatan bersih dan persentase margin</td></tr>
-        </tbody>
-      </table>
-      <p><strong>Rumus:</strong> net_revenue = gross_revenue - ppn_total - vendor_costs - payroll_costs - maintenance_costs. margin_percent = (net_revenue / gross_revenue) x 100%.</p>
-    </div>
+    <!-- QUOTATION -->
+    <h2 id="quotation">Penawaran &amp; Kontrak</h2>
+    <p>Buat penawaran harga profesional dan kontrak sewa resmi.</p>
 
-    <!-- VENDOR -->
-    <h2 id="vendor">Vendor</h2>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><div class="card-title">Modul Vendor</div><div class="card-subtitle">Pemilik mobil titipan</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>nama_perusahaan / npwp</td><td><span class="db-type">varchar</span></td><td>Identitas vendor</td></tr>
-          <tr><td>kontak_person / telepon / email</td><td><span class="db-type">varchar</span></td><td>Kontak vendor</td></tr>
-          <tr><td>bank_nama / bank_rekening</td><td><span class="db-type">varchar</span></td><td>Rekening untuk settlement</td></tr>
-          <tr><td>status</td><td><span class="db-enum">aktif | nonaktif</span></td><td>Status vendor</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <h3>Penawaran Harga (Quotation)</h3>
+    <ol>
+      <li>Menu <b>Penawaran</b> → <b>Tambah Penawaran</b></li>
+      <li>Pilih customer + unit + paket harga</li>
+      <li>Tanggal mulai dan selesai otomatis hitung durasi dan total</li>
+      <li>PPN otomatis ditambahkan</li>
+      <li>Kirim ke customer via WhatsApp/email</li>
+      <li>Status: Draft → Sent → Accepted → Rejected → Expired</li>
+    </ol>
+
+    <h3>Kontrak Sewa</h3>
+    <ol>
+      <li>Set booking dikonfirmasi → buat Kontrak</li>
+      <li>Pilih tipe jaminan: <b>KTP</b>, <b>SIM</b>, atau <b>Jaminan Bank</b></li>
+      <li>Nomor jaminan dan scan dokumen upload</li>
+      <li>Kontrak PDF otomatis ter-generate dengan format standar</li>
+      <li>Print atau kirim ke customer</li>
+    </ol>
+
+    <h3>Kontrak Tahunan (Corporate)</h3>
+    <ol>
+      <li>Menu <b>Kontrak Tahunan</b> → <b>Buat Kontrak</b></li>
+      <li>Upload PDF kontrak asli</li>
+      <li>Sistem generate ammortization schedule otomatis</li>
+      <li>AR aging report terlihat langsung di halaman kontrak</li>
+      <li>Termin pembayaran bisa diatur per bulan</li>
+    </ol>
 
     <!-- INSURANCE -->
-    <h2 id="insurance">Asuransi</h2>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="card-title">Polis & Klaim Asuransi</div><div class="card-subtitle">Comprehensive, third party, fire & theft</div></div></div>
-      <div class="grid-2">
-        <div>
-          <h3 style="font-size:14px;font-weight:600;margin-bottom:8px;">Polis (Insurance Policy)</h3>
-          <ul style="font-size:13px;"><li>coverage_type: comprehensive / third_party / fire_theft</li><li>coverage_amount: nilai pertanggungan</li><li>deductible: biaya self-risk</li><li>valid_from / valid_until: masa berlaku</li><li>status: active / expired / cancelled</li></ul>
-        </div>
-        <div>
-          <h3 style="font-size:14px;font-weight:600;margin-bottom:8px;">Klaim (Insurance Claim)</h3>
-          <ul style="font-size:13px;"><li>policy_id: polis yang digunakan</li><li>tgl_kejadian / deskripsi / lokasi</li><li>status: draft -> submitted -> survey -> approved/rejected -> paid</li><li>Claim Payment: amount, paid_at, metode</li></ul>
-        </div>
-      </div>
+    <h2 id="insurance">Asuransi &amp; Klaim</h2>
+    <p>Kelola polis asuransi unit dan proses klaim kerusakan.</p>
+
+    <h3>Tambah Polis Asuransi</h3>
+    <ol>
+      <li>Menu <b>Asuransi → Polis</b> → <b>Tambah Polis</b></li>
+      <li>Pilih unit + jenis: <b>All Risk</b> atau <b>TLO</b></li>
+      <li>Input premi, masa berlaku, perusahaan asuransi</li>
+      <li>Upload scan polis sebagai lampiran</li>
+    </ol>
+
+    <h3>Buat Klaim</h3>
+    <ol>
+      <li>Menu <b>Asuransi → Klaim</b> → <b>Buat Klaim</b></li>
+      <li>Pilih booking/unit yang rusak</li>
+      <li>Upload foto kerusakan + dokumen polis</li>
+      <li>Isi estimasi biaya perbaikan</li>
+      <li>Kirim ke asuransi + track status klaim</li>
+    </ol>
+
+    <!-- VENDOR -->
+    <h2 id="vendor">Vendor (Rent-to-Rent)</h2>
+    <p>Sewa unit dari vendor untuk memenuhi permintaan tanpa stok sendiri. Bukan layer terpisah — cross-cutting ke semua layer.</p>
+
+    <h3>Tambah Vendor</h3>
+    <ol>
+      <li>Menu <b>Vendor</b> → <b>Tambah Vendor</b></li>
+      <li>Isi: nama perusahaan, PIC, telp, email, alamat</li>
+      <li>Upload dokumen: NPWP, SIUP, kontrak kerja sama</li>
+      <li>Save → vendor siap dipilih saat booking</li>
+    </ol>
+
+    <h3>Booking Vendor Unit</h3>
+    <ol>
+      <li>Saat booking baru, pilih unit dengan status <b>Vendor</b></li>
+      <li>Pilih vendor + tarif sewa dari vendor</li>
+      <li>Booking created → status menjadi <b>Booked</b></li>
+      <li>Vendor cost = COGS di laporan keuangan</li>
+    </ol>
+
+    <h3>Settlement ke Vendor</h3>
+    <ol>
+      <li>Menu <b>Vendor → Settlements</b> → <b>Buat Settlement</b></li>
+      <li>Pilih vendor + periode tanggal</li>
+      <li>Sistem hitung total vendor cost + margin Remobi</li>
+      <li>Bayar ke vendor sesuai invoice yang di-upload</li>
+      <li>Status: <b>Outstanding → Partial → Paid</b></li>
+    </ol>
+
+    <!-- PAYROLL -->
+    <h2 id="payroll">Payroll &amp; HR</h2>
+    <p>Kelola gaji karyawan, supir, dan mekanik.</p>
+
+    <h3>Setup Karyawan</h3>
+    <ol>
+      <li>Menu <b>Payroll → Employees</b> → <b>Tambah Karyawan</b></li>
+      <li>Isi: nama, jabatan, gaji pokok, tunangan, BPJS</li>
+      <li>Tipe: <b>Staff</b>, <b>Supir</b>, atau <b>Mekanik</b></li>
+    </ol>
+
+    <h3>Buat Payroll</h3>
+    <ol>
+      <li>Menu <b>Payroll → Periode Payroll</b> → <b>Tambah Periode</b></li>
+      <li>Sistem hitung gaji semua karyawan sesuai tipe</li>
+      <li>Supir: tambah komisi lembur per booking</li>
+      <li>Export payroll slip ke PDF</li>
+      <li>Proses pembayaran → catat di laporan keuangan</li>
+    </ol>
+
+    <!-- CRM -->
+    <h2 id="crm">CRM &amp; Sales Pipeline</h2>
+    <p>Lacak prospek dari inquiry sampai deal dengan pipeline 6 tahap.</p>
+
+    <h3>6 Tahap Pipeline</h3>
+    <ol>
+      <li><b>Prospect</b> — Lead baru masuk dari campaign/walk-in/referral</li>
+      <li><b>Qualified</b> — Sudah dihubungi, tertarik</li>
+      <li><b>Quotation Sent</b> — Penawaran harga terkirim</li>
+      <li><b>Negotiation</b> — Sedang nego harga</li>
+      <li><b>Deal</b> — Closing berhasil, convert ke booking</li>
+      <li><b>Lost</b> — Tidak jadi, catat alasan</li>
+    </ol>
+
+    <h3>Pakai Pipeline Board</h3>
+    <ol>
+      <li>Menu <b>CRM → Pipeline</b> → lihat board 6 kolom</li>
+      <li>Klik lead untuk lihat detail + timeline aktivitas</li>
+      <li>Tambahkan follow-up: telepon, email, visit</li>
+      <li>Link quotation atau booking ke lead</li>
+      <li>Advance lead ke tahap berikutnya atau tandai Lost</li>
+    </ol>
+
+    <h3>Campaign</h3>
+    <ol>
+      <li>Menu <b>CRM → Campaigns</b> → <b>Tambah Campaign</b></li>
+      <li>Isi: nama, tipe (instagram, whatsapp, telepon, walk-in)</li>
+      <li>Atur anggaran dan target leads</li>
+      <li>Track leads terkumpul dan deal secara otomatis</li>
+    </ol>
+
+    <!-- INTEGRATION -->
+    <h2 id="integration">Integrasi (Midtrans, WhatsApp, Kledo)</h2>
+    <p>Gateway pembayaran, notifikasi WhatsApp, dan sinkronisasi akunting.</p>
+
+    <h3>Midtrans (Pembayaran)</h3>
+    <ol>
+      <li>Menu <b>Pengaturan → Payment Gateway (Midtrans)</b></li>
+      <li>Isi: <b>Server Key</b>, <b>Client Key</b>, Environment (sandbox/production)</li>
+      <li>Test transaksi di mode sandbox sebelum live</li>
+      <li>Status pembayaran update otomatis via webhook</li>
+    </ol>
+
+    <h3>Fonnte (WhatsApp)</h3>
+    <ol>
+      <li>Menu <b>Pengaturan → WhatsApp (Fonnte)</b></li>
+      <li>Isi: <b>API Key</b>, <b>Nomor Pengirim</b> (device ID)</li>
+      <li>Template pesan di <b>Notifikasi → Templates</b></li>
+      <li>Kirim invoice, penawaran, reminder via WA otomatis</li>
+    </ol>
+
+    <h3>Kledo (Akunting)</h3>
+    <div class="alert alert-warn">
+      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71 -3l-8.47 -14.14a2 2 0 0 0 -3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div>Butuh subdomain terpisah. Hubungi admin untuk setup. Data invoice dan pembayaran akan tersinkronisasi otomatis setelah setup selesai.</div>
     </div>
 
-    <!-- PRICING -->
-    <h2 id="pricing">Pricing & Promo</h2>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="card-title">Dynamic Pricing</div><div class="card-subtitle">Seasonal, promo, corporate rate</div></div></div>
-      <div class="grid-3">
-        <div style="border:1px solid var(--gray-200);border-radius:var(--radius);padding:16px;">
-          <h4 style="font-size:14px;font-weight:600;margin-bottom:6px;">Pricing Season</h4>
-          <p style="font-size:12px;color:var(--gray-500);line-height:1.5;">Atur multiplier tarif. High season Lebaran +50%, low season weekday -20%. Auto-apply ke booking.</p>
-        </div>
-        <div style="border:1px solid var(--gray-200);border-radius:var(--radius);padding:16px;">
-          <h4 style="font-size:14px;font-weight:600;margin-bottom:6px;">Promo Code</h4>
-          <p style="font-size:12px;color:var(--gray-500);line-height:1.5;">Kode diskon: persentase atau nominal. Min booking, max discount, kuota pemakaian, periode berlaku.</p>
-        </div>
-        <div style="border:1px solid var(--gray-200);border-radius:var(--radius);padding:16px;">
-          <h4 style="font-size:14px;font-weight:600;margin-bottom:6px;">Corporate Rate</h4>
-          <p style="font-size:12px;color:var(--gray-500);line-height:1.5;">Tarif khusus per perusahaan. Volume discount 10+ booking/bulan. Credit term net 30.</p>
-        </div>
-      </div>
-    </div>
+    <!-- REPORTS -->
+    <h2 id="reports">Laporan &amp; Export Data</h2>
+    <p>Semua halaman tabel punya tombol <b>Export</b> di pojok kanan atas. Pilih format CSV, Excel, atau PDF.</p>
 
-    <!-- CONTRACT -->
-    <h2 id="contract">Kontrak</h2>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><div class="card-title">Kontrak Sewa</div><div class="card-subtitle">Jaminan: KTP, BPKB, atau deposit tunai</div></div></div>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>no_kontrak</td><td><span class="db-type">varchar</span></td><td>Nomor kontrak unik</td></tr>
-          <tr><td>tgl_mulai / tgl_akhir</td><td><span class="db-type">date</span></td><td>Periode kontrak</td></tr>
-          <tr><td>jenis_jaminan</td><td><span class="db-enum">ktp | bpkb | deposit_tunai</span></td><td>Jenis jaminan</td></tr>
-          <tr><td>nomor_jaminan</td><td><span class="db-type">varchar</span></td><td>Nomor dokumen jaminan</td></tr>
-          <tr><td>syarat</td><td><span class="db-type">text</span></td><td>Syarat dan ketentuan</td></tr>
-          <tr><td>file_url</td><td><span class="db-type">varchar</span></td><td>File kontrak (PDF)</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <ol>
+      <li>Pilih halaman: Booking, Pembayaran, Invoice, dll</li>
+      <li>Filter data sesuai kebutuhan (tanggal, status, unit)</li>
+      <li>Klik <b>Export</b> → pilih format</li>
+      <li>File otomatis ter-download</li>
+    </ol>
 
-    <!-- BLACKLIST -->
-    <h2 id="blacklist">Blacklist</h2>
-    <div class="card">
-      <div class="card-header"><div class="card-icon card-icon-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div><div><div class="card-title">Blacklist Reference</div><div class="card-subtitle">Cross-check customer bermasalah</div></div></div>
-      <p>Daftar hitam berdasarkan KTP/SIM. Saat customer baru booking, sistem otomatis cek apakah KTP/SIM-nya ada di daftar blacklist. Kalau ada, booking ditolak.</p>
-      <table class="db-table">
-        <thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td>no_ktp</td><td><span class="db-type">varchar</span></td><td>KTP yang di-blacklist</td></tr>
-          <tr><td>no_sim</td><td><span class="db-type">varchar</span></td><td>SIM (opsional)</td></tr>
-          <tr><td>nama</td><td><span class="db-type">varchar</span></td><td>Nama lengkap</td></tr>
-          <tr><td>reason</td><td><span class="db-type">text</span></td><td>Alasan blacklist</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <h3>Laporan yang Tersedia</h3>
+    <ul>
+      <li><b>Revenue Analytics</b> — Grafik pendapatan harian/bulanan</li>
+      <li><b>PPN Summary</b> — PPN keluar vs masuk</li>
+      <li><b>Tax Reports</b> — Laporan pajak untuk pelaporan ke tax office</li>
+      <li><b>Utilization Report</b> — Tingkat utilisasi unit</li>
+      <li><b>Daily Analytics</b> — Ringkasan aktivitas harian</li>
+    </ul>
 
-    <!-- DATABASE -->
-    <h2 id="database">Database Schema</h2>
-    <p>Remobi menggunakan 56 tabel yang terbagi dalam beberapa kelompok:</p>
-    <div class="grid-4">
-      <div class="stat-card"><div class="stat-num" style="font-size:20px;color:var(--teal);">Layer A</div><div class="stat-label">bookings, payments, contracts, inspections, documents</div></div>
-      <div class="stat-card"><div class="stat-num" style="font-size:20px;color:var(--violet);">Layer B</div><div class="stat-label">maintenances, payroll, employees, fuel_logs</div></div>
-      <div class="stat-card"><div class="stat-num" style="font-size:20px;color:#b45309;">Layer C</div><div class="stat-label">insurance_policies, units, documents</div></div>
-      <div class="stat-card"><div class="stat-num" style="font-size:20px;color:#2563eb;">Vendor</div><div class="stat-label">vendors, vendor_contracts, vendor_settlements, vendor_settlement_items</div></div>
-    </div>
-    <div class="grid-4">
-      <div class="stat-card"><div class="stat-num" style="font-size:20px;color:var(--amber);">PPN</div><div class="stat-label">invoices, tax_reports</div></div>
-      <div class="stat-card"><div class="stat-num" style="font-size:20px;color:var(--rose);">Risk</div><div class="stat-label">customer_risk_logs, blacklist_references</div></div>
-      <div class="stat-card"><div class="stat-num" style="font-size:20px;color:#2563eb;">GPS</div><div class="stat-label">gps_devices, gps_tracking_logs, gps_geofences, gps_alerts</div></div>
-      <div class="stat-card"><div class="stat-num" style="font-size:20px;color:var(--violet);">Pricing</div><div class="stat-label">pricing_seasons, promo_codes, corporate_rates, booking_pricing</div></div>
-    </div>
+    <!-- SETTINGS -->
+    <h2 id="settings">Pengaturan Sistem</h2>
+    <p>Kelola konfigurasi perusahaan dan pengaturan operasional.</p>
 
-    <!-- TECH STACK -->
-    <h2 id="tech-stack">Tech Stack</h2>
-    <div class="grid-3">
-      <div class="card">
-        <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px;">Backend</h3>
-        <ul style="font-size:13px;"><li>Laravel 13</li><li>PHP 8.5</li><li>MySQL (prod) / SQLite (dev)</li><li>52+ controllers, 49+ models</li><li>151+ routes</li></ul>
-      </div>
-      <div class="card">
-        <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px;">Frontend</h3>
-        <ul style="font-size:13px;"><li>Blade + Tailwind CSS v4</li><li>Vireo Admin Template</li><li>Alpine.js (interactivity)</li><li>ApexCharts / Chart.js</li><li>385+ views</li></ul>
-      </div>
-      <div class="card">
-        <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px;">Integrasi</h3>
-        <ul style="font-size:13px;"><li>Midtrans (payment gateway)</li><li>Fonnte API (WhatsApp)</li><li>Cloudflare R2 (storage)</li><li>Kledo (double-entry accounting)</li><li>GPS: third-party API</li></ul>
-      </div>
-    </div>
+    <ol>
+      <li>Menu <b>Pengaturan</b> untuk ubah profil perusahaan</li>
+      <li>Atur tarif default dan kebijakan operasional</li>
+      <li>Kelola pengguna dan role di <b>Manajemen Pengguna</b></li>
+      <li>Atur notifikasi: channel email/WA dan template pesan di <b>Notifikasi</b></li>
+      <li>Lihat laporan sistem di <b>Laporan Sistem</b></li>
+    </ol>
 
-    <!-- ROADMAP -->
-    <h2 id="roadmap">Roadmap</h2>
-    <div class="grid-3">
-      <div class="card" style="border-color:var(--teal);">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span class="badge badge-teal">SELESAI</span></div>
-        <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Phase 1-4</h3>
-        <ul style="font-size:13px;"><li>P1: Core (Booking, Unit, Customer, Driver)</li><li>P2: Operasional (Inspection, Payment, Contract)</li><li>P3: Payroll + CRM</li><li>P4: Notifikasi + Report</li></ul>
-      </div>
-      <div class="card" style="border-color:var(--amber);">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span class="badge badge-amber">ANTRIAN</span></div>
-        <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Phase 5: Vendor</h3>
-        <ul style="font-size:13px;"><li>Vendor master + kontrak CRUD</li><li>Unit ownership_type flag</li><li>Vendor cost auto-calc di booking</li><li>Settlement dual mode</li><li>Vendor payable + aging report</li></ul>
-      </div>
-      <div class="card" style="border-color:var(--blue);">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span class="badge badge-blue">RENCANA</span></div>
-        <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Phase 6: v3</h3>
-        <ul style="font-size:13px;"><li>PPN 11% auto-calc + faktur pajak</li><li>Customer Risk scoring + blacklist</li><li>Dynamic Pricing (seasonal, promo)</li><li>Fuel Policy (full-to-full)</li><li>Driver Conflict detection</li><li>Insurance Claim workflow</li><li>GPS Tracking integration</li><li>Online Portal (customer web)</li></ul>
-      </div>
-    </div>
-
-    <div style="margin-top:64px;padding-top:24px;border-top:2px solid var(--gray-100);text-align:center;">
-      <p style="font-size:13px;color:var(--gray-400);">&copy; 2026 Remobi. Dokumentasi ini selalu diupdate sesuai perkembangan sistem.</p>
-    </div>
+    <!-- QUICK REFERENCE TABLE -->
+    <h2 id="quickref">Quick Reference</h2>
+    <table class="db-table" style="margin-top:16px;">
+      <thead>
+        <tr>
+          <th>Aksi</th>
+          <th>Menu</th>
+          <th>Catatan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Buat booking baru</td><td>Booking → Tambah Booking</td><td>DP minimal 30%</td></tr>
+        <tr><td>Catat pembayaran</td><td>Keuangan → Pembayaran → Tambah</td><td>Tipe: DP / Pelunasan / Denda</td></tr>
+        <tr><td>Kirim penawaran</td><td>Penawaran → Tambah Penawaran</td><td>PPN otomatis</td></tr>
+        <tr><td>Buat kontrak</td><td>Kontrak → Tambah Kontrak</td><td>Setelah booking confirmed</td></tr>
+        <tr><td>Serah terima unit</td><td>Serah Terima → Tambah</td><td>Awal (serah) / Akhir (terima)</td></tr>
+        <tr><td>Input maintenance</td><td>Armada → pilih unit → Maintenance</td><td>Status unit otomatis Maintenance</td></tr>
+        <tr><td>Tambah vendor</td><td>Vendor → Tambah Vendor</td><td>Upload NPWP + SIUP</td></tr>
+        <tr><td>Settlement vendor</td><td>Vendor → Settlements → Buat</td><td>Pilih periode + vendor</td></tr>
+        <tr><td>Buat payroll</td><td>Payroll → Periode Payroll</td><td>Hitung otomatis semua karyawan</td></tr>
+        <tr><td>Tambah lead CRM</td><td>CRM → Leads → Tambah Lead</td><td>Pipeline 6 tahap</td></tr>
+        <tr><td>Buat campaign</td><td>CRM → Campaigns → Tambah</td><td>Track leads &amp; deal otomatis</td></tr>
+        <tr><td>Ubah pengaturan</td><td>Pengaturan</td><td>Profil, Midtrans, Fonnte, Kledo</td></tr>
+        <tr><td>Export laporan</td><td>Laporan → pilih modul → Export</td><td>CSV / Excel / PDF</td></tr>
+      </tbody>
+    </table>
 
   </main>
 </div>
