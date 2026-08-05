@@ -30,6 +30,9 @@ class Booking extends Model
         'vendor_settlement_id',
         'status',
         'catatan',
+        'billing_cycle',
+        'billing_day',
+        'contract_signed_at',
     ];
 
     protected function casts(): array
@@ -38,6 +41,7 @@ class Booking extends Model
             'tgl_mulai' => 'date',
             'tgl_selesai' => 'date',
             'is_vendor_unit' => 'boolean',
+            'contract_signed_at' => 'datetime',
         ];
     }
 
@@ -79,5 +83,10 @@ class Booking extends Model
     public function documents()
     {
         return $this->hasMany(Document::class);
+    }
+
+    public function invoices()
+    {
+        return $this->hasMany(Invoice::class);
     }
 }

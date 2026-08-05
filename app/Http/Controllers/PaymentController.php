@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
+    use HandlesExports;
+
     public function index()
     {
         $query = Payment::with('booking');
@@ -101,5 +103,50 @@ class PaymentController extends Controller
 
         session()->flash('success', 'Pembayaran berhasil dihapus.');
         return redirect()->route('payments.index');
+    }
+
+    /**
+     * Export payments to CSV, Excel (.xls), or PDF.
+     * Usage: /payments/export?format=csv|excel|pdf
+     */
+    public function exportPayments(Request $request)
+    {
+        $format = $request->get('format', 'csv');
+
+        $query = Payment::with('booking');
+
+        if ($search = $request->get('search')) {
+            $query->where(function ($q) use ($search) {
+                $q->where('id', 'like', "%{$search}%")
+                    ->orWhereHas('booking', fn($bq) => $bq->where('no_booking', 'like', "%{$search}%"))
+                    ->orWhere('referensi', 'like', "%{$search}%");
+            });
+        }
+        if ($status = $request->get('status')) {
+            $query->where('tipe', $status);
+        }
+
+        $payments = $query->latest()->get();
+
+        $headers = ['No. Pembayaran', 'No. Booking', 'Tgl Bayar', 'Tipe', 'Jumlah', 'Metode', 'Referensi', 'Catatan'];
+
+        $rows = $payments->map(fn($p) => [
+            'PAY-' . str_pad($p->id, 4, '0', STR_PAD_LEFT),
+            $p->booking?->no_booking ?? '-',
+            $p->tgl_bayar?->format('Y-m-d') ?? '-',
+            $p->tipe ?? '-',
+            $p->jumlah ?? 0,
+            $p->metode ?? '-',
+            $p->referensi ?? '-',
+            $p->catatan ?? '-',
+        ])->toArray();
+
+        $filename = 'Data-Pembayaran-' . now()->format('Ymd-His');
+
+        return match ($format) {
+            'pdf' => $this->exportPdf($filename, 'Laporan Data Pembayaran', $headers, $rows),
+            'excel' => $this->exportExcel($filename, 'Data Pembayaran', $headers, $rows),
+            default => $this->exportCsv($filename, $headers, $rows),
+        };
     }
 }

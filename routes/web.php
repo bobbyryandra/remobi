@@ -77,7 +77,12 @@ Route::resource('customers', CustomerController::class);
 Route::resource('units', UnitController::class);
 Route::resource('drivers', DriverController::class);
 Route::resource('packages', PackageController::class);
+
+// Data Export (CSV/Excel/PDF) — MUST be before resource() to avoid {booking} wildcard capture
+Route::get('/bookings/export', [BookingController::class, 'exportBookings'])->name('bookings.export');
 Route::resource('bookings', BookingController::class);
+
+Route::get('/payments/export', [PaymentController::class, 'exportPayments'])->name('payments.export');
 Route::resource('payments', PaymentController::class);
 
 // Payment Gateway — Midtrans
@@ -103,6 +108,13 @@ Route::resource('notifications', NotificationController::class);
 Route::resource('notification-channels', NotificationChannelController::class);
 Route::resource('notification-templates', NotificationTemplateController::class);
 Route::resource('notification-logs', NotificationLogController::class)->only(['index', 'show']);
+
+// Report PDF Export — MUST be before resource() to avoid {report} wildcard capture
+Route::get('/reports/revenue', [ReportController::class, 'revenueReport'])->name('reports.revenue');
+Route::get('/reports/utilization', [ReportController::class, 'utilizationReport'])->name('reports.utilization');
+Route::get('/reports/driver', [ReportController::class, 'driverReport'])->name('reports.driver');
+Route::get('/reports/customer', [ReportController::class, 'customerReport'])->name('reports.customer');
+
 Route::resource('reports', ReportController::class);
 Route::resource('report-schedules', ReportScheduleController::class);
 Route::resource('audit-logs', AuditLogController::class)->only(['index', 'show']);
@@ -115,7 +127,14 @@ Route::resource('vendor-settlements', VendorSettlementController::class);
 Route::resource('vendor-settlement-items', VendorSettlementItemController::class);
 
 // P5 - v3 Features
+Route::get('/invoices/export', [InvoiceController::class, 'exportInvoices'])->name('invoices.export');
 Route::resource('invoices', InvoiceController::class);
+
+// Quotations (Penawaran Harga)
+use App\Http\Controllers\QuotationController;
+Route::resource('quotations', QuotationController::class);
+Route::get('/quotations/{quotation}/pdf', [QuotationController::class, 'pdf'])->name('quotations.pdf');
+Route::post('/quotations/{quotation}/convert', [QuotationController::class, 'convertToBooking'])->name('quotations.convert');
 
 // WhatsApp Notifications (Fonnte)
 Route::post('/bookings/{booking}/notify', [\App\Http\Controllers\WhatsAppController::class, 'sendBookingNotification'])->name('bookings.notify');
@@ -162,6 +181,12 @@ Route::put('/profile', [ProfileController::class, 'updateProfile'])->name('profi
 Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 Route::put('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar');
 Route::delete('/profile/avatar', [ProfileController::class, 'removeAvatar'])->name('profile.avatar.remove');
+
+// P8 - Corporate Annual Contracts + Monthly Billing
+Route::get('/corporate-contracts/ar-aging', [\App\Http\Controllers\CorporateContractController::class, 'arAging'])->name('corporate-contracts.ar-aging');
+Route::resource('corporate-contracts', \App\Http\Controllers\CorporateContractController::class);
+Route::post('/corporate-contracts/{booking}/generate-schedule', [\App\Http\Controllers\CorporateContractController::class, 'generateSchedule'])->name('corporate-contracts.generate-schedule');
+Route::get('/corporate-contracts/{booking}/amortization-pdf', [\App\Http\Controllers\DocumentController::class, 'generateAmortization'])->name('corporate-contracts.amortization-pdf');
 
 // Fallback
 Route::fallback(fn () => response()->view('pages.error.404', [

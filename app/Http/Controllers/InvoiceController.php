@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 
 class InvoiceController extends Controller
 {
+    use HandlesExports;
+
     public function index()
     {
         $search = request('search');
@@ -95,5 +97,46 @@ class InvoiceController extends Controller
 
         session()->flash('success', 'Invoice berhasil dihapus.');
         return redirect()->route('invoices.index');
+    }
+
+    /**
+     * Export invoices to CSV, Excel (.xls), or PDF.
+     * Usage: /invoices/export?format=csv|excel|pdf
+     */
+    public function exportInvoices(Request $request)
+    {
+        $format = $request->get('format', 'csv');
+
+        $query = Invoice::with('booking');
+
+        if ($search = $request->get('search')) {
+            $query->where('no_invoice', 'like', "%{$search}%");
+        }
+        if ($status = $request->get('status')) {
+            $query->where('status', $status);
+        }
+
+        $invoices = $query->latest()->get();
+
+        $headers = ['No. Invoice', 'No. Booking', 'DPP', 'PPN Rate (%)', 'PPN Amount', 'Total', 'Jatuh Tempo', 'Status'];
+
+        $rows = $invoices->map(fn($inv) => [
+            $inv->no_invoice,
+            $inv->booking?->no_booking ?? '-',
+            $inv->dpp ?? 0,
+            $inv->ppn_rate ?? 0,
+            $inv->ppn_amount ?? 0,
+            $inv->total ?? 0,
+            $inv->due_date?->format('Y-m-d') ?? '-',
+            $inv->status ?? '-',
+        ])->toArray();
+
+        $filename = 'Data-Invoice-' . now()->format('Ymd-His');
+
+        return match ($format) {
+            'pdf' => $this->exportPdf($filename, 'Laporan Data Invoice', $headers, $rows),
+            'excel' => $this->exportExcel($filename, 'Data Invoice', $headers, $rows),
+            default => $this->exportCsv($filename, $headers, $rows),
+        };
     }
 }

@@ -12,6 +12,8 @@ use Illuminate\Support\Str;
 
 class BookingController extends Controller
 {
+    use HandlesExports;
+
     public function index()
     {
         $query = Booking::with(['customer', 'unit', 'driver']);
@@ -150,5 +152,59 @@ class BookingController extends Controller
 
         session()->flash('success', 'Booking berhasil dihapus.');
         return redirect()->route('bookings.index');
+    }
+
+    /**
+     * Export bookings to CSV, Excel (.xls), or PDF.
+     * Usage: /bookings/export?format=csv|excel|pdf
+     */
+    public function exportBookings(Request $request)
+    {
+        $format = $request->get('format', 'csv');
+
+        $query = Booking::with(['customer', 'unit', 'driver']);
+
+        // Apply same filters as index
+        if ($search = $request->get('search')) {
+            $query->where(function ($q) use ($search) {
+                $q->where('no_booking', 'like', "%{$search}%")
+                    ->orWhereHas('customer', fn($cq) => $cq->where('nama', 'like', "%{$search}%"))
+                    ->orWhereHas('unit', fn($qu) => $qu->where('plat_nomor', 'like', "%{$search}%"));
+            });
+        }
+        if ($status = $request->get('status')) {
+            $query->where('status', $status);
+        }
+        if ($tipe = $request->get('tipe')) {
+            $query->where('tipe', $tipe);
+        }
+
+        $bookings = $query->latest()->get();
+
+        $headers = ['No. Booking', 'Customer', 'Tipe', 'Kendaraan', 'Tgl Mulai', 'Tgl Selesai', 'Durasi (hari)', 'Tarif/Hari', 'Subtotal', 'PPN', 'Total', 'DP', 'Status'];
+
+        $rows = $bookings->map(fn($b) => [
+            $b->no_booking,
+            $b->customer?->nama ?? '-',
+            $b->tipe ?? '-',
+            trim(($b->unit?->plat_nomor ?? '') . ' ' . ($b->unit?->merk ?? '') . ' ' . ($b->unit?->model ?? '')),
+            $b->tgl_mulai?->format('Y-m-d') ?? '-',
+            $b->tgl_selesai?->format('Y-m-d') ?? '-',
+            $b->durasi_hari ?? 0,
+            $b->tarif_per_hari ?? 0,
+            $b->subtotal ?? 0,
+            $b->ppn_amount ?? 0,
+            $b->total ?? 0,
+            $b->dp ?? 0,
+            $b->status ?? '-',
+        ])->toArray();
+
+        $filename = 'Data-Booking-' . now()->format('Ymd-His');
+
+        return match ($format) {
+            'pdf' => $this->exportPdf($filename, 'Laporan Data Booking', $headers, $rows),
+            'excel' => $this->exportExcel($filename, 'Data Booking', $headers, $rows),
+            default => $this->exportCsv($filename, $headers, $rows),
+        };
     }
 }

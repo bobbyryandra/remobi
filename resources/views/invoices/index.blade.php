@@ -9,10 +9,23 @@
       <p class="ax-page-head__subtitle">Daftar invoice dengan PPN 11%.</p>
     </div>
     <div class="ax-page-head__actions">
-      <a href="{{ route('invoices.create') }}" class="ax-btn ax-btn--primary">
-        <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg>
-        <span class="ax-btn__label">Buat Invoice</span>
-      </a>
+      <div class="ax-cluster" style="gap:var(--ax-space-2);flex-wrap:nowrap;">
+        <details class="ax-dropdown" style="position:relative;">
+          <summary class="ax-btn ax-btn--secondary ax-btn--sm" style="cursor:pointer;list-style:none;">
+            <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M12 17v-6"/><path d="M9 14l3 3l3 -3"/></svg>
+            <span class="ax-btn__label">Export</span>
+          </summary>
+          <div style="position:absolute;right:0;top:100%;margin-top:4px;z-index:100;min-width:160px;background:var(--ax-surface);border:1px solid var(--ax-border);border-radius:var(--ax-radius-md);box-shadow:var(--ax-shadow-md);overflow:hidden;">
+            <a href="{{ route('invoices.export', ['format' => 'csv'] + request()->query()) }}" style="display:block;padding:8px 14px;font-size:var(--ax-text-sm);color:var(--ax-text-strong);text-decoration:none;border-bottom:1px solid var(--ax-border-subtle);">CSV (.csv)</a>
+            <a href="{{ route('invoices.export', ['format' => 'excel'] + request()->query()) }}" style="display:block;padding:8px 14px;font-size:var(--ax-text-sm);color:var(--ax-text-strong);text-decoration:none;border-bottom:1px solid var(--ax-border-subtle);">Excel (.xls)</a>
+            <a href="{{ route('invoices.export', ['format' => 'pdf'] + request()->query()) }}" target="_blank" style="display:block;padding:8px 14px;font-size:var(--ax-text-sm);color:var(--ax-text-strong);text-decoration:none;">PDF (.pdf)</a>
+          </div>
+        </details>
+        <a href="{{ route('invoices.create') }}" class="ax-btn ax-btn--primary">
+          <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg>
+          <span class="ax-btn__label">Buat Invoice</span>
+        </a>
+      </div>
     </div>
   </div>
 </div>

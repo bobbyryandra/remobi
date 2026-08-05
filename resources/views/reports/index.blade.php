@@ -71,6 +71,35 @@
   </div>
 
   {{-- TABLE CARD --}}
+
+  {{-- Quick PDF Report Generator --}}
+  <section class="ax-card ax-col--12" role="region" aria-label="Generate Laporan PDF">
+    <div class="ax-card__header">
+      <div class="ax-card__titles">
+        <h2 class="ax-card__title">Generate Laporan PDF</h2>
+        <p class="ax-card__subtitle">Unduh laporan analitik dalam format PDF</p>
+      </div>
+    </div>
+    <div class="ax-card__body" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--ax-space-3);">
+      <a href="{{ route('reports.revenue') }}" target="_blank" class="ax-btn ax-btn--secondary" style="justify-content:flex-start;text-align:left;">
+        <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.7 8a3 3 0 0 0 -2.7 -2h-4a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-4a3 3 0 0 1 -2.7 -2"/><path d="M12 3v3m0 12v3"/></svg>
+        <span class="ax-btn__label">Laporan Pendapatan</span>
+      </a>
+      <a href="{{ route('reports.utilization') }}" target="_blank" class="ax-btn ax-btn--secondary" style="justify-content:flex-start;text-align:left;">
+        <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6 -6l4 4l8 -8"/><path d="M14 7l7 0l0 7"/></svg>
+        <span class="ax-btn__label">Laporan Utilisasi Armada</span>
+      </a>
+      <a href="{{ route('reports.driver') }}" target="_blank" class="ax-btn ax-btn--secondary" style="justify-content:flex-start;text-align:left;">
+        <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5 -9h-11z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+        <span class="ax-btn__label">Laporan Kinerja Supir</span>
+      </a>
+      <a href="{{ route('reports.customer') }}" target="_blank" class="ax-btn ax-btn--secondary" style="justify-content:flex-start;text-align:left;">
+        <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M4 21v-1a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v1"/></svg>
+        <span class="ax-btn__label">Laporan Customer</span>
+      </a>
+    </div>
+  </section>
+
   <section class="ax-card ax-col--12" role="region" aria-label="Reports table">
     <div class="ax-card__header" style="flex-wrap:wrap;gap:var(--ax-space-3);">
       <div class="ax-card__titles">

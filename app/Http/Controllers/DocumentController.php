@@ -142,4 +142,35 @@ class DocumentController extends Controller
         session()->flash('success', 'Dokumen berhasil dihapus.');
         return redirect()->route('documents.index');
     }
+
+    /**
+     * Download amortization schedule PDF for a corporate annual contract.
+     * Shows the 12-month payment schedule with status per invoice.
+     */
+    public function generateAmortization(Booking $booking)
+    {
+        $booking->load(['customer', 'unit', 'invoices' => fn($q) => $q->orderBy('due_date')]);
+
+        $company = [
+            'nama_perusahaan' => Setting::get('company.nama_perusahaan') ?? 'Remobi',
+            'nama_legal'      => Setting::get('company.nama_legal') ?? 'PT Remobi Indonesia',
+            'npwp'            => Setting::get('company.npwp'),
+            'alamat'          => Setting::get('company.alamat'),
+            'telp'            => Setting::get('company.telp'),
+            'email'           => Setting::get('company.email'),
+            'logo'            => Setting::get('company.logo'),
+        ];
+
+        $invoices = $booking->invoices;
+
+        // If invoices not generated yet, return with empty collection
+        if ($invoices->isEmpty()) {
+            return redirect()->back()->with('error', 'Jadwal invoice belum di-generate untuk kontrak ini.');
+        }
+
+        $pdf = Pdf::loadView('documents.amortization', compact('booking', 'invoices', 'company'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->download('Jadwal-Pembayaran-' . $booking->no_booking . '.pdf');
+    }
 }
