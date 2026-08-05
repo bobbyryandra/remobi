@@ -25,18 +25,18 @@
     <h3 class="ax-card__title">Detail Channel</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" >
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compactax-table--compact">
       <tbody>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">Nama</td>
+          <td class="ax-table__td" style="width:200px;font-weight:600;color:var(--ax-text-muted);">Nama</td>
           <td class="ax-table__td"><strong>{{ $notificationChannel->name }}</strong></td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Slug</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Slug</td>
           <td class="ax-table__td"><code>{{ $notificationChannel->slug }}</code></td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Status</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Status</td>
           <td class="ax-table__td">
             @if($notificationChannel->is_active)
               <span class="ax-badge ax-badge--soft ax-badge--success">Aktif</span>
@@ -46,11 +46,11 @@
           </td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Dibuat</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Dibuat</td>
           <td class="ax-table__td">{{ \Carbon\Carbon::parse($notificationChannel->created_at)->format('d M Y H:i') }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Diupdate</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Diupdate</td>
           <td class="ax-table__td">{{ \Carbon\Carbon::parse($notificationChannel->updated_at)->format('d M Y H:i') }}</td>
         </tr>
       </tbody>
@@ -65,8 +65,8 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
-        <thead>
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compactax-table--compact">
+        <thead class="ax-table__head">
           <tr class="ax-table__row">
             <th>Nama</th>
             <th>Subjek</th>

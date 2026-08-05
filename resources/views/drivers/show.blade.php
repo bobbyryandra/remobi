@@ -25,26 +25,26 @@
     <h3 class="ax-card__title">Detail Driver</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" >
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compactax-table--compact">
       <tbody>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">Nama</td>
+          <td class="ax-table__td" style="width:200px;font-weight:600;color:var(--ax-text-muted);">Nama</td>
           <td class="ax-table__td">{{ $driver->nama }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">No. SIM</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">No. SIM</td>
           <td class="ax-table__td">{{ $driver->no_sim }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Telp</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Telp</td>
           <td class="ax-table__td">{{ $driver->telp ?? '-' }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Alamat</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Alamat</td>
           <td class="ax-table__td">{{ $driver->alamat ?? '-' }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Shift</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Shift</td>
           <td class="ax-table__td">
             @php
               $shiftBadge = match($driver->shift) {
@@ -58,15 +58,15 @@
           </td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tarif Harian</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Tarif Harian</td>
           <td class="ax-table__td">Rp{{ number_format($driver->tarif_harian, 0, ',', '.') }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tarif Overtime</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Tarif Overtime</td>
           <td class="ax-table__td">Rp{{ number_format($driver->tarif_overtime, 0, ',', '.') }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Status</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Status</td>
           <td class="ax-table__td">
             @php
               $statusBadge = match($driver->status) {
@@ -91,8 +91,8 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
-        <thead>
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compactax-table--compact">
+        <thead class="ax-table__head">
           <tr class="ax-table__row">
             <th>No. Booking</th>
             <th>Unit</th>

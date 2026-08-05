@@ -25,22 +25,22 @@
     <h3 class="ax-card__title">Informasi Device</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" >
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compactax-table--compact">
       <tbody>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">Unit</td>
+          <td class="ax-table__td" style="width:200px;font-weight:600;color:var(--ax-text-muted);">Unit</td>
           <td class="ax-table__td">{{ $device->unit->plat_nomor ?? '-' }} ({{ $device->unit->merk }} {{ $device->unit->model }})</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Device ID</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Device ID</td>
           <td class="ax-table__td"><code>{{ $device->device_id }}</code></td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Phone Number</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Phone Number</td>
           <td class="ax-table__td">{{ $device->phone_number }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Status</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Status</td>
           <td class="ax-table__td">
             @php
               $statusBadge = match($device->status) {
@@ -55,7 +55,7 @@
           </td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Last Ping</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Last Ping</td>
           <td class="ax-table__td">
             @if($device->last_ping_at)
               {{ \Carbon\Carbon::parse($device->last_ping_at)->format('d M Y H:i:s') }}
@@ -67,7 +67,7 @@
         </tr>
         @if($device->notes)
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Catatan</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Catatan</td>
           <td class="ax-table__td">{{ $device->notes }}</td>
         </tr>
         @endif
@@ -83,8 +83,8 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
-        <thead>
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compactax-table--compact">
+        <thead class="ax-table__head">
           <tr class="ax-table__row">
             <th>Timestamp</th>
             <th>Latitude</th>

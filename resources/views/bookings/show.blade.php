@@ -25,30 +25,30 @@
     <h3 class="ax-card__title">Detail Booking</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" >
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
       <tbody>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">No. Booking</td>
+          <td class="ax-table__td" style="width:200px;font-weight:600;color:var(--ax-text-muted);">No. Booking</td>
           <td class="ax-table__td"><strong>{{ $booking->no_booking }}</strong></td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Customer</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Customer</td>
           <td class="ax-table__td">{{ $booking->customer->nama ?? '-' }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Unit</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Unit</td>
           <td class="ax-table__td">{{ $booking->unit->plat_nomor ?? '-' }} — {{ $booking->unit->merk ?? '' }} {{ $booking->unit->model ?? '' }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Driver</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Driver</td>
           <td class="ax-table__td">{{ $booking->driver->nama ?? '-' }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Paket</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Paket</td>
           <td class="ax-table__td">{{ $booking->package->nama ?? '-' }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tipe Sewa</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Tipe Sewa</td>
           <td class="ax-table__td">
             @php
               $tipeLabel = $booking->tipe === 'short_term' ? 'Short Term' : 'Long Term';
@@ -57,27 +57,27 @@
           </td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tgl Mulai</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Tgl Mulai</td>
           <td class="ax-table__td">{{ \Carbon\Carbon::parse($booking->tgl_mulai)->format('d M Y') }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tgl Selesai</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Tgl Selesai</td>
           <td class="ax-table__td">{{ \Carbon\Carbon::parse($booking->tgl_selesai)->format('d M Y') }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tarif Per Hari</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Tarif Per Hari</td>
           <td class="ax-table__td">Rp{{ number_format($booking->tarif_per_hari, 0, ',', '.') }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Total</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Total</td>
           <td class="ax-table__td"><strong>Rp{{ number_format($booking->total, 0, ',', '.') }}</strong></td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">DP</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">DP</td>
           <td class="ax-table__td">Rp{{ number_format($booking->dp, 0, ',', '.') }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Status</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Status</td>
           <td class="ax-table__td">
             @php
               $statusBadge = match($booking->status) {
@@ -94,7 +94,7 @@
         </tr>
         @if($booking->catatan)
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Catatan</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Catatan</td>
           <td class="ax-table__td">{{ $booking->catatan }}</td>
         </tr>
         @endif
@@ -110,14 +110,14 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
-        <thead>
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
+        <thead class="ax-table__head">
           <tr class="ax-table__row">
-            <th>Tipe</th>
-            <th>Jumlah</th>
-            <th>Metode</th>
-            <th>Tgl Bayar</th>
-            <th>Referensi</th>
+            <th class="ax-table__th">Tipe</th>
+            <th class="ax-table__th">Jumlah</th>
+            <th class="ax-table__th">Metode</th>
+            <th class="ax-table__th">Tgl Bayar</th>
+            <th class="ax-table__th">Referensi</th>
           </tr>
         </thead>
         <tbody>
@@ -156,14 +156,14 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
-        <thead>
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
+        <thead class="ax-table__head">
           <tr class="ax-table__row">
-            <th>Tipe</th>
-            <th>KM</th>
-            <th>BBM (Liter)</th>
-            <th>Fuel Policy</th>
-            <th>Kondisi</th>
+            <th class="ax-table__th">Tipe</th>
+            <th class="ax-table__th">KM</th>
+            <th class="ax-table__th">BBM (Liter)</th>
+            <th class="ax-table__th">Fuel Policy</th>
+            <th class="ax-table__th">Kondisi</th>
           </tr>
         </thead>
         <tbody>
@@ -202,12 +202,12 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
-        <thead>
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
+        <thead class="ax-table__head">
           <tr class="ax-table__row">
-            <th>Tipe</th>
-            <th>Nama File</th>
-            <th>File</th>
+            <th class="ax-table__th">Tipe</th>
+            <th class="ax-table__th">Nama File</th>
+            <th class="ax-table__th">File</th>
           </tr>
         </thead>
         <tbody>
@@ -243,22 +243,22 @@
     <h3 class="ax-card__title">Kontrak</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table" >
+    <div class="ax-table-wrap"><table class="ax-table">
       <tbody>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">No. Kontrak</td>
+          <td class="ax-table__td" style="width:200px;font-weight:600;color:var(--ax-text-muted);">No. Kontrak</td>
           <td class="ax-table__td"><strong>{{ $booking->contract->no_kontrak }}</strong></td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tgl Mulai</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Tgl Mulai</td>
           <td class="ax-table__td">{{ \Carbon\Carbon::parse($booking->contract->tgl_mulai)->format('d M Y') }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tgl Akhir</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Tgl Akhir</td>
           <td class="ax-table__td">{{ \Carbon\Carbon::parse($booking->contract->tgl_akhir)->format('d M Y') }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Jenis Jaminan</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Jenis Jaminan</td>
           <td class="ax-table__td">
             @php
               $jBadge = match($booking->contract->jenis_jaminan) {
@@ -278,7 +278,7 @@
           </td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Nomor Jaminan</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Nomor Jaminan</td>
           <td class="ax-table__td">{{ $booking->contract->nomor_jaminan ?? '-' }}</td>
         </tr>
       </tbody>

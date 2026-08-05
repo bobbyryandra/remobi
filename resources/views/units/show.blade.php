@@ -25,38 +25,38 @@
     <h3 class="ax-card__title">Detail Unit</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" >
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
       <tbody>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">Plat Nomor</td>
+          <td class="ax-table__td" style="width:200px;font-weight:600;color:var(--ax-text-muted);">Plat Nomor</td>
           <td class="ax-table__td">{{ $unit->plat_nomor }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Merk</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Merk</td>
           <td class="ax-table__td">{{ $unit->merk }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Model</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Model</td>
           <td class="ax-table__td">{{ $unit->model }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Tahun</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Tahun</td>
           <td class="ax-table__td">{{ $unit->tahun }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Warna</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Warna</td>
           <td class="ax-table__td">{{ $unit->warna }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Harga Perolehan</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Harga Perolehan</td>
           <td class="ax-table__td">Rp{{ number_format($unit->harga_perolehan, 0, ',', '.') }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Metode Beli</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Metode Beli</td>
           <td class="ax-table__td">{{ $unit->metode_beli === 'cash' ? 'Cash' : 'Kredit' }}</td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Kepemilikan</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Kepemilikan</td>
           <td class="ax-table__td">
             @php
               $ownBadge = $unit->ownership_type === 'owned' ? 'primary' : 'warning';
@@ -67,7 +67,7 @@
           </td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">Status</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">Status</td>
           <td class="ax-table__td">
             @php
               $statusBadge = match($unit->status) {
@@ -91,7 +91,7 @@
           </td>
         </tr>
         <tr class="ax-table__row">
-          <td class="ax-table__td"style="font-weight:600;color:var(--ax-text-muted);">KM Saat Ini</td>
+          <td class="ax-table__td" style="font-weight:600;color:var(--ax-text-muted);">KM Saat Ini</td>
           <td class="ax-table__td">{{ number_format($unit->km_sekarang, 0, ',', '.') }} km</td>
         </tr>
       </tbody>
@@ -106,14 +106,14 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
-        <thead>
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
+        <thead class="ax-table__head">
           <tr class="ax-table__row">
-            <th>No. Booking</th>
-            <th>Customer</th>
-            <th>Tgl Mulai</th>
-            <th>Tgl Selesai</th>
-            <th>Status</th>
+            <th class="ax-table__th">No. Booking</th>
+            <th class="ax-table__th">Customer</th>
+            <th class="ax-table__th">Tgl Mulai</th>
+            <th class="ax-table__th">Tgl Selesai</th>
+            <th class="ax-table__th">Status</th>
           </tr>
         </thead>
         <tbody>
@@ -152,14 +152,14 @@
   </div>
   <div class="ax-card__body" style="padding:0;">
     <div class="ax-table-responsive">
-      <div class="ax-table-wrap"><table class="ax-table ax-table--hover">
-        <thead>
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
+        <thead class="ax-table__head">
           <tr class="ax-table__row">
-            <th>Tipe</th>
-            <th>KM</th>
-            <th>Biaya</th>
-            <th>Tgl Service</th>
-            <th>Bengkel</th>
+            <th class="ax-table__th">Tipe</th>
+            <th class="ax-table__th">KM</th>
+            <th class="ax-table__th">Biaya</th>
+            <th class="ax-table__th">Tgl Service</th>
+            <th class="ax-table__th">Bengkel</th>
           </tr>
         </thead>
         <tbody>

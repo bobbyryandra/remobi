@@ -87,7 +87,7 @@
       </div>
     </div>
     <div class="ax-card__body">
-      <table class="ax-table ax-table--borderless">
+      <table class="ax-table ax-table--compactax-table--borderless">
         <tbody>
           <tr><td style="color:var(--ax-text-subtle);width:40%;">No. Booking</td><td style="font-weight:600;">{{ $booking->no_booking }}</td></tr>
           <tr><td style="color:var(--ax-text-subtle);">Customer</td><td style="font-weight:600;">{{ $booking->customer->nama }}</td></tr>
@@ -120,7 +120,7 @@
       </div>
     </div>
     <div class="ax-card__body">
-      <table class="ax-table ax-table--borderless">
+      <table class="ax-table ax-table--compactax-table--borderless">
         <tbody>
           <tr><td style="color:var(--ax-text-subtle);width:40%;">Plat Nomor</td><td style="font-weight:600;">{{ $booking->unit->plat_nomor ?? '-' }}</td></tr>
           <tr><td style="color:var(--ax-text-subtle);">Merk / Model</td><td>{{ $booking->unit->merk ?? '-' }} {{ $booking->unit->model ?? '' }}</td></tr>
@@ -184,7 +184,7 @@
 
     @if($invoices->isNotEmpty())
     <div class="ax-table-wrap">
-      <table class="ax-table ax-table--hover" style="min-width:900px;">
+      <table class="ax-table ax-table--compactax-table--compact" style="min-width:900px;">
         <thead class="ax-table__head">
           <tr>
             <th class="ax-table__th" scope="col" style="width:50px;">No.</th>
