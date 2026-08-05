@@ -20,77 +20,23 @@
   </div>
 </div>
 
-<div class="ax-card">
-  <div class="ax-card__header">
-    <h3 class="ax-card__title">Detail Paket</h3>
-  </div>
-  <div class="ax-card__body">
-    <table class="ax-table" style="border:0;">
-      <tbody>
-        <tr>
-          <td style="width:200px;font-weight:600;color:var(--ax-text-muted);">Nama Paket</td>
-          <td>{{ $package->nama }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Tipe</td>
-          <td>
-            @php
-              $tipeBadge = match($package->tipe) {
-                'harian' => 'warning',
-                'mingguan' => 'info',
-                'bulanan' => 'primary',
-                'tahunan' => 'success',
-                default => 'default'
-              };
-            @endphp
-            <span class="ax-badge ax-badge--soft ax-badge--{{ $tipeBadge }}">{{ ucfirst($package->tipe) }}</span>
-          </td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Jenis</td>
-          <td>
-            @php
-              $jenisBadge = $package->jenis === 'lepas_kunci' ? 'secondary' : 'primary';
-            @endphp
-            <span class="ax-badge ax-badge--soft ax-badge--{{ $jenisBadge }}">
-              {{ $package->jenis === 'lepas_kunci' ? 'Lepas Kunci' : 'Dengan Supir' }}
-            </span>
-          </td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Tarif</td>
-          <td><strong>Rp{{ number_format($package->tarif, 0, ',', '.') }}</strong></td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Min. Hari</td>
-          <td>{{ $package->min_hari ?? '-' }} hari</td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Max KM</td>
-          <td>{{ $package->max_km ? number_format($package->max_km, 0, ',', '.') . ' km' : '-' }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Denda KM Lebih</td>
-          <td>{{ $package->denda_km_lebih ? 'Rp' . number_format($package->denda_km_lebih, 0, ',', '.') : '-' }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Status</td>
-          <td>
-            @if($package->is_active)
-              <span class="ax-badge ax-badge--soft ax-badge--success">Aktif</span>
-            @else
-              <span class="ax-badge ax-badge--soft ax-badge--danger">Nonaktif</span>
-            @endif
-          </td>
-        </tr>
-        @if($package->keterangan)
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Keterangan</td>
-          <td>{{ $package->keterangan }}</td>
-        </tr>
-        @endif
-      </tbody>
-    </table>
+<div class="ax-dash-grid">
+  <div class="ax-card ax-col--6">
+    <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail Paket</h2></div></div>
+    <div class="ax-card__body" style="padding-top:0;">
+      <div class="ax-table-wrap">
+        <table class="ax-table ax-table--compact">
+          <tbody>
+            <tr class="ax-table__row"><td class="ax-table__td" style="width:200px;font-weight:600;">Nama Paket</td><td class="ax-table__td">{{ $package->nama }}</td></tr>
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tipe</td><td class="ax-table__td">{{ ucfirst($package->tipe) }}</td></tr>
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Jenis</td><td class="ax-table__td">{{ $package->jenis === 'lepas_kunci' ? 'Lepas Kunci' : 'Dengan Supir' }}</td></tr>
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Tarif per Hari</td><td class="ax-table__td"><strong>Rp{{ number_format($package->tarif, 0, ',', '.') }}</strong></td></tr>
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Minimal Hari</td><td class="ax-table__td">{{ $package->min_hari ?? 1 }} hari</td></tr>
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Deskripsi</td><td class="ax-table__td">{{ $package->deskripsi ?? '-' }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 @endsection

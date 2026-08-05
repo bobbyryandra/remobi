@@ -20,73 +20,26 @@
   </div>
 </div>
 
-<div class="ax-card">
-  <div class="ax-card__header">
-    <h3 class="ax-card__title">Detail Fuel Policy</h3>
-  </div>
-  <div class="ax-card__body">
-    <table class="ax-table" style="border:0;">
-      <tbody>
-        <tr>
-          <td style="width:200px;font-weight:600;color:var(--ax-text-muted);">Booking</td>
-          <td><a href="{{ route('bookings.show', $policy->booking) }}">{{ $policy->booking->no_booking ?? '-' }}</a></td>
-        </tr>
-        @if($policy->booking && $policy->booking->unit)
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Unit</td>
-          <td>{{ $policy->booking->unit->plat_nomor }}</td>
-        </tr>
-        @endif
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Fuel Level Start</td>
-          <td>
-            @php
-              $fuelBadge = match($policy->fuel_level_start) {
-                'full' => 'success',
-                '3/4' => 'info',
-                '1/2' => 'warning',
-                '1/4' => 'warning',
-                'empty' => 'danger',
-                default => 'default'
-              };
-            @endphp
-            <span class="ax-badge ax-badge--soft ax-badge--{{ $fuelBadge }}">{{ ucfirst($policy->fuel_level_start) }}</span>
-          </td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Fuel Level End</td>
-          <td>
-            @php
-              $fuelBadge = match($policy->fuel_level_end) {
-                'full' => 'success',
-                '3/4' => 'info',
-                '1/2' => 'warning',
-                '1/4' => 'warning',
-                'empty' => 'danger',
-                default => 'default'
-              };
-            @endphp
-            <span class="ax-badge ax-badge--soft ax-badge--{{ $fuelBadge }}">{{ ucfirst($policy->fuel_level_end) }}</span>
-          </td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Fuel Charge</td>
-          <td>Rp{{ number_format($policy->fuel_charge, 0, ',', '.') }}</td>
-        </tr>
-        @if($policy->fuel_price_per_liter)
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Harga per Liter</td>
-          <td>Rp{{ number_format($policy->fuel_price_per_liter, 0, ',', '.') }}</td>
-        </tr>
-        @endif
-        @if($policy->notes)
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Catatan</td>
-          <td>{{ $policy->notes }}</td>
-        </tr>
-        @endif
-      </tbody>
-    </table>
+<div class="ax-dash-grid">
+  <div class="ax-card ax-col--6">
+    <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail Fuel Policy</h2></div></div>
+    <div class="ax-card__body" style="padding-top:0;">
+      <div class="ax-table-wrap">
+        <table class="ax-table ax-table--compact">
+          <tbody>
+            <tr class="ax-table__row"><td class="ax-table__td" style="width:200px;font-weight:600;">Booking</td><td class="ax-table__td"><a href="{{ route('bookings.show', $policy->booking) }}">{{ $policy->booking->no_booking ?? '-' }}</a></td></tr>
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Policy Type</td><td class="ax-table__td">{{ ucfirst(str_replace('_', ' ', $policy->policy_type)) }}</td></tr>
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Full Tank At</td><td class="ax-table__td">{{ $policy->full_tank_at ?? '-' }}</td></tr>
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Return BBM</td><td class="ax-table__td">{{ $policy->return_bbm_liter ?? '-' }} liter</td></tr>
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Denda BBM</td><td class="ax-table__td"><strong>Rp{{ number_format($policy->denda_bbm ?? 0, 0, ',', '.') }}</strong></td></tr>
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Harga/Liter</td><td class="ax-table__td">Rp{{ number_format($policy->harga_per_liter ?? 0, 0, ',', '.') }}</td></tr>
+            @if($policy->notes)
+            <tr class="ax-table__row"><td class="ax-table__td" style="font-weight:600;">Catatan</td><td class="ax-table__td">{{ $policy->notes }}</td></tr>
+            @endif
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 @endsection

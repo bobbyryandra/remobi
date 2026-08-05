@@ -20,61 +20,64 @@
   </div>
 </div>
 
-<div class="ax-card">
-  <div class="ax-card__header">
-    <h3 class="ax-card__title">Detail Pembayaran</h3>
-  </div>
-  <div class="ax-card__body">
-    <table class="ax-table" style="border:0;">
-      <tbody>
-        <tr>
-          <td style="width:200px;font-weight:600;color:var(--ax-text-muted);">Booking</td>
-          <td><a href="{{ route('bookings.show', $payment->booking) }}">{{ $payment->booking->no_booking ?? '-' }}</a></td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Customer</td>
-          <td>{{ $payment->booking->customer->nama ?? '-' }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Tipe</td>
-          <td>
-            @php
-              $pBadge = match($payment->tipe) {
-                'dp' => 'warning',
-                'pelunasan' => 'success',
-                'denda' => 'danger',
-                'extra' => 'info',
-                'refund' => 'secondary',
-                default => 'default'
-              };
-            @endphp
-            <span class="ax-badge ax-badge--soft ax-badge--{{ $pBadge }}">{{ ucfirst($payment->tipe) }}</span>
-          </td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Jumlah</td>
-          <td><strong>Rp{{ number_format($payment->jumlah, 0, ',', '.') }}</strong></td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Metode</td>
-          <td>{{ $payment->metode }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Tgl Bayar</td>
-          <td>{{ \Carbon\Carbon::parse($payment->tgl_bayar)->format('d M Y') }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Referensi</td>
-          <td>{{ $payment->referensi ?? '-' }}</td>
-        </tr>
-        @if($payment->catatan)
-        <tr>
-          <td style="font-weight:600;color:var(--ax-text-muted);">Catatan</td>
-          <td>{{ $payment->catatan }}</td>
-        </tr>
-        @endif
-      </tbody>
-    </table>
+<div class="ax-dash-grid">
+  <div class="ax-card ax-col--8">
+    <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail Pembayaran</h2></div></div>
+    <div class="ax-card__body" style="padding-top:0;">
+      <div class="ax-table-wrap">
+        <table class="ax-table ax-table--compact">
+          <thead class="ax-table__head"><tr><th class="ax-table__th" colspan="2">Informasi Pembayaran</th></tr></thead>
+          <tbody>
+            <tr class="ax-table__row">
+              <td class="ax-table__td" style="width:200px;font-weight:600;">Booking</td>
+              <td class="ax-table__td"><a href="{{ route('bookings.show', $payment->booking) }}">{{ $payment->booking->no_booking ?? '-' }}</a></td>
+            </tr>
+            <tr class="ax-table__row">
+              <td class="ax-table__td" style="font-weight:600;">Customer</td>
+              <td class="ax-table__td">{{ $payment->booking->customer->nama ?? '-' }}</td>
+            </tr>
+            <tr class="ax-table__row">
+              <td class="ax-table__td" style="font-weight:600;">Tipe</td>
+              <td class="ax-table__td">
+                @php
+                  $pBadge = match($payment->tipe) {
+                    'dp' => 'warning',
+                    'pelunasan' => 'success',
+                    'denda' => 'danger',
+                    'extra' => 'info',
+                    'refund' => 'secondary',
+                    default => 'default'
+                  };
+                @endphp
+                <span class="ax-badge ax-badge--soft ax-badge--{{ $pBadge }}">{{ ucfirst($payment->tipe) }}</span>
+              </td>
+            </tr>
+            <tr class="ax-table__row">
+              <td class="ax-table__td" style="font-weight:600;">Jumlah</td>
+              <td class="ax-table__td"><strong>Rp{{ number_format($payment->jumlah, 0, ',', '.') }}</strong></td>
+            </tr>
+            <tr class="ax-table__row">
+              <td class="ax-table__td" style="font-weight:600;">Metode</td>
+              <td class="ax-table__td">{{ $payment->metode }}</td>
+            </tr>
+            <tr class="ax-table__row">
+              <td class="ax-table__td" style="font-weight:600;">Tgl Bayar</td>
+              <td class="ax-table__td">{{ \Carbon\Carbon::parse($payment->tgl_bayar)->format('d M Y') }}</td>
+            </tr>
+            <tr class="ax-table__row">
+              <td class="ax-table__td" style="font-weight:600;">Referensi</td>
+              <td class="ax-table__td">{{ $payment->referensi ?? '-' }}</td>
+            </tr>
+            @if($payment->catatan)
+            <tr class="ax-table__row">
+              <td class="ax-table__td" style="font-weight:600;">Catatan</td>
+              <td class="ax-table__td">{{ $payment->catatan }}</td>
+            </tr>
+            @endif
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 @endsection
