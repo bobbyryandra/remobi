@@ -565,34 +565,315 @@
       <li>Lihat laporan sistem di <b>Laporan Sistem</b></li>
     </ol>
 
-    <!-- QUICK REFERENCE TABLE -->
+    <!-- QUICK REFERENCE -->
     <h2 id="quickref">Quick Reference</h2>
-    <table class="db-table" style="margin-top:16px;">
-      <thead>
-        <tr>
-          <th>Aksi</th>
-          <th>Menu</th>
-          <th>Catatan</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Buat booking baru</td><td>Booking → Tambah Booking</td><td>DP minimal 30%</td></tr>
-        <tr><td>Catat pembayaran</td><td>Keuangan → Pembayaran → Tambah</td><td>Tipe: DP / Pelunasan / Denda</td></tr>
-        <tr><td>Kirim penawaran</td><td>Penawaran → Tambah Penawaran</td><td>PPN otomatis</td></tr>
-        <tr><td>Buat kontrak</td><td>Kontrak → Tambah Kontrak</td><td>Setelah booking confirmed</td></tr>
-        <tr><td>Serah terima unit</td><td>Serah Terima → Tambah</td><td>Awal (serah) / Akhir (terima)</td></tr>
-        <tr><td>Input maintenance</td><td>Armada → pilih unit → Maintenance</td><td>Status unit otomatis Maintenance</td></tr>
-        <tr><td>Tambah vendor</td><td>Vendor → Tambah Vendor</td><td>Upload NPWP + SIUP</td></tr>
-        <tr><td>Settlement vendor</td><td>Vendor → Settlements → Buat</td><td>Pilih periode + vendor</td></tr>
-        <tr><td>Buat payroll</td><td>Payroll → Periode Payroll</td><td>Hitung otomatis semua karyawan</td></tr>
-        <tr><td>Tambah lead CRM</td><td>CRM → Leads → Tambah Lead</td><td>Pipeline 6 tahap</td></tr>
-        <tr><td>Buat campaign</td><td>CRM → Campaigns → Tambah</td><td>Track leads &amp; deal otomatis</td></tr>
-        <tr><td>Ubah pengaturan</td><td>Pengaturan</td><td>Profil, Midtrans, Fonnte, Kledo</td></tr>
-        <tr><td>Export laporan</td><td>Laporan → pilih modul → Export</td><td>CSV / Excel / PDF</td></tr>
-      </tbody>
-    </table>
+    <p style="margin-bottom:20px;color:var(--gray-500);">Cepat akses: aksi apa saja, di menu mana, dan catatan penting.</p>
+
+    <!-- FILTER / SEARCH FOR QUICKREF -->
+    <div style="position:relative;margin-bottom:16px;">
+      <input type="search" id="quickrefSearch" placeholder="Filter aksi atau menu…" style="width:100%;padding:10px 14px 10px 38px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:14px;" aria-label="Filter quick reference">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--gray-400);"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
+    </div>
+
+    <div id="quickrefContainer" style="display:flex;flex-direction:column;gap:8px;">
+
+      <!-- GROUP: BOOKING -->
+      <div class="qr-group" data-category="booking">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:0 4px;">
+          <span class="badge badge-teal">Booking &amp; Rental</span>
+        </div>
+        <div class="qr-table-wrap" style="overflow-x:auto;">
+          <table class="db-table" style="margin:0;">
+            <thead>
+              <tr>
+                <th style="width:30px;">#</th>
+                <th>Aksi</th>
+                <th>Menu</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-action="buat booking" data-menu="booking tambah">
+                <td style="text-align:center;color:var(--teal-dark);font-weight:700;">1</td>
+                <td style="font-weight:500;">Buat booking baru</td>
+                <td><code>Booking → Tambah Booking</code></td>
+                <td style="color:var(--gray-500);">DP minimal 30%</td>
+              </tr>
+              <tr data-action="kirim penawaran" data-menu="penawaran tambah">
+                <td style="text-align:center;color:var(--teal-dark);font-weight:700;">2</td>
+                <td style="font-weight:500;">Kirim penawaran harga</td>
+                <td><code>Penawaran → Tambah Penawaran</code></td>
+                <td style="color:var(--gray-500);">PPN otomatis</td>
+              </tr>
+              <tr data-action="buat kontrak" data-menu="kontrak tambah">
+                <td style="text-align:center;color:var(--teal-dark);font-weight:700;">3</td>
+                <td style="font-weight:500;">Buat kontrak sewa</td>
+                <td><code>Kontrak → Tambah Kontrak</code></td>
+                <td style="color:var(--gray-500);">Setelah booking confirmed</td>
+              </tr>
+              <tr data-action="serah terima" data-menu="serah terima tambah">
+                <td style="text-align:center;color:var(--teal-dark);font-weight:700;">4</td>
+                <td style="font-weight:500;">Serah terima unit</td>
+                <td><code>Serah Terima → Tambah</code></td>
+                <td style="color:var(--gray-500);">Awal (serah) / Akhir (terima)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GROUP: FLEET & CUSTOMER -->
+      <div class="qr-group" data-category="fleet">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:0 4px;">
+          <span class="badge badge-violet">Armada &amp; Supir</span>
+          <span class="badge badge-blue">Customer</span>
+        </div>
+        <div class="qr-table-wrap" style="overflow-x:auto;">
+          <table class="db-table" style="margin:0;">
+            <thead>
+              <tr>
+                <th style="width:30px;">#</th>
+                <th>Aksi</th>
+                <th>Menu</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-action="tambah unit" data-menu="armada tambah">
+                <td style="text-align:center;color:var(--violet);font-weight:700;">5</td>
+                <td style="font-weight:500;">Tambah unit baru</td>
+                <td><code>Armada → Tambah Unit</code></td>
+                <td style="color:var(--gray-500);">Pilih Owned atau Vendor</td>
+              </tr>
+              <tr data-action="maintenance" data-menu="armada maintenance">
+                <td style="text-align:center;color:var(--violet);font-weight:700;">6</td>
+                <td style="font-weight:500;">Input maintenance</td>
+                <td><code>Armada → pilih unit → Maintenance</code></td>
+                <td style="color:var(--gray-500);">Status unit otomatis Maintenance</td>
+              </tr>
+              <tr data-action="tambah supir" data-menu="supir tambah">
+                <td style="text-align:center;color:var(--violet);font-weight:700;">7</td>
+                <td style="font-weight:500;">Tambah supir</td>
+                <td><code>Supir → Tambah Supir</code></td>
+                <td style="color:var(--gray-500);">Shift: pagi / malam / flexible</td>
+              </tr>
+              <tr data-action="tambah customer" data-menu="customer tambah">
+                <td style="text-align:center;color:var(--blue);font-weight:700;">8</td>
+                <td style="font-weight:500;">Tambah customer</td>
+                <td><code>Customer → Tambah Customer</code></td>
+                <td style="color:var(--gray-500);">Blacklist check otomatis</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GROUP: FINANCE -->
+      <div class="qr-group" data-category="finance">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:0 4px;">
+          <span class="badge badge-amber">Keuangan &amp; Invoice</span>
+        </div>
+        <div class="qr-table-wrap" style="overflow-x:auto;">
+          <table class="db-table" style="margin:0;">
+            <thead>
+              <tr>
+                <th style="width:30px;">#</th>
+                <th>Aksi</th>
+                <th>Menu</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-action="catat pembayaran" data-menu="keuangan pembayaran">
+                <td style="text-align:center;color:#b45309;font-weight:700;">9</td>
+                <td style="font-weight:500;">Catat pembayaran</td>
+                <td><code>Keuangan → Pembayaran → Tambah</code></td>
+                <td style="color:var(--gray-500);">Tipe: DP / Pelunasan / Denda</td>
+              </tr>
+              <tr data-action="export laporan" data-menu="laporan export">
+                <td style="text-align:center;color:#b45309;font-weight:700;">10</td>
+                <td style="font-weight:500;">Export laporan</td>
+                <td><code>Laporan → pilih modul → Export</code></td>
+                <td style="color:var(--gray-500);">CSV / Excel / PDF</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GROUP: SALES & CRM -->
+      <div class="qr-group" data-category="sales">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:0 4px;">
+          <span class="badge badge-rose">Sales &amp; CRM</span>
+        </div>
+        <div class="qr-table-wrap" style="overflow-x:auto;">
+          <table class="db-table" style="margin:0;">
+            <thead>
+              <tr>
+                <th style="width:30px;">#</th>
+                <th>Aksi</th>
+                <th>Menu</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-action="tambah lead" data-menu="crm leads tambah">
+                <td style="text-align:center;color:var(--rose);font-weight:700;">11</td>
+                <td style="font-weight:500;">Tambah lead CRM</td>
+                <td><code>CRM → Leads → Tambah Lead</code></td>
+                <td style="color:var(--gray-500);">Pipeline 6 tahap</td>
+              </tr>
+              <tr data-action="buat campaign" data-menu="crm campaigns tambah">
+                <td style="text-align:center;color:var(--rose);font-weight:700;">12</td>
+                <td style="font-weight:500;">Buat campaign</td>
+                <td><code>CRM → Campaigns → Tambah</code></td>
+                <td style="color:var(--gray-500);">Track leads &amp; deal otomatis</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GROUP: VENDOR & PAYROLL -->
+      <div class="qr-group" data-category="vendor">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:0 4px;">
+          <span class="badge" style="background:rgba(139,92,246,.1);color:#7c3aed;">Vendor</span>
+          <span class="badge" style="background:rgba(59,130,246,.1);color:#2563eb;">Payroll</span>
+        </div>
+        <div class="qr-table-wrap" style="overflow-x:auto;">
+          <table class="db-table" style="margin:0;">
+            <thead>
+              <tr>
+                <th style="width:30px;">#</th>
+                <th>Aksi</th>
+                <th>Menu</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-action="tambah vendor" data-menu="vendor tambah">
+                <td style="text-align:center;color:#7c3aed;font-weight:700;">13</td>
+                <td style="font-weight:500;">Tambah vendor</td>
+                <td><code>Vendor → Tambah Vendor</code></td>
+                <td style="color:var(--gray-500);">Upload NPWP + SIUP</td>
+              </tr>
+              <tr data-action="settlement vendor" data-menu="vendor settlements">
+                <td style="text-align:center;color:#7c3aed;font-weight:700;">14</td>
+                <td style="font-weight:500;">Settlement vendor</td>
+                <td><code>Vendor → Settlements → Buat</code></td>
+                <td style="color:var(--gray-500);">Pilih periode + vendor</td>
+              </tr>
+              <tr data-action="buat payroll" data-menu="payroll periode">
+                <td style="text-align:center;color:#2563eb;font-weight:700;">15</td>
+                <td style="font-weight:500;">Buat payroll</td>
+                <td><code>Payroll → Periode Payroll</code></td>
+                <td style="color:var(--gray-500);">Hitung otomatis semua karyawan</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GROUP: SETTINGS -->
+      <div class="qr-group" data-category="settings">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:0 4px;">
+          <span class="badge badge-navy">Sistem &amp; Pengaturan</span>
+        </div>
+        <div class="qr-table-wrap" style="overflow-x:auto;">
+          <table class="db-table" style="margin:0;">
+            <thead>
+              <tr>
+                <th style="width:30px;">#</th>
+                <th>Aksi</th>
+                <th>Menu</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-action="ubah pengaturan" data-menu="pengaturan">
+                <td style="text-align:center;color:var(--navy);font-weight:700;">16</td>
+                <td style="font-weight:500;">Ubah pengaturan</td>
+                <td><code>Pengaturan</code></td>
+                <td style="color:var(--gray-500);">Profil, Midtrans, Fonnte, Kledo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /quickrefContainer -->
+
+    <p style="margin-top:16px;font-size:var(--ax-text-xs);color:var(--ax-text-subtle);">💡 Klik pada baris untuk menandai aksi yang sering digunakan (disimpan di localStorage).</p>
 
   </main>
 </div>
+
+<script>
+// ── Quick Reference: filter + row highlight ────────────────────────────────
+(function() {
+  const search = document.getElementById('quickrefSearch');
+  if (!search) return;
+
+  // Restore saved highlights from localStorage
+  try {
+    const saved = JSON.parse(localStorage.getItem('remobi-quickref-fav') || '[]');
+    saved.forEach(function(action) {
+      document.querySelectorAll('tr[data-action="' + action + '"]').forEach(function(row) {
+        row.style.background = 'rgba(0,200,150,0.08)';
+        row.style.borderLeft = '3px solid #00c896';
+      });
+    });
+  } catch(e) {}
+
+  // Filter on input
+  search.addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    document.querySelectorAll('.qr-group').forEach(function(group) {
+      const rows = group.querySelectorAll('tbody tr');
+      let groupVisible = false;
+      rows.forEach(function(row) {
+        const text = (row.getAttribute('data-action') + ' ' + row.getAttribute('data-menu') + ' ' + row.textContent).toLowerCase();
+        const match = text.includes(q);
+        row.style.display = match ? '' : 'none';
+        if (match) groupVisible = true;
+      });
+      group.style.display = groupVisible ? '' : 'none';
+    });
+  });
+
+  // Row click → toggle highlight
+  document.querySelectorAll('#quickrefContainer tbody tr').forEach(function(row) {
+    row.style.cursor = 'pointer';
+    row.addEventListener('click', function() {
+      const action = this.getAttribute('data-action');
+      if (!action) return;
+      const isActive = this.style.borderLeft === '3px solid #00c896';
+      // Reset all rows for this action first
+      document.querySelectorAll('tr[data-action="' + action + '"]').forEach(function(r) {
+        r.style.background = '';
+        r.style.borderLeft = '';
+      });
+      if (!isActive) {
+        this.style.background = 'rgba(0,200,150,0.08)';
+        this.style.borderLeft = '3px solid #00c896';
+        // Save
+        try {
+          var saved = JSON.parse(localStorage.getItem('remobi-quickref-fav') || '[]');
+          if (!saved.includes(action)) saved.push(action);
+          localStorage.setItem('remobi-quickref-fav', JSON.stringify(saved));
+        } catch(e) {}
+      } else {
+        // Remove from saved
+        try {
+          var saved = JSON.parse(localStorage.getItem('remobi-quickref-fav') || '[]');
+          saved = saved.filter(function(a) { return a !== action; });
+          localStorage.setItem('remobi-quickref-fav', JSON.stringify(saved));
+        } catch(e) {}
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
