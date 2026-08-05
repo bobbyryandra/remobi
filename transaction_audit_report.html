@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang='id'><head><meta charset='UTF-8'><title>Remobi Transaction Audit Report</title><style>
+body{font-family:'Segoe UI',system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:20px;background:#f5f5f5;color:#333}
+h1{background:linear-gradient(135deg,#00c896,#007b5e);color:#fff;padding:24px;border-radius:12px}
+.step{margin:20px 0;padding:20px;background:#fff;border-radius:12px;border:2px solid #00c896}
+.step h2{margin-top:0;color:#00c896}
+.result{padding:8px 12px;background:#e8f5f0;border-radius:6px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:#f0f0f0;padding:8px 12px;text-align:left}
+td{padding:8px 12px;border-bottom:1px solid #eee}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px;font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kpi-card{padding:16px;background:#f8f9fa;border-radius:10px;text-align:center;border:2px solid #00c896}
+.kpi-val{font-size:28px;font-weight:700;color:#00c896}
+.kpi-lbl{font-size:13px;color:#666;margin-top:4px}
+</style></head><body><h1>🔍 Remobi Transaction Audit Report</h1><div class='step step-1'><h2>Step 1: Create Customer</h2>
+<p class='result'>⏭️ Already done — skipping (idempotent)</p>
+<p><strong>ID:</strong> 9</p>
+<p><strong>Nama:</strong> Budi Santoso</p>
+</div>
+<div class='step step-2'><h2>Step 2: Blacklist Check</h2>
+<p class='result'>✅ Not blacklisted — customer OK</p>
+<p><strong>KTP:</strong> 3275010101900006</p>
+<p><strong>Status:</strong> OK</p>
+</div>
+<div class='step step-3'><h2>Step 3: Select Available Unit</h2>
+<p class='result'>✅ Unit selected</p>
+<p><strong>Unit ID:</strong> 1</p>
+<p><strong>Plat Nomor:</strong> B 1234 CD</p>
+<p><strong>Merk/Model:</strong> Toyota Avanza</p>
+<p><strong>Ownership:</strong> owned</p>
+</div>
+<div class='step step-4'><h2>Step 4: Select Package</h2>
+<p class='result'>✅ Package selected</p>
+<p><strong>Package ID:</strong> 1</p>
+<p><strong>Nama:</strong> Rental Harian</p>
+<p><strong>Tarif:</strong> Rp350.000/hari</p>
+</div>
+<div class='step step-5'><h2>Step 5: Create Booking</h2>
+<p class='result'>✅ Booking created</p>
+<p><strong>Booking ID:</strong> 8</p>
+<p><strong>No Booking:</strong> BK-20260805-0007</p>
+<p><strong>Unit:</strong> B 1234 CD</p>
+<p><strong>Durasi:</strong> 3 hari</p>
+<p><strong>Subtotal:</strong> Rp1.050.000</p>
+<p><strong>PPN:</strong> Rp115.500 (11%)</p>
+<p><strong>Total:</strong> Rp1.165.500</p>
+<p><strong>DP:</strong> Rp349.650</p>
+<p><strong>Status:</strong> inquiry</p>
+</div>
+<div class='step step-6'><h2>Step 6: Update Unit Status</h2>
+<p class='result'>✅ available → rented</p>
+<p><strong>Unit:</strong> B 1234 CD</p>
+<p><strong>New Status:</strong> rented</p>
+</div>
+<div class='step step-7'><h2>Step 7: Record DP Payment</h2>
+<p class='result'>✅ DP recorded + booking confirmed</p>
+<p><strong>Payment ID:</strong> 12</p>
+<p><strong>Jumlah:</strong> Rp349.650</p>
+<p><strong>Metode:</strong> transfer</p>
+<p><strong>Booking Status:</strong> confirmed</p>
+</div>
+<div class='step step-8'><h2>Step 8: Create Invoice</h2>
+<p class='result'>✅ Invoice created</p>
+<p><strong>Invoice ID:</strong> 9</p>
+<p><strong>No Invoice:</strong> INV-20260805-0007</p>
+<p><strong>DPP:</strong> Rp1.050.000</p>
+<p><strong>PPN 11%:</strong> Rp115.500</p>
+<p><strong>Total:</strong> Rp1.165.500</p>
+<p><strong>Status:</strong> sent</p>
+<p><strong>Due Date:</strong> 2026-08-19</p>
+</div>
+<div class='step step-9'><h2>Step 9: Create Contract PDF</h2>
+<p class='result'>✅ Contract created</p>
+<p><strong>Contract ID:</strong> 6</p>
+<p><strong>No Kontrak:</strong> KTR-20260805-0005</p>
+<p><strong>Jenis Jaminan:</strong> KTP</p>
+<p><strong>Period:</strong> 2026-08-12 → 2026-08-15</p>
+</div>
+<div class='step step-10'><h2>Step 10: Inspection Awal (Serah Terima)</h2>
+<p class='result'>✅ Inspection created → booking active</p>
+<p><strong>Inspection ID:</strong> 10</p>
+<p><strong>KM:</strong> 15.000 km</p>
+<p><strong>BBM:</strong> 50L (full)</p>
+<p><strong>Booking Status:</strong> active</p>
+</div>
+<div class='step step-11'><h2>Step 11: Return Unit (Inspection Akhir)</h2>
+<p class='result'>✅ Booking completed</p>
+<p><strong>Inspection ID:</strong> 11</p>
+<p><strong>KM akhir:</strong> 15.320 km</p>
+<p><strong>BBM akhir:</strong> 20L (short 30L)</p>
+<p><strong>Kerusakan:</strong> Lecet bumper</p>
+<p><strong>Booking Status:</strong> completed</p>
+</div>
+<div class='step step-12'><h2>Step 12: Pelunasan + Invoice Paid</h2>
+<p class='result'>✅ Pelunasan + paid invoice</p>
+<p><strong>Pelunasan:</strong> Rp815.850</p>
+<p><strong>Metode:</strong> qris</p>
+<p><strong>Invoice Status:</strong> paid</p>
+</div>
+<div class='step step-13'><h2>Step 13: Customer Risk Score</h2>
+<p class='result'>✅ good → flagged (auto-trigger: damage > Rp1jt)</p>
+<p><strong>Old:</strong> good</p>
+<p><strong>New:</strong> flagged</p>
+<p><strong>Log:</strong> customer_risk_logs recorded</p>
+</div>
+<div class='step step-14'><h2>Step 14: Create Maintenance</h2>
+<p class='result'>✅ Maintenance created + unit → maintenance</p>
+<p><strong>Maintenance ID:</strong> 5</p>
+<p><strong>Tipe:</strong> service_rutin</p>
+<p><strong>Biaya:</strong> Rp850.000</p>
+<p><strong>Unit Status:</strong> maintenance</p>
+</div>
+<div class='step step-15'><h2>Step 15: Create Driver Conflict</h2>
+<p class='result'>✅ Conflict auto-detected</p>
+<p><strong>Conflict ID:</strong> 6</p>
+<p><strong>Driver:</strong> Supriyanto</p>
+<p><strong>Type:</strong> double_booking</p>
+<p><strong>Status:</strong> pending</p>
+</div>
+<div class='step step-16'><h2>Step 16: Create CRM Lead</h2>
+<p class='result'>✅ Lead created (stage: prospect)</p>
+<p><strong>Lead ID:</strong> 12</p>
+<p><strong>Nama:</strong> Dewi Lestari</p>
+<p><strong>Sumber:</strong> whatsapp</p>
+<p><strong>Estimasi:</strong> Rp7.000.000</p>
+</div>
+<div class='step step-17'><h2>Step 17: CRM Followup → Advance Qualified</h2>
+<p class='result'>✅ Followup + stage advanced</p>
+<p><strong>Followup ID:</strong> 5</p>
+<p><strong>Stage:</strong> prospect → qualified</p>
+</div>
+<div class='step step-18'><h2>Step 18: Create Quotation</h2>
+<p class='result'>✅ Quotation created</p>
+<p><strong>Quotation ID:</strong> 4</p>
+<p><strong>No Quotation:</strong> Q-260805-0004</p>
+<p><strong>Tipe:</strong> long_term</p>
+<p><strong>Total:</strong> Rp21.645.000</p>
+<p><strong>PPN:</strong> Rp2.145.000</p>
+</div>
+<div class='step step-19'><h2>Step 19: Link Quotation → Negotiation</h2>
+<p class='result'>✅ Quotation linked + stage advanced</p>
+<p><strong>Lead ID:</strong> 12</p>
+<p><strong>Quotation ID:</strong> 4</p>
+<p><strong>Stage:</strong> quotation_sent → negotiation</p>
+</div>
+<div class='step step-20'><h2>Step 20: Create Vendor + Settlement</h2>
+<p class='result'>✅ Vendor + Settlement created</p>
+<p><strong>Vendor ID:</strong> 1</p>
+<p><strong>Nama:</strong> PT Sumber Jaya Rental</p>
+<p><strong>Settlement ID:</strong> 1</p>
+<p><strong>Margin:</strong> Rp2.250.000</p>
+</div></body></html>
