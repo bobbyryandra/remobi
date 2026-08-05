@@ -21,7 +21,7 @@
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Estimasi</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
-      <table class="ax-table ax-table--compact">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
         <tr><td style="width:180px;font-weight:600;">Claim ID</td><td>{{ $estimate->claim->id ?? '-' }}</td></tr>
         <tr><td style="font-weight:600;">Item</td><td>{{ $estimate->item }}</td></tr>
         <tr><td style="font-weight:600;">Biaya</td><td>Rp {{ number_format($estimate->biaya, 0, ',', '.') }}</td></tr>
@@ -33,7 +33,7 @@
           </td>
         </tr>
         <tr><td style="font-weight:600;">Dibuat</td><td>{{ $estimate->created_at->format('d M Y H:i') }}</td></tr>
-      </table>
+      </table></div></div>
     </div>
   </div>
 </div>

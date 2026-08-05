@@ -21,7 +21,7 @@
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Campaign</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
-      <table class="ax-table ax-table--compact">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
         <tr><td style="width:180px;font-weight:600;">Nama</td><td><strong>{{ $campaign->nama }}</strong></td></tr>
         <tr><td style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ $campaign->tipe }}</span></td></tr>
         <tr><td style="font-weight:600;">Tanggal Mulai</td><td>{{ $campaign->tgl_mulai ? $campaign->tgl_mulai->format('d M Y') : '-' }}</td></tr>
@@ -36,7 +36,7 @@
         <tr><td style="font-weight:600;">Target Leads</td><td>{{ $campaign->target_leads ?? 0 }}</td></tr>
         <tr><td style="font-weight:600;">Leads Deal</td><td>{{ $campaign->leads_deal ?? 0 }}</td></tr>
         <tr><td style="font-weight:600;">Deskripsi</td><td>{{ $campaign->deskripsi ?? '-' }}</td></tr>
-      </table>
+      </table></div></div>
     </div>
   </div>
 </div>

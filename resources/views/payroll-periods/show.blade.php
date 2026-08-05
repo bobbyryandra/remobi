@@ -18,7 +18,7 @@
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Periode</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
-      <table class="ax-table ax-table--compact">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
         <tr><td style="width:200px;font-weight:600;">Periode</td><td><strong>{{ $period->periode }}</strong></td></tr>
         <tr><td style="font-weight:600;">Tanggal Mulai</td><td>{{ $period->tgl_mulai ? $period->tgl_mulai->format('d M Y') : '-' }}</td></tr>
         <tr><td style="font-weight:600;">Tanggal Selesai</td><td>{{ $period->tgl_selesai ? $period->tgl_selesai->format('d M Y') : '-' }}</td></tr>
@@ -31,7 +31,7 @@
         <tr><td style="font-weight:600;border-top:2px solid var(--ax-border);">Total Diterima</td><td style="border-top:2px solid var(--ax-border);"><strong>Rp{{ number_format($period->total_diterima, 0, ',', '.') }}</strong></td></tr>
         <tr><td style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $period->status === 'paid' ? 'success' : ($period->status === 'approved' ? 'accent' : 'default') }}">{{ $period->status }}</span></td></tr>
         <tr><td style="font-weight:600;">Catatan</td><td>{{ $period->catatan ?? '-' }}</td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
 
@@ -39,7 +39,7 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Item Payroll</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       @if($period->payrollItems->count() > 0)
-        <table class="ax-table ax-table--compact">
+        <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
           <thead><tr><th>Karyawan</th><th>Gaji Pokok</th><th>BPJS</th><th>PPh</th><th>Diterima</th></tr></thead>
           <tbody>
             @foreach($period->payrollItems as $item)
@@ -52,7 +52,7 @@
               </tr>
             @endforeach
           </tbody>
-        </table>
+        </table></div>
       @else
         <p style="text-align:center;padding:20px;color:var(--ax-text-muted);">Belum ada item payroll.</p>
       @endif

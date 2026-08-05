@@ -12,16 +12,19 @@
     </div>
   </div>
 </div>
-<div class="ax-card">
+<div class="ax-dash-grid">
+  <div class="ax-card ax-col--6">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail Template</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
-    <table class="ax-table ax-table--compact">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
       <tr><td style="width:180px;font-weight:600;">Nama</td><td><strong>{{ $notificationTemplate->name }}</strong></td></tr>
       <tr><td style="font-weight:600;">Channel</td><td>{{ $notificationTemplate->channel->name ?? '-' }}</td></tr>
       <tr><td style="font-weight:600;">Subjek</td><td>{{ $notificationTemplate->subject ?? '-' }}</td></tr>
       <tr><td style="font-weight:600;">Body</td><td><pre style="white-space:pre-wrap;font-size:var(--ax-text-sm);">{{ $notificationTemplate->body }}</pre></td></tr>
       <tr><td style="font-weight:600;">Dibuat</td><td>{{ $notificationTemplate->created_at->format('d M Y H:i') }}</td></tr>
-    </table>
+    </table></div></div>
+  </div>
+</div>
   </div>
 </div>
 @endsection

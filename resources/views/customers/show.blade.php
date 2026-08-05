@@ -21,7 +21,7 @@
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Customer</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
-      <table class="ax-table ax-table--compact">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
         <tr><td style="width:180px;font-weight:600;">Nama</td><td>{{ $customer->nama }}</td></tr>
         <tr><td style="font-weight:600;">No. KTP</td><td>{{ $customer->no_ktp }}</td></tr>
         <tr><td style="font-weight:600;">No. SIM</td><td>{{ $customer->no_sim ?? '-' }}</td></tr>
@@ -37,7 +37,7 @@
           </td>
         </tr>
         <tr><td style="font-weight:600;">Bergabung</td><td>{{ $customer->created_at->format('d M Y') }}</td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
 
@@ -45,7 +45,7 @@
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Riwayat Booking</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       @if($customer->bookings->count() > 0)
-        <table class="ax-table ax-table--compact">
+        <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
           <thead><tr><th>No. Booking</th><th>Unit</th><th>Tanggal</th><th>Status</th></tr></thead>
           <tbody>
             @foreach($customer->bookings as $b)
@@ -57,7 +57,7 @@
               </tr>
             @endforeach
           </tbody>
-        </table>
+        </table></div>
       @else
         <p style="color:var(--ax-text-muted);text-align:center;padding:20px;">Belum ada booking.</p>
       @endif

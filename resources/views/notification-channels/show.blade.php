@@ -20,12 +20,13 @@
   </div>
 </div>
 
-<div class="ax-card">
+<div class="ax-dash-grid">
+  <div class="ax-card ax-col--6">
   <div class="ax-card__header">
     <h3 class="ax-card__title">Detail Channel</h3>
   </div>
   <div class="ax-card__body">
-    <table class="ax-table" style="border:0;">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
       <tbody>
         <tr>
           <td style="width:200px;font-weight:600;color:var(--ax-text-muted);">Nama</td>
@@ -54,7 +55,7 @@
           <td>{{ \Carbon\Carbon::parse($notificationChannel->updated_at)->format('d M Y H:i') }}</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 </div>
 
@@ -91,4 +92,6 @@
   </div>
 </div>
 @endif
+  </div>
+</div>
 @endsection

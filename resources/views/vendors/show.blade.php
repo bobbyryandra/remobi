@@ -16,7 +16,7 @@
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Vendor</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
-      <table class="ax-table ax-table--compact">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
         <tr><td style="width:180px;font-weight:600;">Perusahaan</td><td><strong>{{ $vendor->nama_perusahaan }}</strong></td></tr>
         <tr><td style="font-weight:600;">NPWP</td><td>{{ $vendor->npwp ?? '-' }}</td></tr>
         <tr><td style="font-weight:600;">Kontak</td><td>{{ $vendor->kontak_person ?? '-' }}</td></tr>
@@ -24,14 +24,14 @@
         <tr><td style="font-weight:600;">Email</td><td>{{ $vendor->email ?? '-' }}</td></tr>
         <tr><td style="font-weight:600;">Bank</td><td>{{ $vendor->bank_nama ?? '-' }} {{ $vendor->bank_rekening ? '('.$vendor->bank_rekening.')' : '' }}</td></tr>
         <tr><td style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $vendor->status=='aktif'?'success':'danger' }}">{{ $vendor->status }}</span></td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Kontrak Aktif</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
       @if($vendor->contracts->count() > 0)
-        <table class="ax-table ax-table--compact">
+        <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
           <thead><tr><th>No. Kontrak</th><th>Unit</th><th>Mulai</th><th>Selesai</th><th>Status</th></tr></thead>
           <tbody>
             @foreach($vendor->contracts as $c)
@@ -44,7 +44,7 @@
               </tr>
             @endforeach
           </tbody>
-        </table>
+        </table></div>
       @else
         <p style="text-align:center;padding:20px;color:var(--ax-text-muted);">Belum ada kontrak.</p>
       @endif

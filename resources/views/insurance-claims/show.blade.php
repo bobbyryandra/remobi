@@ -21,7 +21,7 @@
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Klaim</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
-      <table class="ax-table ax-table--compact">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
         <tr><td style="width:180px;font-weight:600;">No. Booking</td><td>{{ $claim->booking->no_booking ?? '-' }}</td></tr>
         <tr><td style="font-weight:600;">Unit</td><td>{{ $claim->unit->plat_nomor ?? '-' }}</td></tr>
         <tr><td style="font-weight:600;">Policy</td><td>{{ $claim->policy->no_policy ?? '-' }}</td></tr>
@@ -45,7 +45,7 @@
           </td>
         </tr>
         <tr><td style="font-weight:600;">Dibuat</td><td>{{ $claim->created_at->format('d M Y H:i') }}</td></tr>
-      </table>
+      </table></div></div>
     </div>
   </div>
 </div>

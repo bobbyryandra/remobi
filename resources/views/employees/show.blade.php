@@ -21,7 +21,7 @@
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Karyawan</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
-      <table class="ax-table ax-table--compact">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
         <tr><td style="width:180px;font-weight:600;">NIK</td><td>{{ $employee->nik }}</td></tr>
         <tr><td style="font-weight:600;">Nama</td><td>{{ $employee->nama }}</td></tr>
         <tr><td style="font-weight:600;">Jabatan</td><td>{{ $employee->jabatan ?? '-' }}</td></tr>
@@ -30,20 +30,20 @@
         <tr><td style="font-weight:600;">NPWP</td><td>{{ $employee->npwp ?? '-' }}</td></tr>
         <tr><td style="font-weight:600;">Tanggal Masuk</td><td>{{ $employee->tgl_masuk ? $employee->tgl_masuk->format('d M Y') : '-' }}</td></tr>
         <tr><td style="font-weight:600;">Tanggal Keluar</td><td>{{ $employee->tgl_keluar ? $employee->tgl_keluar->format('d M Y') : '-' }}</td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
 
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Komponen Gaji</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
-      <table class="ax-table ax-table--compact">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
         <tr><td style="width:180px;font-weight:600;">Gaji Pokok</td><td>Rp {{ number_format($employee->gaji_pokok, 0, ',', '.') }}</td></tr>
         <tr><td style="font-weight:600;">Tunjangan</td><td>Rp {{ number_format($employee->tunjangan ?? 0, 0, ',', '.') }}</td></tr>
         <tr><td style="font-weight:600;">BPJS Kesehatan</td><td>Rp {{ number_format($employee->bpjs_kesehatan ?? 0, 0, ',', '.') }}</td></tr>
         <tr><td style="font-weight:600;">BPJS Ketenagakerjaan</td><td>Rp {{ number_format($employee->bpjs_ketenagakerjaan ?? 0, 0, ',', '.') }}</td></tr>
         <tr><td style="font-weight:600;">PPH per Bulan</td><td>Rp {{ number_format($employee->pph_per_bulan ?? 0, 0, ',', '.') }}</td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
 </div>
@@ -53,7 +53,7 @@
   <div class="ax-card__body" style="padding-top:0;">
     @if($employee->payrollItems->count() > 0)
       <div class="ax-table-responsive">
-        <table class="ax-table ax-table--compact">
+        <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
           <thead><tr><th>Periode</th><th>Gaji Pokok</th><th>Tunjangan</th><th>BPJS</th><th>PPH</th><th>Total Diterima</th></tr></thead>
           <tbody>
             @foreach($employee->payrollItems as $pi)
@@ -67,7 +67,7 @@
               </tr>
             @endforeach
           </tbody>
-        </table>
+        </table></div>
       </div>
     @else
       <p style="color:var(--ax-text-muted);text-align:center;padding:20px;">Belum ada riwayat payroll.</p>

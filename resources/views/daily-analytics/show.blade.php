@@ -16,7 +16,7 @@
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Ringkasan</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
-      <table class="ax-table ax-table--compact">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
         <tr><td style="width:200px;font-weight:600;">Tanggal</td><td><strong>{{ $dailyAnalytic->date->format('d M Y') }}</strong></td></tr>
         <tr><td style="font-weight:600;">Total Revenue</td><td>Rp{{ number_format($dailyAnalytic->total_revenue, 0, ',', '.') }}</td></tr>
         <tr><td style="font-weight:600;">Total Booking</td><td>{{ $dailyAnalytic->total_bookings }}</td></tr>
@@ -25,7 +25,7 @@
         <tr><td style="font-weight:600;">Total Expenses</td><td>Rp{{ number_format($dailyAnalytic->total_expenses, 0, ',', '.') }}</td></tr>
         <tr><td style="font-weight:600;">Vendor Cost</td><td>Rp{{ number_format($dailyAnalytic->total_vendor_cost, 0, ',', '.') }}</td></tr>
         <tr><td style="font-weight:600;border-top:2px solid var(--ax-border);">Net Profit</td><td style="border-top:2px solid var(--ax-border);"><strong>Rp{{ number_format($dailyAnalytic->net_profit, 0, ',', '.') }}</strong></td></tr>
-      </table>
+      </table></div></div>
     </div>
   </div>
 </div>

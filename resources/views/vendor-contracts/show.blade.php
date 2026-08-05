@@ -12,10 +12,11 @@
     </div>
   </div>
 </div>
-<div class="ax-card">
+<div class="ax-dash-grid">
+  <div class="ax-card ax-col--6">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail Kontrak</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
-    <table class="ax-table ax-table--compact">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
       <tr><td style="width:200px;font-weight:600;">No. Kontrak</td><td><strong>{{ $contract->nomor_kontrak }}</strong></td></tr>
       <tr><td style="font-weight:600;">Vendor</td><td>{{ $contract->vendor->nama_perusahaan ?? '-' }}</td></tr>
       <tr><td style="font-weight:600;">Unit</td><td>{{ $contract->unit->plat_nomor ?? '-' }} ({{ $contract->unit->merk ?? '' }} {{ $contract->unit->model ?? '' }})</td></tr>
@@ -27,7 +28,9 @@
       <tr><td style="font-weight:600;">Dengan Supir</td><td>{{ $contract->with_driver ? 'Ya' : 'Tidak' }}</td></tr>
       <tr><td style="font-weight:600;">Biaya Supir</td><td>{{ $contract->driver_cost_per_day ? 'Rp'.number_format($contract->driver_cost_per_day,0,',','.').'/hari' : '-' }}</td></tr>
       <tr><td style="font-weight:600;">Status</td><td><span class="ax-badge ax-badge--soft ax-badge--{{ $contract->status=='aktif'?'success':($contract->status=='berakhir'?'default':'warning') }}">{{ $contract->status }}</span></td></tr>
-    </table>
+    </table></div></div>
+  </div>
+</div>
   </div>
 </div>
 @endsection

@@ -14,10 +14,11 @@
   </div>
 </div>
 
-<div class="ax-card">
+<div class="ax-dash-grid">
+  <div class="ax-card ax-col--6">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Maintenance</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
-    <table class="ax-table ax-table--compact">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
       <tr><td style="width:200px;font-weight:600;">Unit</td><td><a href="{{ route('units.show', $maintenance->unit) }}">{{ $maintenance->unit->plat_nomor ?? '-' }} ({{ $maintenance->unit->merk ?? '' }} {{ $maintenance->unit->model ?? '' }})</a></td></tr>
       <tr><td style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--accent">{{ str_replace('_', ' ', $maintenance->tipe) }}</span></td></tr>
       <tr><td style="font-weight:600;">KM Saat Ini</td><td>{{ $maintenance->km_saat_ini ? number_format($maintenance->km_saat_ini).' KM' : '-' }}</td></tr>
@@ -27,7 +28,9 @@
       <tr><td style="font-weight:600;">Nota</td><td>{{ $maintenance->nota_url ? '<a href="'.$maintenance->nota_url.'" target="_blank">Lihat Nota</a>' : '-' }}</td></tr>
       <tr><td style="font-weight:600;">Keterangan</td><td>{{ $maintenance->keterangan ?? '-' }}</td></tr>
       <tr><td style="font-weight:600;">Dicatat</td><td>{{ $maintenance->created_at->format('d M Y H:i') }}</td></tr>
-    </table>
+    </table></div></div>
+  </div>
+</div>
   </div>
 </div>
 @endsection

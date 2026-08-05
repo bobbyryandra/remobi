@@ -21,7 +21,7 @@
   <div class="ax-card ax-col--6">
     <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Informasi Pricing</h2></div></div>
     <div class="ax-card__body" style="padding-top:0;">
-      <table class="ax-table ax-table--compact">
+      <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
         <tr><td style="width:180px;font-weight:600;">No. Booking</td><td>{{ $pricing->booking->no_booking ?? '-' }}</td></tr>
         <tr><td style="font-weight:600;">Base Rate</td><td>Rp {{ number_format($pricing->base_rate, 0, ',', '.') }}</td></tr>
         <tr><td style="font-weight:600;">Seasonal Multiplier</td><td>{{ $pricing->seasonal_multiplier }}x</td></tr>
@@ -31,7 +31,7 @@
         <tr><td style="font-weight:600;">PPN (11%)</td><td>Rp {{ number_format($pricing->ppn, 0, ',', '.') }}</td></tr>
         <tr><td style="font-weight:600;"><strong>Total</strong></td><td><strong>Rp {{ number_format($pricing->total, 0, ',', '.') }}</strong></td></tr>
         <tr><td style="font-weight:600;">Dibuat</td><td>{{ $pricing->created_at->format('d M Y H:i') }}</td></tr>
-      </table>
+      </table></div></div>
     </div>
   </div>
 </div>

@@ -14,10 +14,11 @@
   </div>
 </div>
 
-<div class="ax-card">
+<div class="ax-dash-grid">
+  <div class="ax-card ax-col--6">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Perhitungan Gaji</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
-    <table class="ax-table ax-table--compact">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
       <tr><td style="width:200px;font-weight:600;">Periode</td><td>{{ $item->payrollPeriod->periode ?? '-' }}</td></tr>
       <tr><td style="font-weight:600;">Karyawan</td><td><strong>{{ $item->employee->nama ?? '-' }}</strong> ({{ $item->employee->nik ?? '-' }})</td></tr>
       <tr><td style="font-weight:600;">Jabatan</td><td>{{ $item->employee->jabatan ?? '-' }}</td></tr>
@@ -32,7 +33,9 @@
       <tr><td style="font-weight:600;color:var(--ax-danger-500);">Potongan</td><td style="color:var(--ax-danger-500);">- Rp{{ number_format($item->potongan, 0, ',', '.') }}</td></tr>
       <tr><td style="font-weight:600;border-top:2px solid var(--ax-border);font-size:var(--ax-text-md);">Total Diterima</td><td style="border-top:2px solid var(--ax-border);font-size:var(--ax-text-md);"><strong>Rp{{ number_format($item->total_diterima, 0, ',', '.') }}</strong></td></tr>
       <tr><td style="font-weight:600;">Catatan</td><td>{{ $item->catatan ?? '-' }}</td></tr>
-    </table>
+    </table></div></div>
+  </div>
+</div>
   </div>
 </div>
 @endsection

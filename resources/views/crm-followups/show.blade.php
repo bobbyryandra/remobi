@@ -17,9 +17,10 @@
   </div>
 </div>
 
-<div class="ax-card">
+<div class="ax-dash-grid">
+  <div class="ax-card ax-col--6">
   <div class="ax-card__body">
-    <table class="ax-table ax-table--compact">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
       <tr><td style="width:200px;font-weight:600;">Lead</td><td><strong>{{ $followup->lead->nama ?? '-' }}</strong></td></tr>
       <tr><td style="font-weight:600;">Tipe</td><td><span class="ax-badge ax-badge--soft ax-badge--info">{{ $followup->tipe }}</span></td></tr>
       <tr><td style="font-weight:600;">Tanggal Followup</td><td>{{ $followup->tgl_followup ? $followup->tgl_followup->format('d M Y') : '-' }}</td></tr>
@@ -32,7 +33,9 @@
       <tr><td style="font-weight:600;">Tanggal Followup Berikutnya</td><td>{{ $followup->tgl_followup_berikutnya ? $followup->tgl_followup_berikutnya->format('d M Y') : '-' }}</td></tr>
       <tr><td style="font-weight:600;">Catatan</td><td>{{ $followup->catatan }}</td></tr>
       <tr><td style="font-weight:600;">Dibuat</td><td>{{ $followup->created_at->format('d M Y H:i') }}</td></tr>
-    </table>
+    </table></div></div>
+  </div>
+</div>
   </div>
 </div>
 @endsection

@@ -9,16 +9,19 @@
     </div>
   </div>
 </div>
-<div class="ax-card">
+<div class="ax-dash-grid">
+  <div class="ax-card ax-col--6">
   <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Detail</h2></div></div>
   <div class="ax-card__body" style="padding-top:0;">
-    <table class="ax-table ax-table--compact">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact">
       <tr><td style="width:200px;font-weight:600;">Nama</td><td><strong>{{ $reference->nama }}</strong></td></tr>
       <tr><td style="font-weight:600;">No. KTP</td><td>{{ $reference->no_ktp }}</td></tr>
       <tr><td style="font-weight:600;">No. SIM</td><td>{{ $reference->no_sim ?? '-' }}</td></tr>
       <tr><td style="font-weight:600;">Alasan</td><td>{{ $reference->reason }}</td></tr>
       <tr><td style="font-weight:600;">Ditambahkan</td><td>{{ $reference->created_at->format('d M Y H:i') }}</td></tr>
-    </table>
+    </table></div></div>
+  </div>
+</div>
   </div>
 </div>
 @endsection
