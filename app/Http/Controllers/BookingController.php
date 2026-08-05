@@ -1,0 +1,154 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Booking;
+use App\Models\Customer;
+use App\Models\Unit;
+use App\Models\Driver;
+use App\Models\Package;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+class BookingController extends Controller
+{
+    public function index()
+    {
+        $query = Booking::with(['customer', 'unit', 'driver']);
+
+        // Filters
+        if ($search = request('search')) {
+            $query->where(function($q) use ($search) {
+                $q->where('no_booking', 'like', "%{$search}%")
+                  ->orWhereHas('customer', fn($cq) => $cq->where('nama', 'like', "%{$search}%"))
+                  ->orWhereHas('unit', fn($qu) => $qu->where('plat_nomor', 'like', "%{$search}%"));
+            });
+        }
+        if ($status = request('status')) {
+            $query->where('status', $status);
+        }
+        if ($tipe = request('tipe')) {
+            $query->where('tipe', $tipe);
+        }
+
+        $bookings = $query->paginate(15)->withQueryString();
+
+        // Stats
+        $allBookings = \App\Models\Booking::query();
+        $stats = [
+            'total' => \App\Models\Booking::count(),
+            'active' => \App\Models\Booking::where('status', 'active')->count(),
+            'pending' => \App\Models\Booking::where('status', 'pending')->count(),
+            'revenue' => \App\Models\Booking::whereNotIn('status', ['cancelled'])->sum('total') ?? 0,
+        ];
+
+        $title = 'Booking';
+        return view('bookings.index', compact('bookings', 'stats', 'title'));
+    }
+
+    public function create()
+    {
+        $customers = Customer::all();
+        $units = Unit::where('status', 'available')->get();
+        $drivers = Driver::where('status', 'aktif')->get();
+        $packages = Package::where('is_active', true)->get();
+
+        return view('bookings.create', compact('customers', 'units', 'drivers', 'packages'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'customer_id' => 'required|exists:customers,id',
+            'unit_id' => 'required|exists:units,id',
+            'driver_id' => 'nullable|exists:drivers,id',
+            'package_id' => 'nullable|exists:packages,id',
+            'tipe' => 'required|in:short_term,long_term',
+            'tgl_mulai' => 'required|date',
+            'tgl_selesai' => 'required|date|after_or_equal:tgl_mulai',
+            'tarif_per_hari' => 'required|numeric|min:0',
+            'dp' => 'nullable|numeric|min:0',
+            'catatan' => 'nullable|string',
+            'status' => 'required|in:pending,confirmed,active,completed,cancelled',
+        ]);
+
+        $validated['no_booking'] = 'BK-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4));
+
+        $tglMulai = \Carbon\Carbon::parse($validated['tgl_mulai']);
+        $tglSelesai = \Carbon\Carbon::parse($validated['tgl_selesai']);
+        $validated['durasi_hari'] = $tglMulai->diffInDays($tglSelesai) + 1;
+
+        $validated['subtotal'] = $validated['durasi_hari'] * $validated['tarif_per_hari'];
+        $validated['ppn_rate'] = 11.00;
+        $validated['ppn_amount'] = $validated['subtotal'] * ($validated['ppn_rate'] / 100);
+        $validated['total'] = $validated['subtotal'] + $validated['ppn_amount'];
+
+        Booking::create($validated);
+
+        session()->flash('success', 'Booking berhasil ditambahkan.');
+        return redirect()->route('bookings.index');
+    }
+
+    public function show(string $id)
+    {
+        $booking = Booking::with([
+            'customer', 'unit', 'driver', 'package',
+            'contract', 'payments', 'inspections', 'documents',
+        ])->findOrFail($id);
+
+        return view('bookings.show', compact('booking'));
+    }
+
+    public function edit(string $id)
+    {
+        $booking = Booking::findOrFail($id);
+        $customers = Customer::all();
+        $units = Unit::whereIn('status', ['available', 'rented'])->get();
+        $drivers = Driver::whereIn('status', ['aktif', 'cuti'])->get();
+        $packages = Package::all();
+
+        return view('bookings.edit', compact('booking', 'customers', 'units', 'drivers', 'packages'));
+    }
+
+    public function update(Request $request, string $id)
+    {
+        $booking = Booking::findOrFail($id);
+
+        $validated = $request->validate([
+            'customer_id' => 'required|exists:customers,id',
+            'unit_id' => 'required|exists:units,id',
+            'driver_id' => 'nullable|exists:drivers,id',
+            'package_id' => 'nullable|exists:packages,id',
+            'tipe' => 'required|in:short_term,long_term',
+            'tgl_mulai' => 'required|date',
+            'tgl_selesai' => 'required|date|after_or_equal:tgl_mulai',
+            'tarif_per_hari' => 'required|numeric|min:0',
+            'dp' => 'nullable|numeric|min:0',
+            'catatan' => 'nullable|string',
+            'status' => 'required|in:pending,confirmed,active,completed,cancelled',
+        ]);
+
+        $tglMulai = \Carbon\Carbon::parse($validated['tgl_mulai']);
+        $tglSelesai = \Carbon\Carbon::parse($validated['tgl_selesai']);
+        $validated['durasi_hari'] = $tglMulai->diffInDays($tglSelesai) + 1;
+
+        $validated['subtotal'] = $validated['durasi_hari'] * $validated['tarif_per_hari'];
+        $validated['ppn_rate'] = 11.00;
+        $validated['ppn_amount'] = $validated['subtotal'] * ($validated['ppn_rate'] / 100);
+        $validated['total'] = $validated['subtotal'] + $validated['ppn_amount'];
+
+        $booking->update($validated);
+
+        session()->flash('success', 'Booking berhasil diperbarui.');
+        return redirect()->route('bookings.index');
+    }
+
+    public function destroy(string $id)
+    {
+        $booking = Booking::findOrFail($id);
+        $booking->delete();
+
+        session()->flash('success', 'Booking berhasil dihapus.');
+        return redirect()->route('bookings.index');
+    }
+}

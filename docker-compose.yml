@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: remobi-app
+    ports:
+      - "8095:8095"
+    volumes:
+      - storage-data:/var/www/html/storage
+      - bootstrap-cache:/var/www/html/bootstrap/cache
+    environment:
+      - DB_HOST=db
+      - DB_DATABASE=remobi
+      - DB_USERNAME=remobi
+      - DB_PASSWORD=remobi_demo_2026
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: remobi-db
+    environment:
+      MYSQL_DATABASE: remobi
+      MYSQL_USER: remobi
+      MYSQL_PASSWORD: remobi_demo_2026
+      MYSQL_ROOT_PASSWORD: remobi_root_2026
+    volumes:
+      - db-data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  storage-data:
+  bootstrap-cache:
+  db-data:

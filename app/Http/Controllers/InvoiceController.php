@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Invoice;
+use App\Models\Booking;
+use Illuminate\Http\Request;
+
+class InvoiceController extends Controller
+{
+    public function index()
+    {
+        $search = request('search');
+        $status = request('status');
+
+        $invoices = Invoice::with('booking')
+            ->when($search, fn($q) => $q->where('no_invoice', 'like', "%{$search}%"))
+            ->when($status, fn($q) => $q->where('status', $status))
+            ->latest()
+            ->paginate(15);
+
+        $stats = [
+            'total' => Invoice::count(),
+            'paid' => Invoice::where('status', 'paid')->count(),
+            'outstanding' => Invoice::whereIn('status', ['draft', 'sent'])->count(),
+            'total_amount' => Invoice::sum('total'),
+        ];
+
+        return view('invoices.index', compact('invoices', 'stats'));
+    }
+
+    public function create()
+    {
+        $bookings = Booking::all();
+        return view('invoices.create', compact('bookings'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'booking_id' => 'required|exists:bookings,id',
+            'no_invoice' => 'required|string|max:50|unique:invoices,no_invoice',
+            'dpp' => 'required|numeric|min:0',
+            'ppn_rate' => 'required|numeric|min:0',
+            'ppn_amount' => 'required|numeric|min:0',
+            'total' => 'required|numeric|min:0',
+            'status' => 'required|in:draft,sent,paid,cancelled',
+            'due_date' => 'nullable|date',
+        ]);
+
+        Invoice::create($validated);
+
+        session()->flash('success', 'Invoice berhasil ditambahkan.');
+        return redirect()->route('invoices.index');
+    }
+
+    public function show(string $id)
+    {
+        $invoice = Invoice::with('booking')->findOrFail($id);
+        return view('invoices.show', compact('invoice'));
+    }
+
+    public function edit(string $id)
+    {
+        $invoice = Invoice::findOrFail($id);
+        $bookings = Booking::all();
+        return view('invoices.edit', compact('invoice', 'bookings'));
+    }
+
+    public function update(Request $request, string $id)
+    {
+        $invoice = Invoice::findOrFail($id);
+
+        $validated = $request->validate([
+            'booking_id' => 'required|exists:bookings,id',
+            'no_invoice' => 'required|string|max:50|unique:invoices,no_invoice,' . $id,
+            'dpp' => 'required|numeric|min:0',
+            'ppn_rate' => 'required|numeric|min:0',
+            'ppn_amount' => 'required|numeric|min:0',
+            'total' => 'required|numeric|min:0',
+            'status' => 'required|in:draft,sent,paid,cancelled',
+            'due_date' => 'nullable|date',
+        ]);
+
+        $invoice->update($validated);
+
+        session()->flash('success', 'Invoice berhasil diperbarui.');
+        return redirect()->route('invoices.index');
+    }
+
+    public function destroy(string $id)
+    {
+        $invoice = Invoice::findOrFail($id);
+        $invoice->delete();
+
+        session()->flash('success', 'Invoice berhasil dihapus.');
+        return redirect()->route('invoices.index');
+    }
+}
