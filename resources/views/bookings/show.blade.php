@@ -25,7 +25,7 @@
     <h3 class="ax-card__title">Detail Booking</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" style="border:0;">
+    <div class="ax-table-wrap"><table class="ax-table ax-table--compact" >
       <tbody>
         <tr class="ax-table__row">
           <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">No. Booking</td>
@@ -243,7 +243,7 @@
     <h3 class="ax-card__title">Kontrak</h3>
   </div>
   <div class="ax-card__body">
-    <div class="ax-table-wrap"><table class="ax-table" style="border:0;">
+    <div class="ax-table-wrap"><table class="ax-table" >
       <tbody>
         <tr class="ax-table__row">
           <td class="ax-table__td"style="width:200px;font-weight:600;color:var(--ax-text-muted);">No. Kontrak</td>
