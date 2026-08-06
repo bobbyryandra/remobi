@@ -6,3 +6,28 @@
  * The shared entry already does `@import 'tailwindcss'` + the full token chain.
  */
 @import './styles/app.css';
+
+/* ════════════════════════════════════════════════════════════════════════
+   REMOBI CUSTOM OVERRIDES
+   Project-specific tweaks that layer ON TOP of the Vireo token system.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* Header: make it solid instead of glassy 80% transparent.
+   Prevents content bleeding through when scrolling. */
+:is(.ax-header, .ax-appbar) {
+  --ax-header-bg: var(--ax-surface);
+}
+
+/* Dark mode header: solid dark surface */
+[data-ax-theme='dark'] :is(.ax-header, .ax-appbar) {
+  --ax-header-bg: var(--ax-surface);
+}
+
+/* Keep sidebar solid too for consistency */
+.ax-sidebar {
+  --ax-sidebar-bg: var(--ax-surface);
+}
+
+[data-ax-theme='dark'] .ax-sidebar {
+  --ax-sidebar-bg: var(--ax-dark-850);
+}
