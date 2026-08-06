@@ -70,7 +70,7 @@
         </div>
         <div>
           <label class="ax-label" for="estimasi_nilai">Estimasi Nilai</label>
-          <input type="number" name="estimasi_nilai" id="estimasi_nilai" class="ax-input @error('estimasi_nilai') ax-input--invalid @enderror" value="{{ old('estimasi_nilai', 0) }}" min="0">
+          <input type="number" name="estimasi_nilai" id="estimasi_nilai" class="ax-input @error('estimasi_nilai') ax-input--invalid @enderror" value="{{ old('estimasi_nilai', 0) }}" min="0" x-format-number>
           @error('estimasi_nilai')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div style="grid-column:1/-1;">

@@ -31,7 +31,7 @@
         <div>
           <label class="ax-label" for="gross_revenue">Gross Revenue (Rp) <span style="color:var(--ax-danger-500);">*</span></label>
           <input type="number" step="0.01" min="0" name="gross_revenue" id="gross_revenue" class="ax-input @error('gross_revenue') ax-input--invalid @enderror"
-            value="{{ old('gross_revenue', $analytic->gross_revenue) }}" required>
+            value="{{ old('gross_revenue', $analytic->gross_revenue) }}" x-format-numberrequired>
           @error('gross_revenue')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
@@ -40,7 +40,7 @@
         <div>
           <label class="ax-label" for="ppn_total">PPN Total (Rp) <span style="color:var(--ax-danger-500);">*</span></label>
           <input type="number" step="0.01" min="0" name="ppn_total" id="ppn_total" class="ax-input @error('ppn_total') ax-input--invalid @enderror"
-            value="{{ old('ppn_total', $analytic->ppn_total) }}" required>
+            value="{{ old('ppn_total', $analytic->ppn_total) }}" x-format-numberrequired>
           @error('ppn_total')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
@@ -49,7 +49,7 @@
         <div>
           <label class="ax-label" for="vendor_costs">Vendor Costs (Rp)</label>
           <input type="number" step="0.01" min="0" name="vendor_costs" id="vendor_costs" class="ax-input @error('vendor_costs') ax-input--invalid @enderror"
-            value="{{ old('vendor_costs', $analytic->vendor_costs ?? 0) }}">
+            value="{{ old('vendor_costs', $analytic->vendor_costs ?? 0) }}" x-format-number>
           @error('vendor_costs')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
@@ -58,7 +58,7 @@
         <div>
           <label class="ax-label" for="payroll_costs">Payroll Costs (Rp)</label>
           <input type="number" step="0.01" min="0" name="payroll_costs" id="payroll_costs" class="ax-input @error('payroll_costs') ax-input--invalid @enderror"
-            value="{{ old('payroll_costs', $analytic->payroll_costs ?? 0) }}">
+            value="{{ old('payroll_costs', $analytic->payroll_costs ?? 0) }}" x-format-number>
           @error('payroll_costs')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
@@ -67,7 +67,7 @@
         <div>
           <label class="ax-label" for="maintenance_costs">Maintenance Costs (Rp)</label>
           <input type="number" step="0.01" min="0" name="maintenance_costs" id="maintenance_costs" class="ax-input @error('maintenance_costs') ax-input--invalid @enderror"
-            value="{{ old('maintenance_costs', $analytic->maintenance_costs ?? 0) }}">
+            value="{{ old('maintenance_costs', $analytic->maintenance_costs ?? 0) }}" x-format-number>
           @error('maintenance_costs')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
@@ -76,7 +76,7 @@
         <div>
           <label class="ax-label" for="other_costs">Other Costs (Rp)</label>
           <input type="number" step="0.01" min="0" name="other_costs" id="other_costs" class="ax-input @error('other_costs') ax-input--invalid @enderror"
-            value="{{ old('other_costs', $analytic->other_costs ?? 0) }}">
+            value="{{ old('other_costs', $analytic->other_costs ?? 0) }}" x-format-number>
           @error('other_costs')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror

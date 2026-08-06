@@ -44,22 +44,22 @@
         </div>
         <div>
           <label class="ax-label" for="total_hari">Total Hari <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="total_hari" id="total_hari" class="ax-input @error('total_hari') ax-input--invalid @enderror" value="{{ old('total_hari') }}" required min="0">
+          <input type="number" name="total_hari" id="total_hari" class="ax-input @error('total_hari') ax-input--invalid @enderror" value="{{ old('total_hari') }}" required min="0" x-format-number>
           @error('total_hari')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="total_revenue">Total Revenue <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="total_revenue" id="total_revenue" class="ax-input @error('total_revenue') ax-input--invalid @enderror" value="{{ old('total_revenue') }}" required min="0">
+          <input type="number" step="0.01" name="total_revenue" id="total_revenue" class="ax-input @error('total_revenue') ax-input--invalid @enderror" value="{{ old('total_revenue') }}" required min="0" x-format-number>
           @error('total_revenue')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="total_vendor_cost">Vendor Cost <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="total_vendor_cost" id="total_vendor_cost" class="ax-input @error('total_vendor_cost') ax-input--invalid @enderror" value="{{ old('total_vendor_cost') }}" required min="0">
+          <input type="number" step="0.01" name="total_vendor_cost" id="total_vendor_cost" class="ax-input @error('total_vendor_cost') ax-input--invalid @enderror" value="{{ old('total_vendor_cost') }}" required min="0" x-format-number>
           @error('total_vendor_cost')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="total_margin">Margin <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="total_margin" id="total_margin" class="ax-input @error('total_margin') ax-input--invalid @enderror" value="{{ old('total_margin') }}" required>
+          <input type="number" step="0.01" name="total_margin" id="total_margin" class="ax-input @error('total_margin') ax-input--invalid @enderror" value="{{ old('total_margin') }}" required x-format-number>
           @error('total_margin')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>

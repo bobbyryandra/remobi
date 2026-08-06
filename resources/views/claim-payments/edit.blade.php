@@ -27,7 +27,7 @@
         </div>
         <div>
           <label class="ax-label" for="amount">Amount (Rp) <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="amount" id="amount" class="ax-input @error('amount') ax-input--invalid @enderror" value="{{ old('amount', $payment->amount) }}" required>
+          <input type="number" name="amount" id="amount" class="ax-input @error('amount') ax-input--invalid @enderror" value="{{ old('amount', $payment->amount) }}" required x-format-number>
           @error('amount')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>

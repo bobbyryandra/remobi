@@ -53,7 +53,7 @@
                 class="ax-input @error($field['name']) ax-input--invalid @enderror"
                 value="{{ old($field['name'], $field['value'] ?? '') }}"
                 placeholder="{{ $field['placeholder'] ?? '' }}"
-                {{ ($field['required'] ?? false) ? 'required' : '' }}>
+                {{ ($field['required'] ?? false) ? 'required' : '' }} x-format-number>
 
             @elseif($field['type'] === 'date')
               <input type="date"

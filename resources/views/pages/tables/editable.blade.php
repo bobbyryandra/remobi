@@ -103,7 +103,7 @@
                       <!-- price (number) -->
                       <td class="ax-table__td ax-table__td--num" style="cursor:text;" @click="edit(r,'price',$event)">
                         <template x-if="editing.id===r.id && editing.field==='price'">
-                          <input type="number" step="0.01" min="0" class="ax-input ax-input--sm" style="text-align:end;" x-model.number="editing.value" @keydown.enter.prevent="commit(r)" @keydown.escape.prevent="cancel()" @blur="commit(r)" x-init="$nextTick(()=>{$el.focus();$el.select()})" aria-label="Edit price">
+                          <input type="number" step="0.01" min="0" class="ax-input ax-input--sm" style="text-align:end;" x-model.number="editing.value" @keydown.enter.prevent="commit(r)" @keydown.escape.prevent="cancel()" @blur="commit(r)" x-init="$nextTick(()= x-format-number>{$el.focus();$el.select()})" aria-label="Edit price">
                         </template>
                         <template x-if="!(editing.id===r.id && editing.field==='price')">
                           <span style="color:var(--ax-text-strong);font-weight:var(--ax-weight-semibold);">$<span x-text="Number(r.price).toFixed(2)"></span><span x-show="dirtyCell(r,'price')" class="ax-dirty-dot" aria-hidden="true"></span></span>
@@ -113,7 +113,7 @@
                       <!-- stock (number) -->
                       <td class="ax-table__td ax-table__td--num" style="cursor:text;" @click="edit(r,'stock',$event)">
                         <template x-if="editing.id===r.id && editing.field==='stock'">
-                          <input type="number" step="1" min="0" class="ax-input ax-input--sm" style="text-align:end;" x-model.number="editing.value" @keydown.enter.prevent="commit(r)" @keydown.escape.prevent="cancel()" @blur="commit(r)" x-init="$nextTick(()=>{$el.focus();$el.select()})" aria-label="Edit stock">
+                          <input type="number" step="1" min="0" class="ax-input ax-input--sm" style="text-align:end;" x-model.number="editing.value" @keydown.enter.prevent="commit(r)" @keydown.escape.prevent="cancel()" @blur="commit(r)" x-init="$nextTick(()= x-format-number>{$el.focus();$el.select()})" aria-label="Edit stock">
                         </template>
                         <template x-if="!(editing.id===r.id && editing.field==='stock')">
                           <span :style="Number(r.stock)===0 ? 'color:var(--ax-danger-500);' : 'color:var(--ax-text);'"><span x-text="r.stock"></span><span x-show="dirtyCell(r,'stock')" class="ax-dirty-dot" aria-hidden="true"></span></span>

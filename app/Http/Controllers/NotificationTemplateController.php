@@ -33,6 +33,7 @@ class NotificationTemplateController extends Controller
             'channels' => NotificationTemplate::distinct('channel_id')->count('channel_id'),
             'avg_length' => (int) round(NotificationTemplate::avg(\DB::raw('LENGTH(body)')) ?? 0),
             'today' => NotificationTemplate::whereDate('created_at', today())->count(),
+            'latest' => NotificationTemplate::latest()->first()?->name ?? '-',
         ];
 
         $channels = NotificationChannel::orderBy('name')->get();

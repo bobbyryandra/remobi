@@ -21,12 +21,12 @@
         </div>
         <div>
           <label class="ax-label" for="ppn_keluaran">PPN Keluaran <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="ppn_keluaran" id="ppn_keluaran" class="ax-input @error('ppn_keluaran') ax-input--invalid @enderror" value="{{ old('ppn_keluaran', $report->ppn_keluaran) }}" required min="0">
+          <input type="number" step="0.01" name="ppn_keluaran" id="ppn_keluaran" class="ax-input @error('ppn_keluaran') ax-input--invalid @enderror" value="{{ old('ppn_keluaran', $report->ppn_keluaran) }}" required min="0" x-format-number>
           @error('ppn_keluaran')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="ppn_masukan">PPN Masukan <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="ppn_masukan" id="ppn_masukan" class="ax-input @error('ppn_masukan') ax-input--invalid @enderror" value="{{ old('ppn_masukan', $report->ppn_masukan) }}" required min="0">
+          <input type="number" step="0.01" name="ppn_masukan" id="ppn_masukan" class="ax-input @error('ppn_masukan') ax-input--invalid @enderror" value="{{ old('ppn_masukan', $report->ppn_masukan) }}" required min="0" x-format-number>
           @error('ppn_masukan')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>

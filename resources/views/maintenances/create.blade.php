@@ -41,12 +41,12 @@
         </div>
         <div>
           <label class="ax-label" for="km_saat_ini">KM Saat Ini</label>
-          <input type="number" name="km_saat_ini" id="km_saat_ini" class="ax-input @error('km_saat_ini') ax-input--invalid @enderror" value="{{ old('km_saat_ini') }}" min="0">
+          <input type="number" name="km_saat_ini" id="km_saat_ini" class="ax-input @error('km_saat_ini') ax-input--invalid @enderror" value="{{ old('km_saat_ini') }}" min="0" x-format-number>
           @error('km_saat_ini')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="biaya">Biaya <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="biaya" id="biaya" class="ax-input @error('biaya') ax-input--invalid @enderror" value="{{ old('biaya') }}" required min="0">
+          <input type="number" step="0.01" name="biaya" id="biaya" class="ax-input @error('biaya') ax-input--invalid @enderror" value="{{ old('biaya') }}" required min="0" x-format-number>
           @error('biaya')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>

@@ -10,3 +10,18 @@
  * behaviour stays byte-for-byte identical to the reference.
  */
 import './vireo/vireo.js';
+// Auto-format number inputs with thousand separator on blur
+document.addEventListener('alpine:init', () => {
+    Alpine.directive('format-number', (el, { expression }, { evaluate }) => {
+        const formatOn = expression || 'blur';
+        const format = (e) => {
+            const raw = e.target.value.replace(/[^0-9]/g, '');
+            if (!raw) return;
+            const formatted = new Intl.NumberFormat('id-ID').format(raw);
+            e.target.value = formatted;
+        };
+        el.addEventListener(formatOn === 'blur' ? 'blur' : 'input', format);
+    })
+})
+
+

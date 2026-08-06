@@ -92,7 +92,7 @@
                               id="field-{{ $setting->key }}"
                               rows="3"
                               class="ax-input"
-                              style="width:100%;">{{ old("settings.{$setting->key}", $setting->value) }}</textarea>
+                              style="width:100%;" x-format-number>{{ old("settings.{$setting->key}", $setting->value) }}</textarea>
 
                   @elseif($setting->type === 'number')
                     <input type="number"
@@ -100,7 +100,7 @@
                            id="field-{{ $setting->key }}"
                            value="{{ old("settings.{$setting->key}", $setting->value) }}"
                            class="ax-input"
-                           style="width:100%;">
+                           style="width:100%;" x-format-number>
 
                   @elseif($setting->type === 'password')
                     <input type="password"
@@ -109,7 +109,7 @@
                            value="{{ old("settings.{$setting->key}", $setting->value) }}"
                            class="ax-input"
                            autocomplete="off"
-                           style="width:100%;">
+                           style="width:100%;" x-format-number>
 
                   @else
                     <input type="text"
@@ -117,7 +117,7 @@
                            id="field-{{ $setting->key }}"
                            value="{{ old("settings.{$setting->key}", $setting->value) }}"
                            class="ax-input"
-                           style="width:100%;">
+                           style="width:100%;" x-format-number>
                   @endif
                 </div>
               @endforeach

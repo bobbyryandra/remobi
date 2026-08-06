@@ -235,7 +235,7 @@
             </div>
             <div>
               <label class="ax-label" for="tarif_per_hari">Tarif/Hari <span style="color:var(--ax-danger-500);">*</span></label>
-              <input type="number" name="tarif_per_hari" id="tarif_per_hari" class="ax-input" required min="0" value="{{ old('tarif_per_hari', (float)($lead->estimasi_nilai ?? 350000)) }}">
+              <input type="number" name="tarif_per_hari" id="tarif_per_hari" class="ax-input" required min="0" value="{{ old('tarif_per_hari', (float)($lead->estimasi_nilai ?? 350000)) }}" x-format-number>
             </div>
           </div>
           <div style="margin-top:var(--ax-space-4);display:flex;gap:var(--ax-space-2);align-items:center;flex-wrap:wrap;">

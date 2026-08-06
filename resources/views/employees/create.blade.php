@@ -43,27 +43,27 @@
         </div>
         <div>
           <label class="ax-label" for="gaji_pokok">Gaji Pokok <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="gaji_pokok" id="gaji_pokok" class="ax-input @error('gaji_pokok') ax-input--invalid @enderror" value="{{ old('gaji_pokok') }}" required min="0">
+          <input type="number" name="gaji_pokok" id="gaji_pokok" class="ax-input @error('gaji_pokok') ax-input--invalid @enderror" value="{{ old('gaji_pokok') }}" required min="0" x-format-number>
           @error('gaji_pokok')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="tunjangan">Tunjangan</label>
-          <input type="number" name="tunjangan" id="tunjangan" class="ax-input @error('tunjangan') ax-input--invalid @enderror" value="{{ old('tunjangan', 0) }}" min="0">
+          <input type="number" name="tunjangan" id="tunjangan" class="ax-input @error('tunjangan') ax-input--invalid @enderror" value="{{ old('tunjangan', 0) }}" min="0" x-format-number>
           @error('tunjangan')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="bpjs_kesehatan">BPJS Kesehatan</label>
-          <input type="number" name="bpjs_kesehatan" id="bpjs_kesehatan" class="ax-input @error('bpjs_kesehatan') ax-input--invalid @enderror" value="{{ old('bpjs_kesehatan', 0) }}" min="0">
+          <input type="number" name="bpjs_kesehatan" id="bpjs_kesehatan" class="ax-input @error('bpjs_kesehatan') ax-input--invalid @enderror" value="{{ old('bpjs_kesehatan', 0) }}" min="0" x-format-number>
           @error('bpjs_kesehatan')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="bpjs_ketenagakerjaan">BPJS Ketenagakerjaan</label>
-          <input type="number" name="bpjs_ketenagakerjaan" id="bpjs_ketenagakerjaan" class="ax-input @error('bpjs_ketenagakerjaan') ax-input--invalid @enderror" value="{{ old('bpjs_ketenagakerjaan', 0) }}" min="0">
+          <input type="number" name="bpjs_ketenagakerjaan" id="bpjs_ketenagakerjaan" class="ax-input @error('bpjs_ketenagakerjaan') ax-input--invalid @enderror" value="{{ old('bpjs_ketenagakerjaan', 0) }}" min="0" x-format-number>
           @error('bpjs_ketenagakerjaan')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="pph_per_bulan">PPH per Bulan</label>
-          <input type="number" name="pph_per_bulan" id="pph_per_bulan" class="ax-input @error('pph_per_bulan') ax-input--invalid @enderror" value="{{ old('pph_per_bulan', 0) }}" min="0">
+          <input type="number" name="pph_per_bulan" id="pph_per_bulan" class="ax-input @error('pph_per_bulan') ax-input--invalid @enderror" value="{{ old('pph_per_bulan', 0) }}" min="0" x-format-number>
           @error('pph_per_bulan')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>

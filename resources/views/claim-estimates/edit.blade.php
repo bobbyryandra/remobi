@@ -32,7 +32,7 @@
         </div>
         <div>
           <label class="ax-label" for="biaya">Biaya (Rp) <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="biaya" id="biaya" class="ax-input @error('biaya') ax-input--invalid @enderror" value="{{ old('biaya', $estimate->biaya) }}" required>
+          <input type="number" name="biaya" id="biaya" class="ax-input @error('biaya') ax-input--invalid @enderror" value="{{ old('biaya', $estimate->biaya) }}" required x-format-number>
           @error('biaya')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div style="display:flex;align-items:center;gap:var(--ax-space-2);padding-top:var(--ax-space-6);">

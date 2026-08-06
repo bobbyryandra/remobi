@@ -276,7 +276,7 @@
                   <div class="ax-field"><label class="ax-label" for="co-ind">Industry</label><select id="co-ind" class="ax-select"><option>SaaS</option><option>Fintech</option><option>E-commerce</option><option>Healthcare</option><option>Manufacturing</option><option>Agency</option></select></div>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--ax-space-4);">
-                  <div class="ax-field"><label class="ax-label" for="co-size">Headcount</label><input id="co-size" type="number" class="ax-input" placeholder="120"></div>
+                  <div class="ax-field"><label class="ax-label" for="co-size">Headcount</label><input id="co-size" type="number" class="ax-input" placeholder="120" x-format-number></div>
                   <div class="ax-field"><label class="ax-label" for="co-owner">Account owner</label><select id="co-owner" class="ax-select"><option>Maya Lindqvist</option><option>Devon Okafor</option><option>Tomás Herrera</option><option>Ava Sutton</option></select></div>
                 </div>
               </div>

@@ -76,7 +76,7 @@
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--ax-space-4);margin-bottom:var(--ax-space-5);">
           <div>
             <label class="ax-label" for="km">KM (Kilometer) <span style="color:var(--ax-danger-500);">*</span></label>
-            <input type="number" name="km" id="km" class="ax-input @error('km') ax-input--invalid @enderror" value="{{ old('km') }}" required min="0" placeholder="Contoh: 15000">
+            <input type="number" name="km" id="km" class="ax-input @error('km') ax-input--invalid @enderror" value="{{ old('km') }}" required min="0" placeholder="Contoh: 15000" x-format-number>
             @error('km')
               <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
             @enderror
@@ -84,7 +84,7 @@
 
           <div>
             <label class="ax-label" for="bbm_liter">BBM (Liter)</label>
-            <input type="number" name="bbm_liter" id="bbm_liter" class="ax-input @error('bbm_liter') ax-input--invalid @enderror" value="{{ old('bbm_liter') }}" min="0" placeholder="Contoh: 30">
+            <input type="number" name="bbm_liter" id="bbm_liter" class="ax-input @error('bbm_liter') ax-input--invalid @enderror" value="{{ old('bbm_liter') }}" min="0" placeholder="Contoh: 30" x-format-number>
             @error('bbm_liter')
               <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
             @enderror
@@ -107,7 +107,7 @@
 
           <div>
             <label class="ax-label" for="fuel_denda">Denda BBM (Rp)</label>
-            <input type="number" step="0.01" name="fuel_denda" id="fuel_denda" class="ax-input @error('fuel_denda') ax-input--invalid @enderror" value="{{ old('fuel_denda') }}" min="0" placeholder="Opsional">
+            <input type="number" step="0.01" name="fuel_denda" id="fuel_denda" class="ax-input @error('fuel_denda') ax-input--invalid @enderror" value="{{ old('fuel_denda') }}" min="0" placeholder="Opsional" x-format-number>
             @error('fuel_denda')
               <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
             @enderror

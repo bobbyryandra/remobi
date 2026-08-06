@@ -35,12 +35,12 @@
         </div>
         <div>
           <label class="ax-label" for="km">KM <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="km" id="km" class="ax-input @error('km') ax-input--invalid @enderror" value="{{ old('km', $inspection->km) }}" required min="0">
+          <input type="number" name="km" id="km" class="ax-input @error('km') ax-input--invalid @enderror" value="{{ old('km', $inspection->km) }}" required min="0" x-format-number>
           @error('km')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="bbm_liter">BBM (Liter)</label>
-          <input type="number" name="bbm_liter" id="bbm_liter" class="ax-input @error('bbm_liter') ax-input--invalid @enderror" value="{{ old('bbm_liter', $inspection->bbm_liter) }}" min="0">
+          <input type="number" name="bbm_liter" id="bbm_liter" class="ax-input @error('bbm_liter') ax-input--invalid @enderror" value="{{ old('bbm_liter', $inspection->bbm_liter) }}" min="0" x-format-number>
           @error('bbm_liter')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
@@ -53,7 +53,7 @@
         </div>
         <div>
           <label class="ax-label" for="fuel_denda">Denda BBM</label>
-          <input type="number" step="0.01" name="fuel_denda" id="fuel_denda" class="ax-input @error('fuel_denda') ax-input--invalid @enderror" value="{{ old('fuel_denda', $inspection->fuel_denda) }}" min="0">
+          <input type="number" step="0.01" name="fuel_denda" id="fuel_denda" class="ax-input @error('fuel_denda') ax-input--invalid @enderror" value="{{ old('fuel_denda', $inspection->fuel_denda) }}" min="0" x-format-number>
           @error('fuel_denda')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div style="grid-column:1/-1;">

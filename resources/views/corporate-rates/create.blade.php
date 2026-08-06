@@ -33,12 +33,12 @@
         </div>
         <div>
           <label class="ax-label" for="rate_khusus">Rate Khusus (Rp) <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="rate_khusus" id="rate_khusus" class="ax-input @error('rate_khusus') ax-input--invalid @enderror" value="{{ old('rate_khusus') }}" required>
+          <input type="number" name="rate_khusus" id="rate_khusus" class="ax-input @error('rate_khusus') ax-input--invalid @enderror" value="{{ old('rate_khusus') }}" required x-format-number>
           @error('rate_khusus')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="min_booking_per_bulan">Min Booking/Bulan <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="min_booking_per_bulan" id="min_booking_per_bulan" class="ax-input @error('min_booking_per_bulan') ax-input--invalid @enderror" value="{{ old('min_booking_per_bulan') }}" required>
+          <input type="number" name="min_booking_per_bulan" id="min_booking_per_bulan" class="ax-input @error('min_booking_per_bulan') ax-input--invalid @enderror" value="{{ old('min_booking_per_bulan') }}" required x-format-number>
           @error('min_booking_per_bulan')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>

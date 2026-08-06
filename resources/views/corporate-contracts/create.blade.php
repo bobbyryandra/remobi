@@ -80,7 +80,7 @@
               <input type="number" step="0.01" min="0" name="monthly_rate" id="monthly_rate"
                 class="ax-input @error('monthly_rate') ax-input--invalid @enderror"
                 value="{{ old('monthly_rate') }}" placeholder="10000000" required
-                style="padding-inline-start:36px;font-weight:var(--ax-weight-medium);">
+                style="padding-inline-start:36px;font-weight:var(--ax-weight-medium);" x-format-number>
             </div>
             <div style="font-size:var(--ax-text-xs);color:var(--ax-text-subtle);margin-top:4px;">
               Nilai tahunan = 12 x tarif bulanan. Setiap invoice = tarif bulanan / bulan.
@@ -121,7 +121,7 @@
               <input type="number" step="0.01" min="0" name="dp" id="dp"
                 class="ax-input @error('dp') ax-input--invalid @enderror"
                 value="{{ old('dp') }}" placeholder="0"
-                style="padding-inline-start:36px;">
+                style="padding-inline-start:36px;" x-format-number>
             </div>
             @error('dp')
               <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>

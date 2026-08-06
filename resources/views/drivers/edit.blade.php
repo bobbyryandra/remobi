@@ -63,7 +63,7 @@
           <label class="ax-label" for="tarif_harian">Tarif Harian</label>
           <input type="number" step="0.01" min="0" name="tarif_harian" id="tarif_harian"
             class="ax-input @error('tarif_harian') ax-input--invalid @enderror"
-            value="{{ old('tarif_harian', $driver->tarif_harian) }}">
+            value="{{ old('tarif_harian', $driver->tarif_harian) }}" x-format-number>
           @error('tarif_harian')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
@@ -73,7 +73,7 @@
           <label class="ax-label" for="tarif_overtime">Tarif Overtime</label>
           <input type="number" step="0.01" min="0" name="tarif_overtime" id="tarif_overtime"
             class="ax-input @error('tarif_overtime') ax-input--invalid @enderror"
-            value="{{ old('tarif_overtime', $driver->tarif_overtime) }}">
+            value="{{ old('tarif_overtime', $driver->tarif_overtime) }}" x-format-number>
           @error('tarif_overtime')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror

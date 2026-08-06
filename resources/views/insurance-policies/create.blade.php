@@ -91,7 +91,7 @@
         <div>
           <label class="ax-label" for="premium_amount">Premi (Rp)</label>
           <input type="number" step="0.01" min="0" name="premium_amount" id="premium_amount" class="ax-input @error('premium_amount') ax-input--invalid @enderror"
-            value="{{ old('premium_amount') }}" placeholder="0">
+            value="{{ old('premium_amount') }}" placeholder="0" x-format-number>
           @error('premium_amount')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
@@ -100,7 +100,7 @@
         <div>
           <label class="ax-label" for="deductible">Deductible / Francais (Rp)</label>
           <input type="number" step="0.01" min="0" name="deductible" id="deductible" class="ax-input @error('deductible') ax-input--invalid @enderror"
-            value="{{ old('deductible') }}" placeholder="0">
+            value="{{ old('deductible') }}" placeholder="0" x-format-number>
           @error('deductible')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror

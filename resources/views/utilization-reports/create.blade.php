@@ -45,7 +45,7 @@
         <div>
           <label class="ax-label" for="total_days">Total Days <span style="color:var(--ax-danger-500);">*</span></label>
           <input type="number" min="1" name="total_days" id="total_days" class="ax-input @error('total_days') ax-input--invalid @enderror"
-            value="{{ old('total_days') }}" placeholder="0" required>
+            value="{{ old('total_days') }}" placeholder="0" required x-format-number>
           @error('total_days')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
@@ -54,7 +54,7 @@
         <div>
           <label class="ax-label" for="booked_days">Booked Days <span style="color:var(--ax-danger-500);">*</span></label>
           <input type="number" min="0" name="booked_days" id="booked_days" class="ax-input @error('booked_days') ax-input--invalid @enderror"
-            value="{{ old('booked_days') }}" placeholder="0" required>
+            value="{{ old('booked_days') }}" placeholder="0" required x-format-number>
           @error('booked_days')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
@@ -63,7 +63,7 @@
         <div>
           <label class="ax-label" for="revenue_total">Revenue Total (Rp) <span style="color:var(--ax-danger-500);">*</span></label>
           <input type="number" step="0.01" min="0" name="revenue_total" id="revenue_total" class="ax-input @error('revenue_total') ax-input--invalid @enderror"
-            value="{{ old('revenue_total') }}" placeholder="0" required>
+            value="{{ old('revenue_total') }}" placeholder="0" required x-format-number>
           @error('revenue_total')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
@@ -72,7 +72,7 @@
         <div>
           <label class="ax-label" for="maintenance_days">Maintenance Days</label>
           <input type="number" min="0" name="maintenance_days" id="maintenance_days" class="ax-input @error('maintenance_days') ax-input--invalid @enderror"
-            value="{{ old('maintenance_days') }}" placeholder="0">
+            value="{{ old('maintenance_days') }}" placeholder="0" x-format-number>
           @error('maintenance_days')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
