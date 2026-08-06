@@ -45,6 +45,7 @@
     </div>
   </div>
   @include('partials.customizer')
+  @include('partials.command-palette')
 
   {{-- Per-page scripts (charts/datatables/editors) push here; they run AFTER the
        Vite module bundle (resources/js/app.js) which boots Alpine + vireo.js. --}}

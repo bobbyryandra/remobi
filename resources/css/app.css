@@ -31,3 +31,46 @@
 [data-ax-theme='dark'] .ax-sidebar {
   --ax-sidebar-bg: var(--ax-dark-850);
 }
+
+/* ════════════════════════════════════════════════════════════════════════
+   COMMAND PALETTE (⌘K) - Remobi custom
+   ════════════════════════════════════════════════════════════════════════ */
+.ax-command { position: fixed; inset: 0; z-index: 9998; display: none; }
+.ax-command.is-open { display: block; }
+.ax-command__backdrop {
+  position: absolute; inset: 0;
+  background: color-mix(in oklab, var(--ax-dark-900, #000) 50%, transparent);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.ax-command__panel {
+  position: relative; max-width: 560px; margin: 12vh auto 0;
+  background: var(--ax-surface);
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-radius-lg, 16px);
+  box-shadow: var(--ax-shadow-xl, 0 20px 60px rgba(0,0,0,0.25));
+  overflow: hidden;
+}
+.ax-command__input {
+  display: flex; align-items: center; gap: var(--ax-space-2);
+  padding: var(--ax-space-4);
+  border-bottom: 1px solid var(--ax-border);
+}
+.ax-command__input input {
+  flex: 1; border: none; background: none; outline: none;
+  font-size: var(--ax-text-base, 15px); color: var(--ax-text);
+}
+.ax-command__results { max-height: 400px; overflow-y: auto; padding: var(--ax-space-2); }
+.ax-command__row {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; border: none; background: none; cursor: pointer;
+  padding: var(--ax-space-3); border-radius: var(--ax-radius-md, 10px);
+  color: var(--ax-text); font-size: var(--ax-text-sm, 14px);
+  text-align: left;
+}
+.ax-command__row:hover, .ax-command__row.is-active {
+  background: var(--ax-fill-hover);
+}
+.ax-command__row-title { font-weight: var(--ax-weight-medium, 500); }
+.ax-command__crumb { font-size: var(--ax-text-xs, 12px); color: var(--ax-text-muted); }
+.ax-command__empty { text-align: center; padding: var(--ax-space-6); color: var(--ax-text-muted); }
+[x-cloak] { display: none !important; }
