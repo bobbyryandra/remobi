@@ -188,12 +188,4 @@
   </section>
 </div>
 
-@if(session('success'))
-  <div style="position:fixed;bottom:80px;right:20px;z-index:9999;">
-    <div class="ax-alert ax-alert--success" role="note" style="margin:0;box-shadow:var(--ax-shadow-lg);">
-      <span class="ax-alert__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg></span>
-      <div class="ax-alert__content"><p class="ax-alert__message">{{ session('success') }}</p></div>
-    </div>
-  </div>
-@endif
 @endsection

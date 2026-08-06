@@ -117,11 +117,6 @@
               <section class="ax-card" role="region" aria-label="Change password">
                 <div class="ax-card__header"><div class="ax-card__titles"><h2 class="ax-card__title">Ubah Password</h2><p class="ax-card__subtitle">Minimal 8 karakter.</p></div></div>
                 <div class="ax-card__body" style="padding-top:0;max-width:480px;">
-                  @if(session('success'))
-                    <div class="ax-alert ax-alert--success" role="note" style="margin-bottom:var(--ax-space-4);">
-                      <div class="ax-alert__content"><p class="ax-alert__message">{{ session('success') }}</p></div>
-                    </div>
-                  @endif
                   @if($errors->any())
                     <div class="ax-alert ax-alert--danger" role="alert" style="margin-bottom:var(--ax-space-4);">
                       <div class="ax-alert__content">@foreach($errors->all() as $error)<p class="ax-alert__message">{{ $error }}</p>@endforeach</div>
@@ -153,23 +148,5 @@
           </div>
         </div>
 
-@if(session('success'))
-  <div id="profile-toast" style="position:fixed;bottom:80px;right:20px;z-index:9999;">
-    <div class="ax-alert ax-alert--success" role="note" style="margin:0;box-shadow:var(--ax-shadow-lg);">
-      <span class="ax-alert__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg></span>
-      <div class="ax-alert__content"><p class="ax-alert__message">{{ session('success') }}</p></div>
-    </div>
-  </div>
-  <script>
-    setTimeout(function() {
-      var toast = document.getElementById('profile-toast');
-      if (toast) {
-        toast.style.transition = 'opacity 0.3s ease';
-        toast.style.opacity = '0';
-        setTimeout(function() { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 300);
-      }
-    }, 3000);
-  </script>
-@endif
         </div>
 @endsection
