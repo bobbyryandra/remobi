@@ -41,43 +41,60 @@
   {{-- 8 · CART: Removed (not relevant for Remobi) --}}
 
   <!-- 9 · NOTIFICATIONS -->
+  @php
+    $bellNotifications = \App\Services\NotificationService::getRecent(10);
+    $unreadCount = \App\Services\NotificationService::getUnreadCount();
+    $notifSvgs = [
+      'warning' => '<path d="M12 9v4" /><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /><path d="M12 16h.01" />',
+      'success' => '<path d="M5 12l5 5l10 -10" />',
+      'info' => '<path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" />',
+    ];
+  @endphp
   <div class="ax-notif" x-data="axDropdown()" @keydown.escape="close()" @click.outside="close()">
-    <button type="button" class="ax-icon-btn ax-notif__trigger" @click="toggle()" aria-haspopup="dialog" :aria-expanded="open" aria-controls="ax-notif-menu" aria-label="Notifications, 2 unread">
+    <button type="button" class="ax-icon-btn ax-notif__trigger" @click="toggle()" aria-haspopup="dialog" :aria-expanded="open" aria-controls="ax-notif-menu" aria-label="Notifications, {{ $unreadCount }} unread">
       <svg class="ax-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
-      <span class="ax-badge-count ax-badge-count--dot" aria-hidden="true">2</span>
+      @if($unreadCount > 0)
+        <span class="ax-badge-count ax-badge-count--dot" aria-hidden="true">{{ $unreadCount }}</span>
+      @endif
     </button>
     <div id="ax-notif-menu" class="ax-dropdown ax-notif__menu" role="dialog" aria-label="Notifications" x-show="open" x-transition.opacity.duration.150ms x-cloak>
       <div class="ax-dropdown__head ax-notif__head">
         <span>Notifications</span>
-        <button type="button" class="ax-notif__mark-all" data-ax-notif="mark-all">Mark all read</button>
+        @if($unreadCount > 0)
+          <form method="POST" action="{{ route('notifications.markAllRead') }}" style="display:inline;">
+            @csrf
+            <button type="submit" class="ax-notif__mark-all">Tandai semua dibaca</button>
+          </form>
+        @endif
       </div>
       <div class="ax-notif__tabs" role="tablist" aria-label="Notification filter">
-        <button type="button" class="ax-notif__tab is-active" role="tab" aria-selected="true" data-ax-notif-tab="all">All</button>
-        <button type="button" class="ax-notif__tab" role="tab" aria-selected="false" data-ax-notif-tab="unread">Unread</button>
+        <button type="button" class="ax-notif__tab is-active" role="tab" aria-selected="true" data-ax-notif-tab="all">Semua</button>
+        <button type="button" class="ax-notif__tab" role="tab" aria-selected="false" data-ax-notif-tab="unread">Belum Dibaca</button>
       </div>
       <ul class="ax-notif__list" role="presentation">
-        <li class="ax-notif__row is-unread" data-ax-notif-state="unread">
-          <span class="ax-notif__chip"><img class="ax-avatar" src="https://i.pravatar.cc/64?img=32" alt="" width="34" height="34" /></span>
-          <span class="ax-notif__body"><b class="ax-notif__title">Mara Chen mentioned you</b><span class="ax-notif__text">“Can you review the Q3 revenue figures before the sync?”</span><time class="ax-notif__time ax-mono">2m ago</time></span>
-          <span class="ax-notif__dot" aria-label="Unread"></span>
-        </li>
-        <li class="ax-notif__row is-unread" data-ax-notif-state="unread">
-          <span class="ax-notif__chip ax-notif__chip--success"><svg class="ax-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg></span>
-          <span class="ax-notif__body"><b class="ax-notif__title">Payment received</b><span class="ax-notif__text">Invoice #INV-2049 was paid — $1,280.00.</span><time class="ax-notif__time ax-mono">1h ago</time></span>
-          <span class="ax-notif__dot" aria-label="Unread"></span>
-        </li>
-        <li class="ax-notif__row" data-ax-notif-state="read">
-          <span class="ax-notif__chip"><img class="ax-avatar" src="https://i.pravatar.cc/64?img=15" alt="" width="34" height="34" /></span>
-          <span class="ax-notif__body"><b class="ax-notif__title">New follower</b><span class="ax-notif__text">Devin Park started following your store.</span><time class="ax-notif__time ax-mono">5h ago</time></span>
-        </li>
-        <li class="ax-notif__row" data-ax-notif-state="read">
-          <span class="ax-notif__chip ax-notif__chip--warning"><svg class="ax-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M12 9v4" /><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /><path d="M12 16h.01" /></svg></span>
-          <span class="ax-notif__body"><b class="ax-notif__title">Low stock alert</b><span class="ax-notif__text">“Glass Desk Mat — XL” dropped below 10 units.</span><time class="ax-notif__time ax-mono">yesterday</time></span>
-        </li>
+        @forelse($bellNotifications as $n)
+          <li class="ax-notif__row {{ $n->read_at ? '' : 'is-unread' }}" data-ax-notif-state="{{ $n->read_at ? 'read' : 'unread' }}">
+            <span class="ax-notif__chip ax-notif__chip--{{ $n->color_class }}">
+              <svg class="ax-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true">{!! $notifSvgs[$n->icon_type] ?? $notifSvgs['info'] !!}</svg>
+            </span>
+            <span class="ax-notif__body">
+              <b class="ax-notif__title">{{ $n->title }}</b>
+              <span class="ax-notif__text">{{ $n->message }}</span>
+              <time class="ax-notif__time ax-mono">{{ $n->created_at->diffForHumans() }}</time>
+            </span>
+            @if(!$n->read_at)
+              <span class="ax-notif__dot" aria-label="Unread"></span>
+            @endif
+          </li>
+        @empty
+          <li class="ax-notif__row" style="justify-content:center;padding:var(--ax-space-6);">
+            <span style="color:var(--ax-text-subtle);font-size:var(--ax-text-sm);">Belum ada notifikasi.</span>
+          </li>
+        @endforelse
       </ul>
-      <p class="ax-notif__empty" data-ax-notif-empty="unread" hidden>No unread notifications.</p>
-      <p class="ax-notif__empty" data-ax-notif-empty="all" hidden>You're all caught up.</p>
-      <a class="ax-dropdown__foot" href="/pages/notifications">View all notifications</a>
+      <p class="ax-notif__empty" data-ax-notif-empty="unread" hidden>Tidak ada notifikasi belum dibaca.</p>
+      <p class="ax-notif__empty" data-ax-notif-empty="all" hidden>Belum ada notifikasi.</p>
+      <a class="ax-dropdown__foot" href="{{ route('notifications.index') }}">Lihat semua notifikasi</a>
       <span class="ax-notif__live" aria-live="polite"></span>
     </div>
   </div>

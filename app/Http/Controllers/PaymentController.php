@@ -59,6 +59,13 @@ class PaymentController extends Controller
 
         Payment::create($validated);
 
+        $booking = \App\Models\Booking::with('customer')->find($validated['booking_id']);
+        \App\Services\NotificationService::notifyPaymentReceived(
+            Payment::latest()->first()->id,
+            $booking?->no_booking ?? '-',
+            (float) $validated['jumlah']
+        );
+
         session()->flash('success', 'Pembayaran berhasil dicatat.');
         return redirect()->route('payments.index');
     }

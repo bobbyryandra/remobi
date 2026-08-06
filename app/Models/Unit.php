@@ -18,6 +18,8 @@ class Unit extends Model
         'vendor_contract_id',
         'status',
         'km_sekarang',
+        'stnk_expired_date',
+        'kir_expired_date',
     ];
 
     public function bookings()

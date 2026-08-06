@@ -123,6 +123,26 @@
           @enderror
         </div>
 
+        <div>
+          <label class="ax-label" for="stnk_expired_date">STNK Berakhir</label>
+          <input type="date" name="stnk_expired_date" id="stnk_expired_date"
+            class="ax-input @error('stnk_expired_date') ax-input--invalid @enderror"
+            value="{{ old('stnk_expired_date', $unit->stnk_expired_date) }}">
+          @error('stnk_expired_date')
+            <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
+          @enderror
+        </div>
+
+        <div>
+          <label class="ax-label" for="kir_expired_date">KIR Berakhir</label>
+          <input type="date" name="kir_expired_date" id="kir_expired_date"
+            class="ax-input @error('kir_expired_date') ax-input--invalid @enderror"
+            value="{{ old('kir_expired_date', $unit->kir_expired_date) }}">
+          @error('kir_expired_date')
+            <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
+          @enderror
+        </div>
+
       </div>
 
       <div class="ax-cluster" style="gap:var(--ax-space-3);margin-top:var(--ax-space-5);padding-top:var(--ax-space-4);border-top:1px solid var(--ax-border);">

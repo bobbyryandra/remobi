@@ -87,6 +87,13 @@ class BookingController extends Controller
 
         Booking::create($validated);
 
+        \App\Services\NotificationService::notifyNewBooking(
+            Booking::latest()->first()->id,
+            $validated['no_booking'],
+            \App\Models\Customer::find($validated['customer_id'])?->nama ?? '-',
+            trim(($unit = \App\Models\Unit::find($validated['unit_id'])) ? "{$unit->merk} {$unit->model} {$unit->plat_nomor}" : '')
+        );
+
         session()->flash('success', 'Booking berhasil ditambahkan.');
         return redirect()->route('bookings.index');
     }

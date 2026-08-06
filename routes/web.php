@@ -115,6 +115,8 @@ Route::resource('crm-followups', CrmFollowupController::class);
 
 // P3 - Notifications & Reports
 Route::resource('notifications', NotificationController::class);
+Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
+Route::post('/notifications/{id}/mark-read', [NotificationController::class, 'markRead'])->name('notifications.markRead');
 Route::resource('notification-channels', NotificationChannelController::class);
 Route::resource('notification-templates', NotificationTemplateController::class);
 Route::resource('notification-logs', NotificationLogController::class)->only(['index', 'show']);

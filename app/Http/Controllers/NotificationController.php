@@ -50,6 +50,20 @@ class NotificationController extends Controller
         return redirect()->route('notifications.index');
     }
 
+    public function markAllRead()
+    {
+        Notification::whereNull('read_at')->update(['read_at' => now()]);
+        session()->flash('success', 'Semua notifikasi ditandai dibaca.');
+        return redirect()->back();
+    }
+
+    public function markRead(string $id)
+    {
+        $notification = Notification::findOrFail($id);
+        $notification->update(['read_at' => now()]);
+        return redirect()->back();
+    }
+
     public function show(string $id)
     {
         $notification = Notification::findOrFail($id);
