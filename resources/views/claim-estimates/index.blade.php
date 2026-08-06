@@ -92,10 +92,12 @@
             <option value="1" {{ request('approved') === '1' ? 'selected' : '' }}>Approved</option>
             <option value="0" {{ request('approved') === '0' ? 'selected' : '' }}>Pending</option>
           </select>
-          <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm">
+          
+                  <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm" style="margin-left:auto;">
             <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21l-6 -6"/></svg>
             <span class="ax-btn__label">Cari</span>
           </button>
+
           @if(request('search') || request('approved') !== null && request('approved') !== '')
             <a href="{{ route('claim-estimates.index') }}" class="ax-btn ax-btn--ghost ax-btn--sm">Reset</a>
           @endif

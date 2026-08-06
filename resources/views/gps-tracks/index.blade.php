@@ -78,10 +78,12 @@
             <input type="search" class="ax-input ax-input--sm" placeholder="Cari no. booking, plat..." name="search" value="{{ request('search') }}" style="padding-inline-start:34px;" aria-label="Cari GPS track">
           </div>
           <input type="date" class="ax-input ax-input--sm" name="date" value="{{ request('date') }}" aria-label="Filter tanggal" style="flex:1 1 160px;min-width:140px;">
-          <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm">
+          
+                  <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm" style="margin-left:auto;">
             <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21l-6 -6"/></svg>
             <span class="ax-btn__label">Cari</span>
           </button>
+
           @if(request('search') || request('date') || request('sort_by'))
             <a href="{{ route('gps-tracks.index') }}" class="ax-btn ax-btn--ghost ax-btn--sm">Reset</a>
           @endif

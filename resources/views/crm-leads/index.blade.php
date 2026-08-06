@@ -105,10 +105,12 @@
             <option value="instagram" {{ request('sumber') === 'instagram' ? 'selected' : '' }}>Instagram</option>
             <option value="website" {{ request('sumber') === 'website' ? 'selected' : '' }}>Website</option>
           </select>
-          <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm">
+          
+                  <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm" style="margin-left:auto;">
             <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21l-6 -6"/></svg>
             <span class="ax-btn__label">Cari</span>
           </button>
+
           @if(request('search') || request('status') || request('sumber'))
             <a href="{{ route('crm-leads.index') }}" class="ax-btn ax-btn--ghost ax-btn--sm">Reset</a>
           @endif

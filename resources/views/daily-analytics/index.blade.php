@@ -82,10 +82,12 @@
           <input type="date" class="ax-input ax-input--sm" name="search" value="{{ request('search') }}" aria-label="Filter tanggal" placeholder="Tanggal">
           <input type="date" class="ax-input ax-input--sm" name="from" value="{{ request('from') }}" aria-label="Dari tanggal" placeholder="Dari">
           <input type="date" class="ax-input ax-input--sm" name="to" value="{{ request('to') }}" aria-label="Sampai tanggal" placeholder="Sampai">
-          <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm">
+          
+                  <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm" style="margin-left:auto;">
             <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21l-6 -6"/></svg>
             <span class="ax-btn__label">Cari</span>
           </button>
+
           @if(request('search') || request('from') || request('to'))
             <a href="{{ route('daily-analytics.index') }}" class="ax-btn ax-btn--ghost ax-btn--sm">Reset</a>
           @endif

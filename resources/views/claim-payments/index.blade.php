@@ -85,10 +85,12 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ax-text-subtle);"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
             <input type="search" class="ax-input ax-input--sm" placeholder="Cari metode..." name="search" value="{{ request('search') }}" style="padding-inline-start:34px;" aria-label="Cari pembayaran">
           </div>
-          <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm">
+          
+                  <button type="submit" class="ax-btn ax-btn--primary ax-btn--sm" style="margin-left:auto;">
             <svg class="ax-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21l-6 -6"/></svg>
             <span class="ax-btn__label">Cari</span>
           </button>
+
           @if(request('search'))
             <a href="{{ route('claim-payments.index') }}" class="ax-btn ax-btn--ghost ax-btn--sm">Reset</a>
           @endif
