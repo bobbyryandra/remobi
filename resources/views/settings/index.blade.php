@@ -11,14 +11,6 @@
   </div>
 </div>
 
-@if(session('success'))
-  <div class="ax-alert ax-alert--success" role="status">
-    <span class="ax-alert__icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>
-    </span>
-    <span class="ax-alert__message">{{ session('success') }}</span>
-  </div>
-@endif
 
 <div class="ax-dash-grid">
   <div class="ax-col--12">
