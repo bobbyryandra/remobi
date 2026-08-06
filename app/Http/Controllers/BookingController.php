@@ -51,7 +51,7 @@ class BookingController extends Controller
     public function create()
     {
         $customers = Customer::all();
-        $units = Unit::where('status', 'available')->get();
+        $units = Unit::where('status', '!=', 'rented')->orderBy('plat_nomor')->get();
         $drivers = Driver::where('status', 'aktif')->get();
         $packages = Package::where('is_active', true)->get();
 
