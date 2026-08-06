@@ -73,19 +73,33 @@
       </div>
       <ul class="ax-notif__list" role="presentation">
         @forelse($bellNotifications as $n)
-          <li class="ax-notif__row {{ $n->read_at ? '' : 'is-unread' }}" data-ax-notif-state="{{ $n->read_at ? 'read' : 'unread' }}">
-            <span class="ax-notif__chip ax-notif__chip--{{ $n->color_class }}">
-              <svg class="ax-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true">{!! $notifSvgs[$n->icon_type] ?? $notifSvgs['info'] !!}</svg>
-            </span>
-            <span class="ax-notif__body">
-              <b class="ax-notif__title">{{ $n->title }}</b>
-              <span class="ax-notif__text">{{ $n->message }}</span>
-              <time class="ax-notif__time ax-mono">{{ $n->created_at->diffForHumans() }}</time>
-            </span>
-            @if(!$n->read_at)
-              <span class="ax-notif__dot" aria-label="Unread"></span>
-            @endif
-          </li>
+          @if(!$n->read_at)
+            <form method="POST" action="{{ route('notifications.markRead', $n->id) }}" style="display:contents;">
+              @csrf
+              <button type="submit" class="ax-notif__row is-unread" data-ax-notif-state="unread" style="border:none;background:none;width:100%;cursor:pointer;text-align:left;">
+                <span class="ax-notif__chip ax-notif__chip--{{ $n->color_class }}">
+                  <svg class="ax-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true">{!! $notifSvgs[$n->icon_type] ?? $notifSvgs['info'] !!}</svg>
+                </span>
+                <span class="ax-notif__body">
+                  <b class="ax-notif__title">{{ $n->title }}</b>
+                  <span class="ax-notif__text">{{ $n->message }}</span>
+                  <time class="ax-notif__time ax-mono">{{ $n->created_at->diffForHumans() }}</time>
+                </span>
+                <span class="ax-notif__dot" aria-label="Unread"></span>
+              </button>
+            </form>
+          @else
+            <li class="ax-notif__row" data-ax-notif-state="read">
+              <span class="ax-notif__chip ax-notif__chip--{{ $n->color_class }}">
+                <svg class="ax-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true">{!! $notifSvgs[$n->icon_type] ?? $notifSvgs['info'] !!}</svg>
+              </span>
+              <span class="ax-notif__body">
+                <b class="ax-notif__title">{{ $n->title }}</b>
+                <span class="ax-notif__text">{{ $n->message }}</span>
+                <time class="ax-notif__time ax-mono">{{ $n->created_at->diffForHumans() }}</time>
+              </span>
+            </li>
+          @endif
         @empty
           <li class="ax-notif__row" style="justify-content:center;padding:var(--ax-space-6);">
             <span style="color:var(--ax-text-subtle);font-size:var(--ax-text-sm);">Belum ada notifikasi.</span>
