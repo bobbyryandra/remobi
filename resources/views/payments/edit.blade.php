@@ -53,7 +53,7 @@
           <label class="ax-label" for="jumlah">Jumlah <span style="color:var(--ax-danger-500);">*</span></label>
           <input type="number" step="0.01" min="0" name="jumlah" id="jumlah"
             class="ax-input @error('jumlah') ax-input--invalid @enderror"
-            value="{{ old('jumlah', $payment->jumlah) }}" x-format-number" required>
+            value="{{ old('jumlah', $payment->jumlah) }}" required x-format-number>
           @error('jumlah')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
           @enderror
