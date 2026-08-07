@@ -65,7 +65,7 @@
 
         <div>
           <label class="ax-label" for="fuel_charge">Fuel Charge (Rp)</label>
-          <input type="number" step="0.01" min="0" name="fuel_charge" id="fuel_charge" class="ax-input @error('fuel_charge') ax-input--invalid @enderror"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="fuel_charge" id="fuel_charge" class="ax-input @error('fuel_charge') ax-input--invalid @enderror"
             value="{{ old('fuel_charge') }}" placeholder="0" x-format-number>
           @error('fuel_charge')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>
@@ -74,7 +74,7 @@
 
         <div>
           <label class="ax-label" for="fuel_price_per_liter">Harga per Liter (Rp)</label>
-          <input type="number" step="0.01" min="0" name="fuel_price_per_liter" id="fuel_price_per_liter" class="ax-input @error('fuel_price_per_liter') ax-input--invalid @enderror"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="fuel_price_per_liter" id="fuel_price_per_liter" class="ax-input @error('fuel_price_per_liter') ax-input--invalid @enderror"
             value="{{ old('fuel_price_per_liter') }}" placeholder="0" x-format-number>
           @error('fuel_price_per_liter')
             <div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>

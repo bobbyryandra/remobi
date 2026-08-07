@@ -39,22 +39,22 @@
         </div>
         <div>
           <label class="ax-label" for="hari">Hari <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="hari" id="hari" class="ax-input @error('hari') ax-input--invalid @enderror" value="{{ old('hari', $item->hari) }}" required min="1" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="hari" id="hari" class="ax-input @error('hari') ax-input--invalid @enderror" value="{{ old('hari', $item->hari) }}" required min="1" x-format-number>
           @error('hari')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="tarif_sewa">Tarif Sewa <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="tarif_sewa" id="tarif_sewa" class="ax-input @error('tarif_sewa') ax-input--invalid @enderror" value="{{ old('tarif_sewa', $item->tarif_sewa) }}" required min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="tarif_sewa" id="tarif_sewa" class="ax-input @error('tarif_sewa') ax-input--invalid @enderror" value="{{ old('tarif_sewa', $item->tarif_sewa) }}" required min="0" x-format-number>
           @error('tarif_sewa')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="vendor_cost">Vendor Cost <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="vendor_cost" id="vendor_cost" class="ax-input @error('vendor_cost') ax-input--invalid @enderror" value="{{ old('vendor_cost', $item->vendor_cost) }}" required min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="vendor_cost" id="vendor_cost" class="ax-input @error('vendor_cost') ax-input--invalid @enderror" value="{{ old('vendor_cost', $item->vendor_cost) }}" required min="0" x-format-number>
           @error('vendor_cost')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="margin">Margin <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="margin" id="margin" class="ax-input @error('margin') ax-input--invalid @enderror" value="{{ old('margin', $item->margin) }}" required x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="margin" id="margin" class="ax-input @error('margin') ax-input--invalid @enderror" value="{{ old('margin', $item->margin) }}" required x-format-number>
           @error('margin')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
       </div>

@@ -56,7 +56,7 @@
 
         <div>
           <label class="ax-label" for="tarif">Tarif <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" min="0" name="tarif" id="tarif"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="tarif" id="tarif"
             class="ax-input @error('tarif') ax-input--invalid @enderror"
             value="{{ old('tarif', $package->tarif) }}" x-format-numberrequired>
           @error('tarif')
@@ -66,7 +66,7 @@
 
         <div>
           <label class="ax-label" for="min_hari">Min. Hari</label>
-          <input type="number" step="1" min="0" name="min_hari" id="min_hari"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="1" min="0" name="min_hari" id="min_hari"
             class="ax-input @error('min_hari') ax-input--invalid @enderror"
             value="{{ old('min_hari', $package->min_hari) }}" x-format-number>
           @error('min_hari')
@@ -76,7 +76,7 @@
 
         <div>
           <label class="ax-label" for="max_km">Max KM</label>
-          <input type="number" step="1" min="0" name="max_km" id="max_km"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="1" min="0" name="max_km" id="max_km"
             class="ax-input @error('max_km') ax-input--invalid @enderror"
             value="{{ old('max_km', $package->max_km) }}" x-format-number>
           @error('max_km')
@@ -86,7 +86,7 @@
 
         <div>
           <label class="ax-label" for="denda_km_lebih">Denda KM Lebih</label>
-          <input type="number" step="0.01" min="0" name="denda_km_lebih" id="denda_km_lebih"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="denda_km_lebih" id="denda_km_lebih"
             class="ax-input @error('denda_km_lebih') ax-input--invalid @enderror"
             value="{{ old('denda_km_lebih', $package->denda_km_lebih) }}" x-format-number>
           @error('denda_km_lebih')

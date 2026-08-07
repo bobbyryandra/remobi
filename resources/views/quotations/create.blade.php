@@ -125,17 +125,17 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--ax-space-4);margin-bottom:var(--ax-space-5);">
         <div>
           <label class="ax-label" for="tarif_per_hari">Tarif per Hari <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="tarif_per_hari" id="tarif_per_hari" class="ax-input @error('tarif_per_hari') ax-input--invalid @enderror" value="{{ old('tarif_per_hari', 0) }}" required min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="tarif_per_hari" id="tarif_per_hari" class="ax-input @error('tarif_per_hari') ax-input--invalid @enderror" value="{{ old('tarif_per_hari', 0) }}" required min="0" x-format-number>
           @error('tarif_per_hari')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="ppn_rate">PPN Rate (%) <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="ppn_rate" id="ppn_rate" class="ax-input @error('ppn_rate') ax-input--invalid @enderror" value="{{ old('ppn_rate', 11.00) }}" required min="0" max="100" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="ppn_rate" id="ppn_rate" class="ax-input @error('ppn_rate') ax-input--invalid @enderror" value="{{ old('ppn_rate', 11.00) }}" required min="0" max="100" x-format-number>
           @error('ppn_rate')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="extra_charge">Biaya Tambahan</label>
-          <input type="number" step="0.01" name="extra_charge" id="extra_charge" class="ax-input @error('extra_charge') ax-input--invalid @enderror" value="{{ old('extra_charge', 0) }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="extra_charge" id="extra_charge" class="ax-input @error('extra_charge') ax-input--invalid @enderror" value="{{ old('extra_charge', 0) }}" min="0" x-format-number>
           @error('extra_charge')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
@@ -145,7 +145,7 @@
         </div>
         <div>
           <label class="ax-label" for="discount">Diskon</label>
-          <input type="number" step="0.01" name="discount" id="discount" class="ax-input @error('discount') ax-input--invalid @enderror" value="{{ old('discount', 0) }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="discount" id="discount" class="ax-input @error('discount') ax-input--invalid @enderror" value="{{ old('discount', 0) }}" min="0" x-format-number>
           @error('discount')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
       </div>

@@ -27,37 +27,37 @@
         </div>
         <div>
           <label class="ax-label" for="base_rate">Base Rate (Rp) <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="base_rate" id="base_rate" class="ax-input @error('base_rate') ax-input--invalid @enderror" value="{{ old('base_rate', $pricing->base_rate) }}" required x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="base_rate" id="base_rate" class="ax-input @error('base_rate') ax-input--invalid @enderror" value="{{ old('base_rate', $pricing->base_rate) }}" required x-format-number>
           @error('base_rate')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="seasonal_multiplier">Seasonal Multiplier <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="seasonal_multiplier" id="seasonal_multiplier" class="ax-input @error('seasonal_multiplier') ax-input--invalid @enderror" value="{{ old('seasonal_multiplier', $pricing->seasonal_multiplier) }}" required x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="seasonal_multiplier" id="seasonal_multiplier" class="ax-input @error('seasonal_multiplier') ax-input--invalid @enderror" value="{{ old('seasonal_multiplier', $pricing->seasonal_multiplier) }}" required x-format-number>
           @error('seasonal_multiplier')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="promo_discount">Promo Discount (Rp)</label>
-          <input type="number" name="promo_discount" id="promo_discount" class="ax-input @error('promo_discount') ax-input--invalid @enderror" value="{{ old('promo_discount', $pricing->promo_discount) }}" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="promo_discount" id="promo_discount" class="ax-input @error('promo_discount') ax-input--invalid @enderror" value="{{ old('promo_discount', $pricing->promo_discount) }}" x-format-number>
           @error('promo_discount')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="corporate_rate">Corporate Rate (Rp)</label>
-          <input type="number" name="corporate_rate" id="corporate_rate" class="ax-input @error('corporate_rate') ax-input--invalid @enderror" value="{{ old('corporate_rate', $pricing->corporate_rate) }}" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="corporate_rate" id="corporate_rate" class="ax-input @error('corporate_rate') ax-input--invalid @enderror" value="{{ old('corporate_rate', $pricing->corporate_rate) }}" x-format-number>
           @error('corporate_rate')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="final_rate">Final Rate (Rp) <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="final_rate" id="final_rate" class="ax-input @error('final_rate') ax-input--invalid @enderror" value="{{ old('final_rate', $pricing->final_rate) }}" required x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="final_rate" id="final_rate" class="ax-input @error('final_rate') ax-input--invalid @enderror" value="{{ old('final_rate', $pricing->final_rate) }}" required x-format-number>
           @error('final_rate')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="ppn">PPN (Rp) <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="ppn" id="ppn" class="ax-input @error('ppn') ax-input--invalid @enderror" value="{{ old('ppn', $pricing->ppn) }}" required x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="ppn" id="ppn" class="ax-input @error('ppn') ax-input--invalid @enderror" value="{{ old('ppn', $pricing->ppn) }}" required x-format-number>
           @error('ppn')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="total">Total (Rp) <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" name="total" id="total" class="ax-input @error('total') ax-input--invalid @enderror" value="{{ old('total', $pricing->total) }}" required x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="total" id="total" class="ax-input @error('total') ax-input--invalid @enderror" value="{{ old('total', $pricing->total) }}" required x-format-number>
           @error('total')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
       </div>

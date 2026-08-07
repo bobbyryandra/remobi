@@ -31,7 +31,7 @@
         </div>
         <div>
           <label class="ax-label" for="multiplier">Multiplier <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="multiplier" id="multiplier" class="ax-input @error('multiplier') ax-input--invalid @enderror" value="{{ old('multiplier', 1.00) }}" required min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="multiplier" id="multiplier" class="ax-input @error('multiplier') ax-input--invalid @enderror" value="{{ old('multiplier', 1.00) }}" required min="0" x-format-number>
           <small style="color:var(--ax-text-subtle);">1.0 = normal, 1.5 = +50%, 0.8 = -20%</small>
           @error('multiplier')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>

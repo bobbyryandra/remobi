@@ -30,22 +30,22 @@
         </div>
         <div>
           <label class="ax-label" for="dpp">DPP <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="dpp" id="dpp" class="ax-input @error('dpp') ax-input--invalid @enderror" value="{{ old('dpp', $invoice->dpp) }}" required min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="dpp" id="dpp" class="ax-input @error('dpp') ax-input--invalid @enderror" value="{{ old('dpp', $invoice->dpp) }}" required min="0" x-format-number>
           @error('dpp')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="ppn_rate">PPN Rate (%) <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="ppn_rate" id="ppn_rate" class="ax-input @error('ppn_rate') ax-input--invalid @enderror" value="{{ old('ppn_rate', $invoice->ppn_rate) }}" required min="0" max="100" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="ppn_rate" id="ppn_rate" class="ax-input @error('ppn_rate') ax-input--invalid @enderror" value="{{ old('ppn_rate', $invoice->ppn_rate) }}" required min="0" max="100" x-format-number>
           @error('ppn_rate')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="ppn_amount">PPN Amount <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="ppn_amount" id="ppn_amount" class="ax-input @error('ppn_amount') ax-input--invalid @enderror" value="{{ old('ppn_amount', $invoice->ppn_amount) }}" required min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="ppn_amount" id="ppn_amount" class="ax-input @error('ppn_amount') ax-input--invalid @enderror" value="{{ old('ppn_amount', $invoice->ppn_amount) }}" required min="0" x-format-number>
           @error('ppn_amount')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="total">Total <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="total" id="total" class="ax-input @error('total') ax-input--invalid @enderror" value="{{ old('total', $invoice->total) }}" required min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="total" id="total" class="ax-input @error('total') ax-input--invalid @enderror" value="{{ old('total', $invoice->total) }}" required min="0" x-format-number>
           @error('total')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>

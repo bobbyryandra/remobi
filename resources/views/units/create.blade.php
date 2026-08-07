@@ -65,7 +65,7 @@
 
         <div>
           <label class="ax-label" for="harga_perolehan">Harga Perolehan</label>
-          <input type="number" step="0.01" min="0" name="harga_perolehan" id="harga_perolehan"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="harga_perolehan" id="harga_perolehan"
             class="ax-input @error('harga_perolehan') ax-input--invalid @enderror"
             value="{{ old('harga_perolehan') }}" placeholder="0" x-format-number>
           @error('harga_perolehan')
@@ -114,7 +114,7 @@
 
         <div>
           <label class="ax-label" for="km_sekarang">KM Saat Ini</label>
-          <input type="number" step="1" min="0" name="km_sekarang" id="km_sekarang"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="1" min="0" name="km_sekarang" id="km_sekarang"
             class="ax-input @error('km_sekarang') ax-input--invalid @enderror"
             value="{{ old('km_sekarang') }}" placeholder="0" x-format-number>
           @error('km_sekarang')

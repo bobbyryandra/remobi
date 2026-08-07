@@ -60,7 +60,7 @@
 
         <div>
           <label class="ax-label" for="tarif_harian">Tarif Harian</label>
-          <input type="number" step="0.01" min="0" name="tarif_harian" id="tarif_harian"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="tarif_harian" id="tarif_harian"
             class="ax-input @error('tarif_harian') ax-input--invalid @enderror"
             value="{{ old('tarif_harian') }}" placeholder="0" x-format-number>
           @error('tarif_harian')
@@ -70,7 +70,7 @@
 
         <div>
           <label class="ax-label" for="tarif_overtime">Tarif Overtime</label>
-          <input type="number" step="0.01" min="0" name="tarif_overtime" id="tarif_overtime"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="tarif_overtime" id="tarif_overtime"
             class="ax-input @error('tarif_overtime') ax-input--invalid @enderror"
             value="{{ old('tarif_overtime') }}" placeholder="0" x-format-number>
           @error('tarif_overtime')

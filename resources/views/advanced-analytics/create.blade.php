@@ -35,7 +35,7 @@
         </div>
         <div class="ax-field">
           <label class="ax-label" for="metric_value">Metric Value <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="metric_value" id="metric_value" class="ax-input @error('metric_value') ax-input--invalid @enderror" value="{{ old('metric_value') }}" required x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="metric_value" id="metric_value" class="ax-input @error('metric_value') ax-input--invalid @enderror" value="{{ old('metric_value') }}" required x-format-number>
           @error('metric_value')<p class="ax-field__message ax-field__message--error">{{ $message }}</p>@enderror
         </div>
         <div class="ax-field">

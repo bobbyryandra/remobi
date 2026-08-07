@@ -21,37 +21,37 @@
         </div>
         <div>
           <label class="ax-label" for="total_revenue">Total Revenue</label>
-          <input type="number" step="0.01" name="total_revenue" id="total_revenue" class="ax-input @error('total_revenue') ax-input--invalid @enderror" value="{{ old('total_revenue', 0) }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="total_revenue" id="total_revenue" class="ax-input @error('total_revenue') ax-input--invalid @enderror" value="{{ old('total_revenue', 0) }}" min="0" x-format-number>
           @error('total_revenue')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="total_bookings">Total Booking</label>
-          <input type="number" name="total_bookings" id="total_bookings" class="ax-input @error('total_bookings') ax-input--invalid @enderror" value="{{ old('total_bookings', 0) }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="total_bookings" id="total_bookings" class="ax-input @error('total_bookings') ax-input--invalid @enderror" value="{{ old('total_bookings', 0) }}" min="0" x-format-number>
           @error('total_bookings')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="total_units_rented">Unit Rented</label>
-          <input type="number" name="total_units_rented" id="total_units_rented" class="ax-input @error('total_units_rented') ax-input--invalid @enderror" value="{{ old('total_units_rented', 0) }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="total_units_rented" id="total_units_rented" class="ax-input @error('total_units_rented') ax-input--invalid @enderror" value="{{ old('total_units_rented', 0) }}" min="0" x-format-number>
           @error('total_units_rented')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="total_new_customers">Customer Baru</label>
-          <input type="number" name="total_new_customers" id="total_new_customers" class="ax-input @error('total_new_customers') ax-input--invalid @enderror" value="{{ old('total_new_customers', 0) }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="total_new_customers" id="total_new_customers" class="ax-input @error('total_new_customers') ax-input--invalid @enderror" value="{{ old('total_new_customers', 0) }}" min="0" x-format-number>
           @error('total_new_customers')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="total_expenses">Total Expenses</label>
-          <input type="number" step="0.01" name="total_expenses" id="total_expenses" class="ax-input @error('total_expenses') ax-input--invalid @enderror" value="{{ old('total_expenses', 0) }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="total_expenses" id="total_expenses" class="ax-input @error('total_expenses') ax-input--invalid @enderror" value="{{ old('total_expenses', 0) }}" min="0" x-format-number>
           @error('total_expenses')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="total_vendor_cost">Vendor Cost</label>
-          <input type="number" step="0.01" name="total_vendor_cost" id="total_vendor_cost" class="ax-input @error('total_vendor_cost') ax-input--invalid @enderror" value="{{ old('total_vendor_cost', 0) }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="total_vendor_cost" id="total_vendor_cost" class="ax-input @error('total_vendor_cost') ax-input--invalid @enderror" value="{{ old('total_vendor_cost', 0) }}" min="0" x-format-number>
           @error('total_vendor_cost')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="net_profit">Net Profit</label>
-          <input type="number" step="0.01" name="net_profit" id="net_profit" class="ax-input @error('net_profit') ax-input--invalid @enderror" value="{{ old('net_profit', 0) }}" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="net_profit" id="net_profit" class="ax-input @error('net_profit') ax-input--invalid @enderror" value="{{ old('net_profit', 0) }}" x-format-number>
           @error('net_profit')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
       </div>

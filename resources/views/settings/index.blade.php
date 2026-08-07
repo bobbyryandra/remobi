@@ -87,7 +87,7 @@
                               style="width:100%;" x-format-number>{{ old("settings.{$setting->key}", $setting->value) }}</textarea>
 
                   @elseif($setting->type === 'number')
-                    <input type="number"
+                    <input type="text" inputmode="numeric" pattern="[0-9.]*"
                            name="settings[{{ $setting->key }}]"
                            id="field-{{ $setting->key }}"
                            value="{{ old("settings.{$setting->key}", $setting->value) }}"

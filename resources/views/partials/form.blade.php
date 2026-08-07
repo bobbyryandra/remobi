@@ -48,7 +48,7 @@
                 {{ ($field['required'] ?? false) ? 'required' : '' }}>{{ old($field['name'], $field['value'] ?? '') }}</textarea>
 
             @elseif($field['type'] === 'number')
-              <input type="number" step="{{ $field['step'] ?? '0.01' }}" min="{{ $field['min'] ?? '0' }}"
+              <input type="text" inputmode="numeric" pattern="[0-9.]*" step="{{ $field['step'] ?? '0.01' }}" min="{{ $field['min'] ?? '0' }}"
                 name="{{ $field['name'] }}" id="{{ $field['name'] }}"
                 class="ax-input @error($field['name']) ax-input--invalid @enderror"
                 value="{{ old($field['name'], $field['value'] ?? '') }}"

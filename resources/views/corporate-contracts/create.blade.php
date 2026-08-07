@@ -77,7 +77,7 @@
             <label class="ax-label" for="monthly_rate">Tarif Bulanan (termasuk PPN) <span style="color:var(--ax-danger-500);">*</span></label>
             <div style="position:relative;">
               <span style="position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--ax-text-subtle);font-weight:600;">Rp</span>
-              <input type="number" step="0.01" min="0" name="monthly_rate" id="monthly_rate"
+              <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="monthly_rate" id="monthly_rate"
                 class="ax-input @error('monthly_rate') ax-input--invalid @enderror"
                 value="{{ old('monthly_rate') }}" placeholder="10000000" required
                 style="padding-inline-start:36px;font-weight:var(--ax-weight-medium);" x-format-number>
@@ -118,7 +118,7 @@
             <label class="ax-label" for="dp">Uang Muka (DP) - Opsional</label>
             <div style="position:relative;">
               <span style="position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--ax-text-subtle);font-weight:600;">Rp</span>
-              <input type="number" step="0.01" min="0" name="dp" id="dp"
+              <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="dp" id="dp"
                 class="ax-input @error('dp') ax-input--invalid @enderror"
                 value="{{ old('dp') }}" placeholder="0"
                 style="padding-inline-start:36px;" x-format-number>

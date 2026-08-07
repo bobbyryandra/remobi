@@ -470,6 +470,9 @@ function registerDirectives() {
       }),
     );
   });
+
+  // x-format-number — handled by vanilla JS in app.js via event delegation
+  // (Alpine directive approach unreliable due to module bundling interaction)
 }
 
 /* ---------------- magics ---------------- */

@@ -50,7 +50,7 @@
 
         <div>
           <label class="ax-label" for="jumlah">Jumlah <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" min="0" name="jumlah" id="jumlah"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="jumlah" id="jumlah"
             class="ax-input @error('jumlah') ax-input--invalid @enderror"
             value="{{ old('jumlah') }}" placeholder="0" required x-format-number>
           @error('jumlah')

@@ -54,7 +54,7 @@
         </div>
         <div>
           <label class="ax-label" for="nilai_biaya">Nilai Biaya <span style="color:var(--ax-danger-500);">*</span></label>
-          <input type="number" step="0.01" name="nilai_biaya" id="nilai_biaya" class="ax-input @error('nilai_biaya') ax-input--invalid @enderror" value="{{ old('nilai_biaya') }}" required min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="nilai_biaya" id="nilai_biaya" class="ax-input @error('nilai_biaya') ax-input--invalid @enderror" value="{{ old('nilai_biaya') }}" required min="0" x-format-number>
           <small style="color:var(--ax-text-subtle);">Persentase (60=60%) atau nominal fixed</small>
           @error('nilai_biaya')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
@@ -85,7 +85,7 @@
         </div>
         <div>
           <label class="ax-label" for="driver_cost_per_day">Biaya Supir/hari</label>
-          <input type="number" step="0.01" name="driver_cost_per_day" id="driver_cost_per_day" class="ax-input @error('driver_cost_per_day') ax-input--invalid @enderror" value="{{ old('driver_cost_per_day') }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" name="driver_cost_per_day" id="driver_cost_per_day" class="ax-input @error('driver_cost_per_day') ax-input--invalid @enderror" value="{{ old('driver_cost_per_day') }}" min="0" x-format-number>
           @error('driver_cost_per_day')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
       </div>

@@ -127,7 +127,7 @@
 
         <div>
           <label class="ax-label" for="tarif_per_hari">Tarif Per Hari</label>
-          <input type="number" step="0.01" min="0" name="tarif_per_hari" id="tarif_per_hari"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="tarif_per_hari" id="tarif_per_hari"
             class="ax-input @error('tarif_per_hari') ax-input--invalid @enderror"
             value="{{ old('tarif_per_hari') }}" placeholder="0" x-format-number>
           @error('tarif_per_hari')
@@ -137,7 +137,7 @@
 
         <div>
           <label class="ax-label" for="dp">DP / Uang Muka</label>
-          <input type="number" step="0.01" min="0" name="dp" id="dp"
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" step="0.01" min="0" name="dp" id="dp"
             class="ax-input @error('dp') ax-input--invalid @enderror"
             value="{{ old('dp') }}" placeholder="0" x-format-number>
           @error('dp')

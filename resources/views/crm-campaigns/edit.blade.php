@@ -45,12 +45,12 @@
         </div>
         <div>
           <label class="ax-label" for="anggaran">Anggaran</label>
-          <input type="number" name="anggaran" id="anggaran" class="ax-input @error('anggaran') ax-input--invalid @enderror" value="{{ old('anggaran', $campaign->anggaran ?? 0) }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="anggaran" id="anggaran" class="ax-input @error('anggaran') ax-input--invalid @enderror" value="{{ old('anggaran', $campaign->anggaran ?? 0) }}" min="0" x-format-number>
           @error('anggaran')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
           <label class="ax-label" for="target_leads">Target Leads</label>
-          <input type="number" name="target_leads" id="target_leads" class="ax-input @error('target_leads') ax-input--invalid @enderror" value="{{ old('target_leads', $campaign->target_leads ?? 0) }}" min="0" x-format-number>
+          <input type="text" inputmode="numeric" pattern="[0-9.]*" name="target_leads" id="target_leads" class="ax-input @error('target_leads') ax-input--invalid @enderror" value="{{ old('target_leads', $campaign->target_leads ?? 0) }}" min="0" x-format-number>
           @error('target_leads')<div style="color:var(--ax-danger-500);font-size:var(--ax-text-xs);margin-top:4px;">{{ $message }}</div>@enderror
         </div>
         <div>
