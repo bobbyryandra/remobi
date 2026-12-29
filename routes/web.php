@@ -65,6 +65,9 @@ Route::post("/login", [\App\Http\Controllers\LoginController::class, "login"]);
 Route::get("/auth/reset-password-cover", function () { return view('pages.auth.reset-password-cover'); });
 Route::get("/auth/sign-up-cover", function () { return view('pages.auth.sign-up-cover'); });
 
+// Midtrans webhook — publik (notifikasi server-to-server, CSRF di-exempt di bootstrap)
+Route::post('/payments/webhook/midtrans', [\App\Http\Controllers\PaymentGatewayController::class, 'webhook'])->name('payments.webhook');
+
 // ===== Protected routes (wajib login) =====
 Route::middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboards.sales');
@@ -91,7 +94,6 @@ Route::resource('payments', PaymentController::class);
 
 // Payment Gateway — Midtrans
 // NOTE: webhook route MUST come before {payment}/midtrans to avoid wildcard capture
-Route::post('/payments/webhook/midtrans', [\App\Http\Controllers\PaymentGatewayController::class, 'webhook'])->name('payments.webhook');
 Route::post('/payments/{payment}/midtrans', [\App\Http\Controllers\PaymentGatewayController::class, 'createPayment'])->name('payments.midtrans');
 Route::get('/payments/{payment}/status', [\App\Http\Controllers\PaymentGatewayController::class, 'status'])->name('payments.status');
 Route::resource('contracts', ContractController::class);

@@ -96,6 +96,15 @@ class MidtransService
             return;
         }
 
+        // Verifikasi signature Midtrans: sha512(order_id + status_code + gross_amount + server_key)
+        $serverKey = (string) Setting::get('midtrans.server_key', '');
+        $expected = hash('sha512', $orderId . ($data['status_code'] ?? '') . ($data['gross_amount'] ?? '') . $serverKey);
+        $signature = (string) ($data['signature_key'] ?? '');
+        if ($serverKey === '' || $signature === '' || !hash_equals($expected, $signature)) {
+            Log::warning('Midtrans notification signature mismatch', ['order_id' => $orderId]);
+            return;
+        }
+
         $payment = Payment::where('midtrans_transaction_id', $orderId)->first();
 
         if (!$payment) {

@@ -111,7 +111,7 @@ class ReportController extends Controller
         // Revenue by month
         $byMonth = Booking::whereYear('tgl_mulai', $year)
             ->whereNotIn('status', ['cancelled'])
-            ->selectRaw("strftime('%m', tgl_mulai) as bulan, COUNT(*) as jumlah, SUM(total) as revenue")
+            ->selectRaw("DATE_FORMAT(tgl_mulai, '%m') as bulan, COUNT(*) as jumlah, SUM(total) as revenue")
             ->groupBy('bulan')
             ->orderBy('bulan')
             ->get()
