@@ -21,7 +21,8 @@
         <div>
           <label class="ax-label" for="customer_id">Customer <span style="color:var(--ax-danger-500);">*</span></label>
           <select name="customer_id" id="customer_id" class="ax-input @error('customer_id') ax-input--invalid @enderror" required>
-            <option value="">-- Pilih Customer --</option>
+            <option value="__new__" data-new-url="{{ route('customers.create') }}">➕ Buat Customer Baru…</option>
+            <option value="" @selected(!old('customer_id'))>-- Pilih Customer --</option>
             @foreach($customers as $customer)
               <option value="{{ $customer->id }}" {{ old('customer_id') == $customer->id ? 'selected' : '' }}>
                 {{ $customer->nama }} ({{ $customer->telp ?? '-' }})
@@ -36,7 +37,8 @@
         <div>
           <label class="ax-label" for="unit_id">Unit <span style="color:var(--ax-danger-500);">*</span></label>
           <select name="unit_id" id="unit_id" class="ax-input @error('unit_id') ax-input--invalid @enderror" required>
-            <option value="">-- Pilih Unit --</option>
+            <option value="__new__" data-new-url="{{ route('units.create') }}">➕ Buat Unit Baru…</option>
+            <option value="" @selected(!old('unit_id'))>-- Pilih Unit --</option>
             @foreach($units as $unit)
               <option value="{{ $unit->id }}" {{ old('unit_id') == $unit->id ? 'selected' : '' }}>
                 {{ $unit->plat_nomor }} — {{ $unit->merk }} {{ $unit->model }}
@@ -51,7 +53,8 @@
         <div>
           <label class="ax-label" for="driver_id">Driver</label>
           <select name="driver_id" id="driver_id" class="ax-input @error('driver_id') ax-input--invalid @enderror">
-            <option value="">-- Tanpa Driver --</option>
+            <option value="__new__" data-new-url="{{ route('drivers.create') }}">➕ Buat Driver Baru…</option>
+            <option value="" @selected(!old('driver_id'))>-- Tanpa Driver --</option>
             @foreach($drivers as $driver)
               <option value="{{ $driver->id }}" {{ old('driver_id') == $driver->id ? 'selected' : '' }}>
                 {{ $driver->nama }} ({{ $driver->no_sim }})
@@ -66,7 +69,8 @@
         <div>
           <label class="ax-label" for="package_id">Paket</label>
           <select name="package_id" id="package_id" class="ax-input @error('package_id') ax-input--invalid @enderror">
-            <option value="">-- Pilih Paket --</option>
+            <option value="__new__" data-new-url="{{ route('packages.create') }}">➕ Buat Paket Baru…</option>
+            <option value="" @selected(!old('package_id'))>-- Pilih Paket --</option>
             @foreach($packages as $package)
               <option value="{{ $package->id }}" {{ old('package_id') == $package->id ? 'selected' : '' }}>
                 {{ $package->nama }} — Rp{{ number_format($package->tarif, 0, ',', '.') }}
