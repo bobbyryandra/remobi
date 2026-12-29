@@ -117,6 +117,12 @@
           </button>
         </form>
 
+        @if(config('demo.autologin'))
+          <a href="{{ route('demo.login') }}" class="ax-btn ax-btn--ghost ax-btn--lg ax-btn--block" style="margin-top:calc(-1 * var(--ax-space-4));">
+            <span class="ax-btn__label">🚀 Masuk Demo (Autologin)</span>
+          </a>
+        @endif
+
         <p style="margin:0;font-size:var(--ax-text-sm);color:var(--ax-text-muted);text-align:center;">
           <a class="ax-link" href="/landing" style="font-weight:var(--ax-weight-medium);">Kembali ke halaman utama</a>
         </p>

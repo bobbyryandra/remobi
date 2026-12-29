@@ -65,6 +65,9 @@ Route::post("/login", [\App\Http\Controllers\LoginController::class, "login"]);
 Route::get("/auth/reset-password-cover", function () { return view('pages.auth.reset-password-cover'); });
 Route::get("/auth/sign-up-cover", function () { return view('pages.auth.sign-up-cover'); });
 
+// Demo autologin — publik, hanya aktif saat DEMO_AUTOLOGIN=true
+Route::get('/demo-login', [\App\Http\Controllers\LoginController::class, 'demoLogin'])->name('demo.login');
+
 // Midtrans webhook — publik (notifikasi server-to-server, CSRF di-exempt di bootstrap)
 Route::post('/payments/webhook/midtrans', [\App\Http\Controllers\PaymentGatewayController::class, 'webhook'])->name('payments.webhook');
 

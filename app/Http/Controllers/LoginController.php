@@ -41,6 +41,31 @@ class LoginController extends Controller
         ])->onlyInput('email');
     }
 
+
+    /**
+     * Autologin demo — hanya aktif jika config('demo.autologin') true.
+     * Matikan (DEMO_AUTOLOGIN=false) saat go-live produksi.
+     */
+    public function demoLogin(Request $request)
+    {
+        if (!config('demo.autologin')) {
+            return redirect()->route('login');
+        }
+
+        $user = \App\Models\User::where('email', 'admin@remobi.id')->first();
+
+        if (!$user || $user->status === 'nonaktif') {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Akun demo tidak tersedia.',
+            ]);
+        }
+
+        Auth::login($user, true);
+        $request->session()->regenerate();
+
+        return redirect()->intended('/');
+    }
+
     public function logout(Request $request)
     {
         Auth::logout();
