@@ -51,13 +51,13 @@ class TaxReportController extends Controller
     public function show(string $id)
     {
         $taxReport = TaxReport::findOrFail($id);
-        return view('tax-reports.show', compact('report'));
+        return view('tax-reports.show', ['report' => $taxReport]);
     }
 
     public function edit(string $id)
     {
         $taxReport = TaxReport::findOrFail($id);
-        return view('tax-reports.edit', compact('report'));
+        return view('tax-reports.edit', ['report' => $taxReport]);
     }
 
     public function update(Request $request, string $id)

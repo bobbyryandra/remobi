@@ -39,13 +39,13 @@ class BlacklistReferenceController extends Controller
     public function show(string $id)
     {
         $blacklistReference = BlacklistReference::findOrFail($id);
-        return view('blacklist-references.show', compact('reference'));
+        return view('blacklist-references.show', ['reference' => $blacklistReference]);
     }
 
     public function edit(string $id)
     {
         $blacklistReference = BlacklistReference::findOrFail($id);
-        return view('blacklist-references.edit', compact('reference'));
+        return view('blacklist-references.edit', ['reference' => $blacklistReference]);
     }
 
     public function update(Request $request, string $id)

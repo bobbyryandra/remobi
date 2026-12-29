@@ -55,7 +55,7 @@ class ClaimDocumentController extends Controller
     public function show(string $id)
     {
         $claimDocument = ClaimDocument::with('insuranceClaim')->findOrFail($id);
-        return view('claim-documents.show', compact('document'));
+        return view('claim-documents.show', ['document' => $claimDocument]);
     }
 
     public function edit(string $id)

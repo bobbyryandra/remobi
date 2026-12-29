@@ -55,7 +55,7 @@ class ClaimEstimateController extends Controller
     public function show(string $id)
     {
         $claimEstimate = ClaimEstimate::with('insuranceClaim')->findOrFail($id);
-        return view('claim-estimates.show', compact('estimate'));
+        return view('claim-estimates.show', ['estimate' => $claimEstimate]);
     }
 
     public function edit(string $id)

@@ -39,6 +39,6 @@ class CustomerRiskLogController extends Controller
     public function show(string $id)
     {
         $customerRiskLog = CustomerRiskLog::with('customer')->findOrFail($id);
-        return view('customer-risk-logs.show', compact('log'));
+        return view('customer-risk-logs.show', ['log' => $customerRiskLog]);
     }
 }

@@ -65,7 +65,7 @@ class InsuranceClaimController extends Controller
             'booking', 'unit', 'claimDocuments', 'claimEstimates', 'claimPayments',
         ])->findOrFail($id);
 
-        return view('insurance-claims.show', compact('claim'));
+        return view('insurance-claims.show', ['claim' => $insuranceClaim]);
     }
 
     public function edit(string $id)

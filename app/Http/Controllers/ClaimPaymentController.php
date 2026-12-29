@@ -51,7 +51,7 @@ class ClaimPaymentController extends Controller
     public function show(string $id)
     {
         $claimPayment = ClaimPayment::with('insuranceClaim')->findOrFail($id);
-        return view('claim-payments.show', compact('payment'));
+        return view('claim-payments.show', ['payment' => $claimPayment]);
     }
 
     public function edit(string $id)
