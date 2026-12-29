@@ -53,18 +53,22 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\QuotationController;
 
-// Dashboard
-Route::get('/', [DashboardController::class, 'index'])->name('dashboards.sales');
+// Dashboard — dipindah ke grup auth di bawah
 Route::get("/landing", fn () => view("landing"))->name("landing");
 Route::get("/docs", fn () => view("docs"))->name("docs");
 
 // Auth
 Route::get("/login", [\App\Http\Controllers\LoginController::class, "showLoginForm"])->name("login");
 Route::post("/login", [\App\Http\Controllers\LoginController::class, "login"]);
-Route::post("/logout", [\App\Http\Controllers\LoginController::class, "logout"])->name("logout");
 Route::get("/auth/reset-password-cover", function () { return view('pages.auth.reset-password-cover'); });
 Route::get("/auth/sign-up-cover", function () { return view('pages.auth.sign-up-cover'); });
+
+// ===== Protected routes (wajib login) =====
+Route::middleware('auth')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboards.sales');
+    Route::post("/logout", [\App\Http\Controllers\LoginController::class, "logout"])->name("logout");
 
 // Playbook
 Route::get('/docs/playbook', fn () => view('pages.docs.index', [
@@ -143,7 +147,6 @@ Route::get('/invoices/export', [InvoiceController::class, 'exportInvoices'])->na
 Route::resource('invoices', InvoiceController::class);
 
 // Quotations (Penawaran Harga)
-use App\Http\Controllers\QuotationController;
 Route::resource('quotations', QuotationController::class);
 Route::get('/quotations/{quotation}/pdf', [QuotationController::class, 'pdf'])->name('quotations.pdf');
 Route::post('/quotations/{quotation}/convert', [QuotationController::class, 'convertToBooking'])->name('quotations.convert');
@@ -205,3 +208,4 @@ Route::fallback(fn () => response()->view('pages.error.404', [
     'title' => '404 Not Found',
     'route' => 'error/404',
 ], 404));
+});
