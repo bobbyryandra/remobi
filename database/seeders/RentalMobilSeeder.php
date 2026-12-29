@@ -12,6 +12,7 @@ use App\Models\Contract;
 use App\Models\Inspection;
 use App\Models\Maintenance;
 use App\Models\Quotation;
+use App\Models\DriverConflict;
 use Illuminate\Database\Seeder;
 
 class RentalMobilSeeder extends Seeder
