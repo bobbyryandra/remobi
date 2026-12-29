@@ -60,7 +60,7 @@
   </div>
 
   {{-- 3 · Pending --}}
-  <div class="ax-card ax-kpi ax-col--3" role="region" aria-label="Booking Pending {{ $stats['pending'] }}">
+  <div class="ax-card ax-kpi ax-col--3" role="region" aria-label="Booking Inquiry {{ $stats['inquiry'] }}">
     <div class="ax-card__body">
       <div class="ax-kpi__top">
         <span class="ax-kpi__icon ax-kpi__icon--c3">
@@ -68,7 +68,7 @@
         </span>
       </div>
       <div class="ax-kpi__label">Pending</div>
-      <div class="ax-kpi__value ax-num">{{ $stats['pending'] }}</div>
+      <div class="ax-kpi__value ax-num">{{ $stats['inquiry'] }}</div>
     </div>
   </div>
 
@@ -103,8 +103,8 @@
           </div>
           <select class="ax-select ax-select--sm" name="status" aria-label="Filter status" style="flex:1 1 180px;min-width:150px;">
             <option value="">Semua Status</option>
-            <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
-            <option value="confirmed" {{ request('status') === 'confirmed' ? 'selected' : '' }}>Confirmed</option>
+            <option value="inquiry" {{ request('status') === 'inquiry' ? 'selected' : '' }}>Inquiry</option>
+            <option value="booked" {{ request('status') === 'booked' ? 'selected' : '' }}>Booked</option>
             <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Aktif</option>
             <option value="completed" {{ request('status') === 'completed' ? 'selected' : '' }}>Selesai</option>
             <option value="cancelled" {{ request('status') === 'cancelled' ? 'selected' : '' }}>Dibatalkan</option>
@@ -149,16 +149,16 @@
           @foreach($bookings as $booking)
             @php
               $statusBadge = match($booking->status) {
-                'pending' => 'warning',
-                'confirmed' => 'info',
+                'inquiry' => 'warning',
+                'booked' => 'info',
                 'active' => 'success',
                 'completed' => 'success',
                 'cancelled' => 'danger',
                 default => 'neutral'
               };
               $statusLabel = match($booking->status) {
-                'pending' => 'Pending',
-                'confirmed' => 'Confirmed',
+                'inquiry' => 'Inquiry',
+                'booked' => 'Booked',
                 'active' => 'Aktif',
                 'completed' => 'Selesai',
                 'cancelled' => 'Dibatalkan',

@@ -81,8 +81,8 @@
           <td class="ax-table__td">
             @php
               $statusBadge = match($booking->status) {
-                'pending' => 'warning',
-                'confirmed' => 'info',
+                'inquiry' => 'warning',
+                'booked' => 'info',
                 'active' => 'success',
                 'completed' => 'primary',
                 'cancelled' => 'danger',

@@ -95,8 +95,8 @@
           <label class="ax-label" for="status">Status</label>
           <select name="status" id="status" class="ax-input @error('status') ax-input--invalid @enderror">
             <option value="">-- Pilih Status --</option>
-            <option value="pending" {{ old('status', $booking->status) == 'pending' ? 'selected' : '' }}>Pending</option>
-            <option value="confirmed" {{ old('status', $booking->status) == 'confirmed' ? 'selected' : '' }}>Confirmed</option>
+            <option value="inquiry" {{ old('status', $booking->status) == 'inquiry' ? 'selected' : '' }}>Inquiry — Menunggu</option>
+            <option value="booked" {{ old('status', $booking->status) == 'booked' ? 'selected' : '' }}>Booked — Terkonfirmasi</option>
             <option value="active" {{ old('status', $booking->status) == 'active' ? 'selected' : '' }}>Active</option>
             <option value="completed" {{ old('status', $booking->status) == 'completed' ? 'selected' : '' }}>Completed</option>
             <option value="cancelled" {{ old('status', $booking->status) == 'cancelled' ? 'selected' : '' }}>Cancelled</option>

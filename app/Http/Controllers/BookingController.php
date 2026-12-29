@@ -40,7 +40,8 @@ class BookingController extends Controller
         $stats = [
             'total' => \App\Models\Booking::count(),
             'active' => \App\Models\Booking::where('status', 'active')->count(),
-            'pending' => \App\Models\Booking::where('status', 'pending')->count(),
+            'inquiry' => \App\Models\Booking::where('status', 'inquiry')->count(),
+            'booked' => \App\Models\Booking::where('status', 'booked')->count(),
             'revenue' => \App\Models\Booking::whereNotIn('status', ['cancelled'])->sum('total') ?? 0,
         ];
 
@@ -71,7 +72,7 @@ class BookingController extends Controller
             'tarif_per_hari' => 'required|numeric|min:0',
             'dp' => 'nullable|numeric|min:0',
             'catatan' => 'nullable|string',
-            'status' => 'required|in:pending,confirmed,active,completed,cancelled',
+            'status' => 'required|in:inquiry,booked,active,completed,cancelled',
         ]);
 
         $validated['no_booking'] = 'BK-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4));
@@ -134,7 +135,7 @@ class BookingController extends Controller
             'tarif_per_hari' => 'required|numeric|min:0',
             'dp' => 'nullable|numeric|min:0',
             'catatan' => 'nullable|string',
-            'status' => 'required|in:pending,confirmed,active,completed,cancelled',
+            'status' => 'required|in:inquiry,booked,active,completed,cancelled',
         ]);
 
         $tglMulai = \Carbon\Carbon::parse($validated['tgl_mulai']);
